@@ -4,7 +4,7 @@
 **ORCID:** [https://orcid.org/0009-0005-9120-0802](https://orcid.org/0009-0005-9120-0802)  
 **License:** [CC-BY-4.0](LICENSE)
 
-> *Pre-release review snapshot (`main`):* Zenodo deposit and `v1.0.0` release are held pending Zenodo AI-policy scope confirmation and final author review.
+**Release:** `v1.0.0` (December 10, 2026) — public GitHub Release, Software Heritage archive, and Zenodo deposit metadata ([`.zenodo.json`](.zenodo.json)).
 
 ---
 

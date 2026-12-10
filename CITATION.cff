@@ -9,6 +9,8 @@ authors:
     orcid: "https://orcid.org/0009-0005-9120-0802"
     affiliation: "Independent Researcher"
 license: CC-BY-4.0
+version: "1.0.0"
+date-released: "2026-12-10"
 repository-code: "https://github.com/drdedge/centered-polytope-moment-inequalities"
 keywords:
   - "convex polytopes"
