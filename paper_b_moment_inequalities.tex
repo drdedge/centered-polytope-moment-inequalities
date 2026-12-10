@@ -69,7 +69,7 @@ sharp primal vertex-cone inequalities for centered $3$-dimensional convex bodies
 and polytopes. Using needle localization reduced to the one-parameter
 truncated-quadratic family $q_r$ together with exact rational M\"obius
 positivity certificates, we prove rational upper bounds close to
-the sharp irrational constants attained on centered square frustums: the
+the sharp constants attained on centered square frustums: the
 first-moment cap $\mu_{hk} \le \frac{10}{27}$ (1D supremum $\approx 0.3699302$),
 the signed-square facet-to-body wall $3H_k \E_{F_k}[b^2] \le \frac{52}{25}\E_P[b^2]$
 (\texttt{A1}, 1D supremum $\approx 2.0769319$), and the nonnegative-product wall
@@ -85,15 +85,15 @@ sharp transverse coefficient $\frac{5}{4}$ for homothetic slices. Separate plana
 slice estimates give upper bounds for second facet moments (\texttt{D4-Global+}
 and \texttt{D4-GE+}). We further establish the facet transition identity
 $S^2 + S = 12 H \mathbf{1}^T$ and its arbitrary-subset cone inequalities
-(\texttt{T6}), the centered log-concave $L_2/L_1$ bound (\texttt{T2},
-$\frac{4}{3}$), Fradelizi's cut-isoperimetry bound (\texttt{T3}, $\frac{1}{4}$),
-product ($\frac{2}{3}$) and box inequalities with Kronecker semidefinite embeddings, a polytope Schur formulation
+(\texttt{T6}) and the centered log-concave $L_2/L_1$ bound (\texttt{T2},
+$\frac{4}{3}$). We recall Fradelizi's cut-isoperimetry bound (\texttt{T3}, $\frac{1}{4}$)
+and give matrix forms, product ($\frac{2}{3}$) and box inequalities with Kronecker semidefinite embeddings, a polytope Schur formulation
 (\texttt{T10}) of the Lutwak--Yang--Zhang ellipsoid inclusion
 $\Gamma_{-2}P \subset \Gamma_2 P$, and a $Z$-energy bound (\texttt{T8} $\le 9$)
 with an exact integer-vertex $(V=24, F=23)$ witness giving a lower bound of
 $4.4302876006637466\ldots$ (including under cross-product restriction). On the
 primal vertex side, an exact apex-re-coning matrix identity proves the
-completely sharp sandwich $\frac{1}{5} M^{(V)} \preceq \Sigma_P \preceq \frac{3}{5} M^{(V)}$
+sandwich with optimal constants $\frac{1}{5} M^{(V)} \preceq \Sigma_P \preceq \frac{3}{5} M^{(V)}$
 (extending to $\Sigma_P \succeq \frac{1}{d+2}M^{(V)}$ in $\R^d$, with equality
 precisely on simplices) together with the sharp vertex bound $v_h v_h^T \preceq 9 M^{(V)}$,
 \texttt{V1} ($\le \frac{1}{4}$), and the Gr\"unbaum corollary \texttt{P6/V7} ($\ge \frac{9}{64}$, not claimed sharp). A
@@ -174,9 +174,10 @@ decades, these have grown into several active directions:
 The purpose of this paper is to isolate, prove, and certify the pure
 convex-geometric and polytope moment inequalities that drive our companion
 work on homogeneous monostable and mono-unstable polyhedra, presented here
-independently of any combinatorial tree or graph enumeration. Every theorem in
-Section~\ref{sec:theorems} is proved in full $3$-dimensional generality (with the
-lower vertex-inertia inequality proved in every dimension $d$), backed by exact
+independently of combinatorial enumeration. Section~\ref{sec:theorems}
+gives the results under their stated hypotheses and points to the companion
+supplement for the remaining centered-wall subclass proofs. The certificates
+and examples are backed by exact
 rational polynomial, witness, and optimality-sequence verification in
 Section~\ref{sec:verification}; the two remaining open quantitative constants
 are recorded in Section~\ref{sec:open-problems}.
@@ -215,7 +216,10 @@ be a full-dimensional bounded convex $N$-face polyhedron in $\R^3$ with
 volume $V = \Vol_3(P) > 0$ and uniform volume centroid at the origin
 $0 = \E_P[x] \in \operatorname{int}(P)$. Let $F_k = P \cap \{a_k \cdot x = 1\}$
 denote the $k$-th facet, with area $A_k = \Area_2(F_k)$ and perpendicular
-centroidal distance $h_k = \|a_k\|_2^{-1}$.
+centroidal distance $h_k = \|a_k\|_2^{-1}$. For a full-dimensional compact
+convex body, a facet means a supporting plane section of positive area.
+Its normalized normal, area, centroidal distance and cone-volume fraction
+are defined in the same way.
 
 \begin{definition}[Dual Facet Moments and Transition Matrix]
 \label{def:dual-moments}
@@ -256,7 +260,9 @@ For $h, l, k \in \{0, \dots, N-1\}$:
     &\E_P[s_h^2] = \frac{2}{5} + \frac{12}{5}\Sigma_U^{(h)},
   \end{aligned}
   \end{equation}
-  and $\Var_P(s_h) = \frac{12}{5}\Sigma_U^{(h)} - \frac{3}{5} \in [\frac{1}{15}, \frac{3}{5}]$
+  and $\Var_P(s_h) = \frac{12}{5}\Sigma_U^{(h)} - \frac{3}{5} \in [\frac{1}{15}, \frac{3}{5}]$.
+The lower bound follows from the one-dimensional comparison in the proof
+of Theorem~\ref{thm:primal-ace-v}(2).
   The upper bound follows from Berwald's reverse H\"older inequality
   \cite{berwald1947verallgemeinerung} and is attained at a pyramid base.
   Indeed, the normalized slack is $4U$ there, where $U$ has density
@@ -300,7 +306,7 @@ $w_t = \Vol_3(\conv(0, t)) / V > 0$ ($\sum_{t \in \mathcal{T}} w_t = 1$). The
 For any centered convex body $P \subset \R^3$ and any nonnegative affine
 depth $h$ vanishing on a facet $F_k$ and normalized by $\E_P[h] = 1$ (e.g.,
 $h = s_k$), define the boundary trace functional
-$W_h(G) = \lim_{\varepsilon \downarrow 0} \varepsilon^{-1} \E_P[G \mathbf{1}_{\{h < \varepsilon\}}] = 3H_k \E_{F_k}[G]$.
+$W_h(G) = \lim_{\varepsilon \downarrow 0} \varepsilon^{-1} \E_P[G \mathbf{1}_{\{h \le \varepsilon\}}] = 3H_k \E_{F_k}[G]$.
 We use the following one-dimensional probability densities on $[0,1]$:
 \begin{equation}
 \label{eq:qr-family}
@@ -344,10 +350,13 @@ full $3$-dimensional generality:
   \end{equation}
   (a rational upper bound within $1.1\times 10^{-3}$ of the sharp 1D frustum supremum $\approx 1.542930101091$ at $r \approx 0.691413979782$).
 \end{enumerate}
-Every density $q_r$ in \eqref{eq:qr-family} is realized by a centered square
-frustum of taper ratio $r$, with opposite base slack $1-U$, optimal signed test
-$b(U) = 1 - (m/m_2)U$, and nonnegative product $g_1 = g_2 = 1-U$; thus all three
-one-dimensional suprema are attained on full-dimensional polytopes, and
+For $0<r<\infty$, the axial density $q_r$ is realized by a centered square
+frustum. The opposite base has normalized slack $(1-U)/(1-m)$. The optimal
+signed test is $b(U)=1-(m/m_2)U$, and the product tests are $g_1=g_2=1-U$.
+The sharp constants are the maxima of the corresponding needle ratios,
+with a factor $1/3$ for the weighted first moment $\mu_{hk}$. All three
+maxima occur at positive finite $r$, so these full-dimensional polytopes
+attain them. The numbers
 $\frac{10}{27}$, $\frac{52}{25}$, and $\frac{193}{125}$ are strict rational
 upper bounds for these suprema (the rational frustum at $r = 7/15$, for instance, gives
 $\mu = 65475/176993 \approx 0.36992988$).
@@ -400,8 +409,12 @@ strictly positive denominators yields exact rational polynomials in $r$:
   $[\frac{7}{10}, \frac{3}{4}]$, $[\frac{3}{4}, 1]$, and $[1, \infty)$
   ($\Phi(0.691413979782) \approx 1.542930101091 < \frac{193}{125} = 1.544$).
 \end{itemize}
-All M\"obius expansions and derivative root brackets for the three optima are
-checked in exact rational arithmetic by \texttt{verify\_paper\_b.py} (Parts~1A--1C, 1I).
+Localization gives the needle suprema as upper bounds. Each derivative
+numerator has one sign change after zeros are omitted. By Descartes' rule
+and the opposite derivative signs at the bracket endpoints, each bracket
+contains the unique positive critical point. The derivative changes
+from positive to negative there, giving the global maximum. Parts~1A--1C
+and 1I check these signs, brackets and M\"obius expansions.
 \end{proof}
 
 \subsection{Facet mass and slack variance}
@@ -488,7 +501,8 @@ This occurs at every cube facet and at either base of a prism.
   Together with \eqref{eq:a3}, \eqref{eq:2su-8h}, and the box bounds
   $\Sigma_U^{(h)} \in [\frac{5}{18}, \frac{1}{2}]$, $H_h \in [0, \frac{1}{4}]$,
   the five cuts \eqref{eq:a3}--\eqref{eq:t9-cuts} form a $5/5$ LP non-redundant
-  linear relaxation of the $\frac{1}{2}$-concave hull.
+  linear relaxation of the feasible moment region for square-root-concave
+  slack densities.
 \end{enumerate}
 \end{theorem}
 
@@ -606,7 +620,7 @@ $B \le B_* := \int_0^1 u a_*^2\,du$, while decreasing $a_*^2$ gives
 $J - J_* = \int_0^1 d^2\,du + 2\int_0^1 a_*^2 d\,du \ge 0$. Hence
 $B/(AJ) \le B_*/(A_* J_*) = \frac{5(1 + 2r + 3r^2)}{4(1+r+r^2)(1+r+r^2+r^3+r^4)} \le \frac{5}{4}$
 (since clearing denominators leaves $3r^3 + 3r^4 + 2r^5 + r^6 \ge 0$, with
-equality at the cone $r = 0$). Complete proofs of (b), (d), (e), and the
+equality at the cone $r = 0$). Parts (b), (d), and (e) are proved in the supplement. Their proofs and the
 equivalent two-dimensional concave-fiber reformulation appear in the
 companion supplement \texttt{centered-wall/CENTERED\_WALL\_SUBCLASSES.md},
 checked in \texttt{centered-wall/verify\_centered\_wall\_subclasses.py}.
@@ -841,6 +855,9 @@ with $z=2n\ge6$,
 This is $420$ for $n=5$ and positive for $n\ge6$, since
 $z^2-13z+16\ge4$ for $z\ge12$. This proves the box bound.
 For the product inequality normalize both positive means to one.
+On a uniform interval the $2/3$ bound is the classical Gr\"uss inequality
+for nonnegative concave tests. The related Frank--Pick bound uses $L_2$
+norms \cite{gruss1935maximum,frankpick1915distanz}.
 Then $4\le\E(f_1+f_2)^2\le6\E(f_1f_2)$; zero means are immediate.
 \end{proof}
 
@@ -863,8 +880,7 @@ Consequently, proved algebraically in full $3$-dimensional generality:
     \sum_{m \ne h} \mu_{mh} \ge 4 H_h, \qquad
     9\mu_{hk} + 10\sum_{m \ne h, k}\mu_{mk} \ge 36 H_k.
   \end{equation}
-  Equality in the first bound holds precisely when $H_m=1/4$ for every
-  $m$ with $\mu_{mh}>0$, as on tetrahedra.
+  Tetrahedra attain equality in the first bound.
 \item \textbf{(Arbitrary-Subset Partial-T6)} For any subset
   $A_o \subseteq \{0, \dots, N-1\} \setminus \{h, k\}$ (with complement $B_o = (\{0, \dots, N-1\} \setminus \{h, k\}) \setminus A_o$)
   and any $A_d \subseteq \{0, \dots, N-1\} \setminus \{h\}$ (with complement $B_d = (\{0, \dots, N-1\} \setminus \{h\}) \setminus A_d$),
@@ -900,8 +916,14 @@ converges to the tetrahedral centroid, so the normalized base slack
 tends uniformly to $4$ on $F_k$ and each side slack tends uniformly
 to zero there. Dividing the left side of the full-source bound by $H_k$
 therefore gives a limit of $36$.
-Setting $k = h$ gives $18 H_h = \frac{27}{2}\sum_{m \ne h}\mu_{hm}\mu_{mh}$
-and yields \eqref{eq:t6-diag} identically.
+For the diagonal row set $a_m=\mu_{hm}$ and $b_m=\mu_{mh}$.
+The transition identity gives $18H_h=(27/2)\sum_{m\ne h}a_mb_m$.
+Using $\sum_{m\ne h}a_m=1$, the slack in \eqref{eq:t6-diag} is
+\[
+  \sum_{m\in A_d}\bigl(5-(27/2)a_m\bigr)b_m
+  +\sum_{m\in B_d}\bigl(5-(27/2)b_m\bigr)a_m \ge 0
+\]
+by the first-moment cap.
 \end{proof}
 
 \subsection{Covariance, normal inertia and energy bounds}
@@ -970,23 +992,22 @@ $\E_P s_j^2\le(4^2/10)(\E_P s_j)^2$. Choosing $v = M_H^{-1}a_j$ yields
 $a_j^T M_H^{-1} a_j \le 9$. For Part~(3), the slopes $(r_{i+1}-r_i)/\Delta_i$
 ($\Delta_i = z_{i+1}-z_i$) decrease strictly across the layers, while the
 prismatic plateau between heights $18$ and $32$ supplies two independent
-horizontal facet normals whose cross product is $e_z$. Putting $I = \int_0^L r^2\,dz$
+horizontal facet normals whose cross product is parallel to $e_z$. Putting $I = \int_0^L r^2\,dz$
 and $d_i = (r_{i+1}-r_i)/\Delta_i$, $b_i = r_i - d_i(z_i - c)$, lateral
 supporting equations give
 \[
   3 I (M_H)_{zz} = \frac{r_0^2}{c} + \frac{r_{\mathrm{last}}^2}{L - c}
   + \sum_{i=0}^{6} \frac{d_i^2 \Delta_i (r_i + r_{i+1})}{b_i},
 \]
-whence $e_z^T M_H^{-1} e_z = (M_H)_{zz}^{-1}$ and testing $e_z$ against the
-bottom facet yields
+The cyclic layer symmetry preserves the cone masses. Its action on normals
+fixes $e_z$ and has no horizontal fixed vector, so the mixed entries of
+$M_H$ vanish. Hence $e_z^T M_H^{-1}e_z=1/(M_H)_{zz}$, and the bottom facet gives
 \[
   R = \frac{1}{c^2 (M_H)_{zz}}
   = \frac{659501116491541520692753568553698289329903606835059426352400484811}
          {148861919572159361988233185850395157904202137641190361641473363824},
 \]
-matching both the exhaustive $3$-dimensional convex hull evaluation over all
-facet-normal pairs and the irregular $(19,34)$ reconstruction in
-\texttt{verify\_paper\_b.py} (Part~2).
+Part~2 of \texttt{verify\_paper\_b.py} checks both maxima separately.
 \end{proof}
 
 \subsection{Primal Vertex-Cone Moment Inequalities (\texttt{V1}--\texttt{V4}, \texttt{P6/V7})}
@@ -1011,8 +1032,7 @@ triangulation. Then, proved in full $3$-dimensional generality:
   (exact equality on tetrahedra and pyramid apices).
 \item \textbf{(V2)} $15\Sigma_P \succeq v_h v_h^T$ for every $h$
   (the $3$-dimensional nonsymmetric inertia-ellipsoid containment
-  \cite[Theorem~4.1]{kannan1995isoperimetric}, sharp on simplices, with the
-  same extremality argument carrying over to arbitrary dimension $d$; cf.\
+  \cite[Theorem~4.1]{kannan1995isoperimetric}, sharp on simplices; cf.\
   \cite{milman1989isotropic} in the centrally symmetric case).
 \item \textbf{(V3 Sharp Tetrahedral Covariance Sandwich)}
   \begin{equation}
@@ -1020,10 +1040,13 @@ triangulation. Then, proved in full $3$-dimensional generality:
     \frac{1}{5} M^{(V)} \preceq \Sigma_P \preceq \frac{3}{5} M^{(V)}.
   \end{equation}
   Whole-matrix equality on the left holds precisely for tetrahedra, and
-  $\frac{3}{5}$ on the right is optimal (Theorem~\ref{thm:primal-sharpness}).
+  $\frac{3}{5}$ on the right is the optimal universal constant
+  (Theorem~\ref{thm:primal-sharpness}). Every fixed full-dimensional polytope
+  has strict inequality in each nonzero direction on the right.
   Moreover, the lower bound extends to $\Sigma_P \succeq \frac{1}{d+2} M^{(V)}$
   for any centered convex $d$-polytope under a fixed boundary simplex
-  triangulation with equal simplex shares, sharp on $d$-simplices.
+  triangulation with equal simplex shares. Whole-matrix equality holds
+  precisely for $d$-simplices.
 \item \textbf{(V2z and V4)}
   $9 M^{(V)} \succeq v_h v_h^T$ (optimal constant $9$,
   Theorem~\ref{thm:primal-sharpness}) and
@@ -1068,6 +1091,10 @@ over all boundary triangles $t \in \mathcal{T}$ with
 $\Sigma_P = \frac{3}{5}\sum_t w_t s_{2,t}$ and
 $s_t s_t^T \preceq 3\sum_{v\in t} v v^T$ (where $s_t = \sum_{v \in t} v$)
 gives $\Sigma_P \preceq \frac{3}{5} M^{(V)}$.
+For equality in a direction $u$, the three vertex heights $u\cdot v$
+must agree on every triangulation triangle. The boundary triangulation
+is connected, so all vertex heights agree. Full dimensionality then
+forces $u=0$.
 
 For the sharp lower inequality in (3), change the coning apex from $0$ to a
 random vertex $Y \in \{v_0, \dots, v_{V-1}\}$ chosen with probabilities $W_i$.
@@ -1101,7 +1128,15 @@ facet is a triangle and $P$ has only one vertex outside each facet, forcing
 $V = 4$. In dimension $d$, the same centroid coning over boundary $(d-1)$-simplices
 with equal shares $1/d$ and simplex moment denominator $(d+1)(d+2)$ gives
 $(d+1)(d+2)\Sigma_P - (d+1)M^{(V)} \succeq 0$, i.e.,
-$\Sigma_P \succeq \frac{1}{d+2} M^{(V)}$, sharp on $d$-simplices.
+$\Sigma_P \succeq \frac{1}{d+2} M^{(V)}$. The residual is again a sum
+of positive multiples of $(v_i+\sum_{v\in t}v)(v_i+\sum_{v\in t}v)^T$
+over positive-volume cones. In an equality case, any two adjacent
+simplices in a facet would give equal sums by coning to the same
+off-facet vertex. Their exchanged vertices are distinct, so the sums
+cannot agree. Thus each facet is a simplex. There is at least one
+vertex outside any facet, and the residual condition makes that
+vertex unique. This forces $d+1$ vertices. Conversely, the sum of the
+$d+1$ vertices of a centered simplex is zero.
 
 Combining (2) with the upper inequality of (3) yields
 $9 M^{(V)} \succeq 15\Sigma_P \succeq v_h v_h^T$, and testing against $v_h$
@@ -1136,8 +1171,8 @@ $M_{zz} = e_z^T M^{(V)} e_z$, $\sigma_n^2 = \Var_{P_n}(z)$, and $v_{\mathrm{apex
 
 \begin{proof}
 Since $r_i - r_{i-1} = -\frac{1}{n} + \frac{1}{n^2}\bigl(1 - \frac{2i-1}{n}\bigr)$
-decreases strictly with $i$, the piecewise-linear interpolant of $r_i$ is
-strictly concave on $[0,1]$, so every intermediate corner $r_i T \times \{z_i\}$
+decreases strictly with $i$, the piecewise-linear interpolant has a strict
+drop in slope at each interior knot. Hence every intermediate corner $r_i T \times \{z_i\}$
 ($0 < i < n$) is a genuine extreme vertex determined by the two lateral planes
 meeting there and the adjoining layer strips. The lateral facets are
 trapezoids (admitting either diagonal) and final triangles meeting at the apex
@@ -1239,10 +1274,9 @@ Polytope & $V$ & $F$ & $T8$ & CW & $\max W$ & $P6_{\min}$ \\
 
 The SHA-256 digest list \texttt{SHA256SUMS.txt} covers the manuscript source,
 compiled PDF, bibliography, verifiers, rational witnesses, and archived replay.
-For the irregular $(19,34)$ control, candidate normal cross products are
-shortlisted numerically and the lower bound is checked exactly in rational
-arithmetic; for the $(24,23)$ witness, all pairs of facet normals are evaluated
-in exact rational arithmetic without prefiltering.
+For both rational witnesses all pairs of facet normals are checked using
+exact integer arithmetic after clearing denominators. The printed eigenvalue
+estimates in the control table are numerical diagnostics.
 
 % ==============================================================================
 \section{Open Problems}

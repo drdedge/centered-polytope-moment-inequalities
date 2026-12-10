@@ -2,16 +2,16 @@
   [PASS] First-moment cap mu <= 10/27 (3-chart Mobius > 0 on [0, inf) + exact shift at r=1/2)
   [PASS] A1 52/25 4-chart exact Mobius > 0 on [0, inf) (Phi(0.5815745)=2.076931944013 < 52/25=2.08)
   [PASS] A4a 193/125 6-chart exact Mobius > 0 on [0, inf) (Phi(0.6914140)=1.542930101091 < 193/125=1.544)
-  [PASS] Centered-Wall 27/13 1D frustum slice r >= 47/80 P(47/80+t) > 0 (not 3D certified; min_coeff=0.001665)
+  [PASS] A1 signed-square 27/13 frustum slice r >= 47/80 P(47/80+t) > 0 (min_coeff=0.001665)
   [PASS] A3 (exact SOS), 2SU-8H+X = 24r^4(3+14r+24r^2+24r^3+7r^4) >= 0, T9 6-chart Mobius, & 5/5 LP non-redundancy
   [PASS] D4-Global+ (90,-360,187,-340) & D4-GE+ (10,-40,33,-60) exact 2D concave-variance vertices
   [PASS] T2 (4/3) centered truncated-exponential certificate, product, and box all-n series
   [PASS] T6 off-diagonal and diagonal subset slack polynomial identities
-  [PASS] Theorem 2.1 exact derivative optima brackets & mu(7/15)=65475/176993
+  [PASS] Theorem 2.1 unique positive critical points and exact optimum brackets & mu(7/15)=65475/176993
 
 === PART 2: EXACT RATIONAL T8 WITNESSES (24, 23) AND CONTROL (19, 34) ===
   [PASS] witness_t8_24_23.json (V=24, F=23): T8_unc=T8_cross=4.430287600663747 <= 9 (exhaustive exact cross-product match) | ACE-V maxW=0.062238<=1/4, P6_min=0.333333>=9/64
-  [PASS] witness_t8_19_34.json (V=19, F=34): T8_unc=4.277324124250003 (33889b/33887b) <= 9 | T8_cross=4.269579122406 <= 9 | CW_est=0.937995 <= 3/2 | ACE-V maxW=0.083401<=1/4, P6_min=0.309276>=9/64
+  [PASS] witness_t8_19_34.json (V=19, F=34): T8_unc=4.277324124250003 (33889b/33887b) <= 9 | T8_cross=4.269579122406 <= 9 (exhaustive exact cross-product maximum) | CW_est=0.937995 <= 3/2 | ACE-V maxW=0.083401<=1/4, P6_min=0.309276>=9/64
 
 === PART 3: 12 EXACT RATIONAL CONTROL POLYTOPES (DUAL PAPER B + PRIMAL ACE-V) ===
   [PASS] RegularTet       V= 4 F= 4 | T8=3.0000<=9 | CW=1.2500<=3/2 | maxW=0.2500<=1/4 | P6_min=0.2500>=9/64
@@ -35,4 +35,8 @@
 
 witness_t8_24_23.json sha256: 7a5d428178242f20f64e7b948887d55520ba3292ed07f838d8263ca748f71289
 witness_t8_19_34.json sha256: aba80bd942f792dec30886608b1fa46ddabc3fdb173a0d2949be1adc4079118f
-ALL PAPER B EXACT RATIONAL VERIFICATIONS PASSED 100% in 51.83s (PYTHON 3.12.16 STDLIB)!
+ALL PAPER B EXACT RATIONAL VERIFICATIONS PASSED 100% in 17.40s (PYTHON 3.15.1 STDLIB)!
+Prismatoid transverse wall: polynomial identity and positive rows verified.
+Frustum transverse wall: moment formula and 5/4 bound verified.
+Nonlinear taper controls: 1600 ordered pairs, 1473 Jensen and 127 two-comparison cases.
+Homothetic transverse 5/4 controls: 40 profiles (37 r>=1 Jensen, 3 r<1), plus 109 exact r<1 matched pairs.

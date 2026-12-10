@@ -91,6 +91,10 @@ Matthieu Fradelizi and Olivier Gu{\'e}don, \emph{The extreme points of subsets
   for convex bodies}, Advances in Mathematics \textbf{204} (2006), no.~2,
   509--529.
 
+\bibitem{frankpick1915distanz}
+Philipp Frank and Georg Pick, \emph{Distanzsch{\"a}tzungen im funktionenraum.
+  i}, Mathematische Annalen \textbf{76} (1915), 354--375.
+
 \bibitem{freyer2023affine}
 Ansgar Freyer, Martin Henk, and Christian Kipp, \emph{Affine subspace
   concentration conditions for centered polytopes}, Mathematika \textbf{69}
@@ -106,6 +110,12 @@ Michael Goldberg and R.~K. Guy, \emph{Stability of polyhedra (solution to
 Branko Gr{\"u}nbaum, \emph{Partitions of mass-distributions and of convex
   bodies by hyperplanes}, Pacific Journal of Mathematics \textbf{10} (1960),
   no.~4, 1257--1261.
+
+\bibitem{gruss1935maximum}
+Gerhard Gr{\"u}ss, \emph{{\"U}ber das maximum des absoluten betrages von
+  $\frac{1}{b-a}\int_a^b f(x)g(x)\,dx -\frac{1}{(b-a)^2}\int_a^b
+  f(x)\,dx\int_a^b g(x)\,dx$}, Mathematische Zeitschrift \textbf{39} (1935),
+  215--226.
 
 \bibitem{hammer1951centroid}
 Preston~C. Hammer, \emph{The centroid of a convex body}, Proceedings of the
