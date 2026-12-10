@@ -320,7 +320,7 @@ def verify_part1_analytic_certificates() -> None:
     assert phi_a4 < F(193, 125)
     print(f"  [PASS] A4a 193/125 6-chart exact Mobius > 0 on [0, inf) (Phi(0.6914140)={float(phi_a4):.12f} < 193/125={float(F(193,125)):.3f})")
 
-    # 1D. Centered Wall 27/13 (1D frustum family, explicitly non-tight; prism sup is ~3/2)
+    # 1D. Centered Wall 27/13 (1D frustum slice r >= 47/80 ONLY; A1 opt ~2.076932 > 27/13 ~2.076923, so NOT valid on all 1D/3D centered bodies)
     r_s = F(47, 80)
     lhs_c = [27 * c for c in poly_mul([F(1), F(1), F(1)], [F(1), F(4), F(10), F(4), F(1)])]
     rhs_c = [26 * c for c in poly_mul([F(1), F(2), F(3)], [F(1), F(3), F(6)])] + [F(0), F(0)]
@@ -328,7 +328,7 @@ def verify_part1_analytic_certificates() -> None:
     assert P_27_13 == [F(1), F(5), F(15), F(-60), F(-63), F(135), F(27)]
     sh_27_13 = mobius_poly_coeffs(P_27_13, r_s, None)
     assert all(c > 0 for c in sh_27_13)
-    print(f"  [PASS] Centered-Wall 27/13 single-chart P(47/80+t) > 0 (min_coeff={float(min(sh_27_13)):.6f})")
+    print(f"  [PASS] Centered-Wall 27/13 1D frustum slice r >= 47/80 P(47/80+t) > 0 (not 3D certified; min_coeff={float(min(sh_27_13)):.6f})")
 
     # 1E. A3, 2*SU - 8*H + X >= 0, and T9 (A3-Env) + 5/5 LP Non-Redundancy
     p1, p2, p3 = [F(1), F(1), F(1)], [F(1), F(2), F(3)], [F(1), F(3), F(6)]
@@ -417,7 +417,7 @@ def verify_part1_analytic_certificates() -> None:
     assert u_max_true(F(5, 36), F(10, 27)) == F(5, 18) < (40 - 160 * F(5, 36) + 141 * F(10, 27)) / 243
     print("  [PASS] D4-Global+ (90,-360,187,-340) & D4-GE+ (10,-40,33,-60) exact 2D concave-variance vertices")
 
-    # 1G. T2 (4/3), T3 (1/4), Log-Concave Product (2/3) & Box Inequality Series
+    # 1G. T2 (4/3), Log-Concave Product (2/3) & Box Inequality Series (T3 proved in Paper B via Fradelizi)
     verify_t2_truncated_exponential()
     def poch(n: int, p: int) -> int:
         r = 1
@@ -474,7 +474,7 @@ def verify_part1_analytic_certificates() -> None:
             assert box_coeff == 420
         else:
             assert box_coeff > 0
-    print("  [PASS] T2 (4/3) centered truncated-exponential certificate, T3 (1/4), product and box all-n series")
+    print("  [PASS] T2 (4/3) centered truncated-exponential certificate, product, and box all-n series")
 
     # 1H. Substitute the row sum and the transition identity. The direct
     # entry cancels and each remaining term belongs to A or B. Check one

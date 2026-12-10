@@ -1,13 +1,13 @@
 # Sharp Facet-to-Volume Moment Inequalities and Covariance Bounds for Centered Convex Polytopes
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25050411.svg)](https://doi.org/10.5281/zenodo.25050411)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25050469.svg)](https://doi.org/10.5281/zenodo.25050469)
 
 **Author:** David S. Edgeley, Independent Researcher (`d.s.edgeley@gmail.com`)  
 **ORCID:** [https://orcid.org/0009-0005-9120-0802](https://orcid.org/0009-0005-9120-0802)  
-**Zenodo DOI:** [10.5281/zenodo.25050411](https://doi.org/10.5281/zenodo.25050411) (`v1.0.1`) · Concept DOI (all versions): [10.5281/zenodo.25050410](https://doi.org/10.5281/zenodo.25050410)  
+**Zenodo concept DOI (all versions):** [10.5281/zenodo.25050469](https://doi.org/10.5281/zenodo.25050469)
 **License:** [CC-BY-4.0](LICENSE)
 
-**Release:** `v1.0.1` (December 10, 2026) — public GitHub Release, Zenodo Preprint DOI ([`10.5281/zenodo.25050411`](https://doi.org/10.5281/zenodo.25050411)), and Software Heritage archive ([`swh:1:snp:a348c1026ba44c3694b3dfc7d5cc05c1e39fe18e`](https://archive.softwareheritage.org/swh:1:snp:a348c1026ba44c3694b3dfc7d5cc05c1e39fe18e/)).
+GitHub release notes and versioned source archives are on the [Releases page](https://github.com/drdedge/centered-polytope-moment-inequalities/releases).
 
 ---
 
@@ -19,7 +19,8 @@ This repository contains the manuscript, compiled PDF, pure Python standard-libr
 
 ### Summary of Proved Results
 
-- **Facet-to-volume localization walls (full 3D generality, frustum-attained):**
+- **Facet-to-volume localization walls (full 3D generality):**
+  Centered square frustums attain the sharp constants. The displayed rational upper bounds are slightly larger.
   - First-moment cap: $\mu_{hk} \le \frac{10}{27}$ (`P_\mu` exact 3-chart Möbius positivity; 1D supremum $\approx 0.369930192234$)
   - Signed-square wall (`A1`): $3 H_k \mathbb{E}_{F_k}[b^2] \le \frac{52}{25}\,\mathbb{E}_P[b^2]$ (`4`-chart Möbius positivity; 1D supremum $\approx 2.076931944013$)
   - Nonnegative-product wall (`A4a`): $3 H_k \mathbb{E}_{F_k}[g_1 g_2] \le \frac{193}{125}\,\mathbb{E}_P[g_1 g_2]$ (`6`-chart Möbius positivity; 1D supremum $\approx 1.542930101091$)
@@ -40,7 +41,7 @@ This repository contains the manuscript, compiled PDF, pure Python standard-libr
 
 | Path | Purpose |
 | --- | --- |
-| [`paper_b_moment_inequalities.pdf`](paper_b_moment_inequalities.pdf) | Compiled 18-page `amsart` manuscript PDF |
+| [`paper_b_moment_inequalities.pdf`](paper_b_moment_inequalities.pdf) | Compiled `amsart` manuscript PDF |
 | [`paper_b_moment_inequalities.tex`](paper_b_moment_inequalities.tex) | LaTeX manuscript source |
 | [`references.bib`](references.bib) | Primary-source-verified BibTeX bibliography (44 cited entries) |
 | [`paper_b_moment_inequalities.bbl`](paper_b_moment_inequalities.bbl) | Generated `amsplain` bibliography for reproducible TeX / arXiv builds |

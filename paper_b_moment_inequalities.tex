@@ -64,19 +64,21 @@ Let $P \subset \R^3$ be a full-dimensional convex polytope with uniform volume
 centroid at the origin, $N$ facets $F_0, \dots, F_{N-1}$, and affine facet
 slacks $s_h(x) = 1 - a_h \cdot x \ge 0$. Motivated by semidefinite
 obstructions to low-face homogeneous monostable and mono-unstable polyhedra, we
-prove sharp facet-to-volume moment inequalities, matrix covariance bounds, and
+prove facet-to-volume moment inequalities, matrix covariance bounds, and
 sharp primal vertex-cone inequalities for centered $3$-dimensional convex bodies
 and polytopes. Using needle localization reduced to the one-parameter
 truncated-quadratic family $q_r$ together with exact rational M\"obius
-positivity certificates, we prove the first-moment cap $\mu_{hk} \le \frac{10}{27}$,
+positivity certificates, we prove rational upper bounds close to
+the sharp irrational constants attained on centered square frustums: the
+first-moment cap $\mu_{hk} \le \frac{10}{27}$ (1D supremum $\approx 0.3699302$),
 the signed-square facet-to-body wall $3H_k \E_{F_k}[b^2] \le \frac{52}{25}\E_P[b^2]$
-(\texttt{A1}), and the nonnegative-product wall
-$3H_k \E_{F_k}[g_1 g_2] \le \frac{193}{125}\E_P[g_1 g_2]$ (\texttt{A4a}), all
-attained in the one-dimensional limit by centered square frustums. At fixed
+(\texttt{A1}, 1D supremum $\approx 2.0769319$), and the nonnegative-product wall
+$3H_k \E_{F_k}[g_1 g_2] \le \frac{193}{125}\E_P[g_1 g_2]$ (\texttt{A4a}, 1D
+supremum $\approx 1.5429301$). At fixed
 facet mass, a comparison of parallel sections gives the least possible slack
 variance, attained by a frustum; this yields $2H_h \le \Var_P(s_h)$
 (\texttt{A3}, exact at prism bases), the sharp cone-tangent cut
-$2\Sigma_U^{(h)} - 8H_h + 1 \ge 0$, three further nonredundant linear cuts
+$2\Sigma_U^{(h)} - 8H_h + 1 \ge 0$ (exact on cones), three further nonredundant linear cuts
 (\texttt{T9}), and the sharp one-dimensional centered wall ($\frac{3}{2}$),
 complemented by $3$-dimensional centered-wall subclass theorems including the
 sharp transverse coefficient $\frac{5}{4}$ for homothetic slices. Separate planar
@@ -85,7 +87,7 @@ and \texttt{D4-GE+}). We further establish the facet transition identity
 $S^2 + S = 12 H \mathbf{1}^T$ and its arbitrary-subset cone inequalities
 (\texttt{T6}), the centered log-concave $L_2/L_1$ bound (\texttt{T2},
 $\frac{4}{3}$), Fradelizi's cut-isoperimetry bound (\texttt{T3}, $\frac{1}{4}$),
-product ($\frac{2}{3}$) and box inequalities, a polytope Schur formulation
+product ($\frac{2}{3}$) and box inequalities with Kronecker semidefinite embeddings, a polytope Schur formulation
 (\texttt{T10}) of the Lutwak--Yang--Zhang ellipsoid inclusion
 $\Gamma_{-2}P \subset \Gamma_2 P$, and a $Z$-energy bound (\texttt{T8} $\le 9$)
 with an exact integer-vertex $(V=24, F=23)$ witness giving a lower bound of
@@ -94,7 +96,7 @@ primal vertex side, an exact apex-re-coning matrix identity proves the
 completely sharp sandwich $\frac{1}{5} M^{(V)} \preceq \Sigma_P \preceq \frac{3}{5} M^{(V)}$
 (extending to $\Sigma_P \succeq \frac{1}{d+2}M^{(V)}$ in $\R^d$, with equality
 precisely on simplices) together with the sharp vertex bound $v_h v_h^T \preceq 9 M^{(V)}$,
-\texttt{V1} ($\le \frac{1}{4}$), and \texttt{P6/V7} ($\ge \frac{9}{64}$). A
+\texttt{V1} ($\le \frac{1}{4}$), and the Gr\"unbaum corollary \texttt{P6/V7} ($\ge \frac{9}{64}$, not claimed sharp). A
 pure Python standard-library script (\texttt{verify\_paper\_b.py}) verifies all
 polynomial certificates, witnesses, optimality sequences, and twelve rational
 control polytopes in exact arithmetic.
@@ -227,10 +229,10 @@ For $h, l, k \in \{0, \dots, N-1\}$:
     H_k = \frac{h_k A_k}{3V} = \frac{\Vol_3(\pyr_k)}{V} \in \bigl(0, \tfrac{1}{4}\bigr],
     \qquad \sum_{k=0}^{N-1} H_k = 1, \qquad \sum_{k=0}^{N-1} H_k a_k = 0,
   \]
-  where the upper bound $H_k \le \frac{1}{4}$ follows from Hammer's bound or
-  the singleton case of affine subspace concentration
-  \cite{hammer1951centroid,freyer2023affine,eller2024affine} (with equality on
-  pyramids \cite[Theorem~4.1(i)]{eller2024affine}).
+  where the upper bound $H_k \le \frac{1}{4}$ follows from the singleton case of
+  affine subspace concentration \cite{freyer2023affine,eller2024affine} or
+  Lemma~\ref{lem:endpoint-variance} (with equality on pyramids
+  \cite[Theorem~4.1(i)]{eller2024affine}).
 \item Let $\E_{F_k}[\,\cdot\,]$ denote uniform area expectation on $F_k$. The
   \emph{cone-weighted first and scaled second facet moments} are
   \[
@@ -254,7 +256,11 @@ For $h, l, k \in \{0, \dots, N-1\}$:
     &\E_P[s_h^2] = \frac{2}{5} + \frac{12}{5}\Sigma_U^{(h)},
   \end{aligned}
   \end{equation}
-  and $\Var_P(s_h) = \frac{12}{5}\Sigma_U^{(h)} - \frac{3}{5} \in [\frac{1}{15}, \frac{3}{5}]$.
+  and $\Var_P(s_h) = \frac{12}{5}\Sigma_U^{(h)} - \frac{3}{5} \in [\frac{1}{15}, \frac{3}{5}]$
+  The upper bound follows from Berwald's reverse H\"older inequality
+  \cite{berwald1947verallgemeinerung} and is attained at a pyramid base.
+  Indeed, the normalized slack is $4U$ there, where $U$ has density
+  $3(1-U)^2$ on $[0,1]$, giving $\E_P[s_h]=1$ and $\E_P[s_h^2]=8/5$.
 \item The \emph{facet transition matrix} is $S \in \R^{N \times N}$ with
   $S_{km} = 3\mu_{mk}$ ($S_{kk} = 0$, column sums $\sum_k S_{km} = 3$), and the
   \emph{polar Gram}, \emph{volume covariance}, and \emph{normal inertia}
@@ -310,20 +316,20 @@ on facet $F_k$, and let $f, g_1, g_2 : P \to [0, \infty)$ be nonnegative affine
 functions and $b : P \to \R$ be an arbitrary affine function. Then, proved in
 full $3$-dimensional generality:
 \begin{enumerate}[label=(\arabic*)]
-\item \textbf{(First-Moment Cap, $\frac{10}{27}$)}
+\item \textbf{(First-Moment Cap, rational bound $\frac{10}{27}$)}
   $H_k \E_{F_k}[f] \le \frac{10}{27}\E_P[f]$ when $f = s_h$ ($\E_P[s_h]=1$),
   and generally $3 H_k \E_{F_k}[f] \le \frac{10}{9}\E_P[f]$; in particular,
   \begin{equation}
   \label{eq:mu-cap}
     \mu_{hk} \le \frac{10}{27}
   \end{equation}
-  (with 1D needle supremum $\approx 0.369930192234$ at $r \approx 0.467973335959$).
-\item \textbf{(A1 Signed-Square Wall, $\frac{52}{25}$)}
+  (a rational upper bound within $5\times 10^{-4}$ of the sharp 1D needle supremum $\approx 0.369930192234$ at $r \approx 0.467973335959$).
+\item \textbf{(A1 Signed-Square Wall, rational bound $\frac{52}{25}$)}
   \begin{equation}
   \label{eq:a1-wall}
     3 H_k \E_{F_k}[b^2] \le \frac{52}{25} \E_P[b^2]
   \end{equation}
-  (with 1D frustum supremum $\approx 2.076931944013$ at $r \approx 0.581574512410$).
+  (a rational upper bound within $3.1\times 10^{-3}$ of the sharp 1D frustum supremum $\approx 2.076931944013$ at $r \approx 0.581574512410$).
   For a polytope and any tuple of affine functions
   $V_0 = (1, s_{h_1}, \dots, s_{h_m})^T$ with facet Gram matrices
   $B_k = H_k \E_{F_k}[V_0 V_0^T]$ and all-ones matrix $J$, \eqref{eq:a1-wall}
@@ -331,19 +337,19 @@ full $3$-dimensional generality:
   $156 \sum_{r=0}^{N-1} B_r + 104 J - 375 B_k \succeq 0$ (preserving positive
   semidefiniteness under Kronecker product with $X = A A^T \succeq 0$; see
   Remark~\ref{rem:lifting}).
-\item \textbf{(A4a Nonnegative-Product Wall, $\frac{193}{125}$)}
+\item \textbf{(A4a Nonnegative-Product Wall, rational bound $\frac{193}{125}$)}
   \begin{equation}
   \label{eq:a4a-wall}
     3 H_k \E_{F_k}[g_1 g_2] \le \frac{193}{125} \E_P[g_1 g_2]
   \end{equation}
-  (with 1D frustum supremum $\approx 1.542930101091$ at $r \approx 0.691413979782$).
+  (a rational upper bound within $1.1\times 10^{-3}$ of the sharp 1D frustum supremum $\approx 1.542930101091$ at $r \approx 0.691413979782$).
 \end{enumerate}
 Every density $q_r$ in \eqref{eq:qr-family} is realized by a centered square
 frustum of taper ratio $r$, with opposite base slack $1-U$, optimal signed test
 $b(U) = 1 - (m/m_2)U$, and nonnegative product $g_1 = g_2 = 1-U$; thus all three
 one-dimensional suprema are attained on full-dimensional polytopes, and
-$\frac{10}{27}$, $\frac{52}{25}$, and $\frac{193}{125}$ are tight rational
-upper bounds (the rational frustum at $r = 7/15$, for instance, gives
+$\frac{10}{27}$, $\frac{52}{25}$, and $\frac{193}{125}$ are strict rational
+upper bounds for these suprema (the rational frustum at $r = 7/15$, for instance, gives
 $\mu = 65475/176993 \approx 0.36992988$).
 \end{theorem}
 
@@ -353,8 +359,8 @@ $W_h(G)/\E_P G$ fails, fix $c$ strictly between the bound and the ratio.
 For small $\varepsilon>0$ the upper semicontinuous functional
 $\int G(\mathbf1_{\{h\le\varepsilon\}}-c\varepsilon)\,d\nu$
 is positive at uniform volume, which is $1/3$-concave and has mean
-depth one. Apply Fradelizi--Gu\'edon \cite[Theorem~2]{fradelizi2004extreme}
-with $s=1/3$ and constraint $\int(h-1)\,d\nu\ge0$. At an admissible
+depth one. By Bauer's maximum principle and Fradelizi--Gu\'edon \cite[Theorem~2]{fradelizi2004extreme}
+with $s=1/3$ and constraint $\int(h-1)\,d\nu\ge0$, the convex upper-semicontinuous functional attains a maximizer on an extreme point of that class. At an admissible
 point mass $h\ge1$ the functional is nonpositive. Thus a maximizing law
 is supported on a segment, has density proportional to the square of
 a nonnegative affine function and satisfies $\E_q h=1$.
@@ -482,8 +488,7 @@ This occurs at every cube facet and at either base of a prism.
   Together with \eqref{eq:a3}, \eqref{eq:2su-8h}, and the box bounds
   $\Sigma_U^{(h)} \in [\frac{5}{18}, \frac{1}{2}]$, $H_h \in [0, \frac{1}{4}]$,
   the five cuts \eqref{eq:a3}--\eqref{eq:t9-cuts} form a $5/5$ LP non-redundant
-  linear relaxation of the $\frac{1}{2}$-concave hull (after removing two
-  redundant cuts from earlier formulations).
+  linear relaxation of the $\frac{1}{2}$-concave hull.
 \end{enumerate}
 \end{theorem}
 
@@ -526,7 +531,7 @@ coefficient on each chart, in increasing endpoint order:
 \]
 Part~1E of \texttt{verify\_paper\_b.py} independently checks their signs
 and the five LP nonredundancy tests. Limits give the
-endpoint at infinity. The factorization for \eqref{eq:a3} vanishes only
+endpoint at infinity. The zero entry for cut~1 on $[4,\infty)$ reflects exact tightness only in the limit $r \to \infty$ ($H_h \to 0$). The factorization for \eqref{eq:a3} vanishes only
 at $r=1$ (the limiting ratio at infinity is positive). Equality in the
 comparison lemma then requires the uniform slack law. Nonredundancy concerns the stated linear
 relaxation; the fixed-mass frustum gives the exact lower variance.
@@ -757,8 +762,8 @@ convex functional
 \[
  \frac43\left(\int |x|\,d\nu\right)^2-\int x^2\,d\nu-\frac M3\int x\,d\nu.
 \]
-Fradelizi--Gu\'edon \cite[Theorem~2]{fradelizi2004extreme}, with $s=0$ and
-constraint function $x$, gives a maximizing Dirac mass at $x\ge0$ or a
+By Bauer's maximum principle and Fradelizi--Gu\'edon \cite[Theorem~2]{fradelizi2004extreme}, with $s=0$ and
+constraint function $x$, a maximizer is a Dirac mass at $x\ge0$ or a
 centered log-affine density on an interval. At a Dirac mass the functional
 is $x(x-M)/3\le0$. The penalty vanishes for centered laws. After translation
 to the mean, the uniform law gives equality. By reflection and scaling,
@@ -810,7 +815,7 @@ yields the positive semidefinite matrix in (2).
 
 For (3), put $\Delta=f_1-f_2$ and $M=\max_P|\Delta|$. Maximize
 $\E[\Delta^2-2f_1 f_2-M\Delta]$ over log-concave laws
-on $P$ with $\E\Delta\ge0$. By \cite[Theorem~2]{fradelizi2004extreme},
+on $P$ with $\E\Delta\ge0$. By Bauer's maximum principle and \cite[Theorem~2]{fradelizi2004extreme},
 a maximizer is a point mass with $\Delta\ge0$, where the expression
 is nonpositive, or a log-affine segment with $\E\Delta=0$.
 A zero common mean forces both functions to vanish almost surely.
@@ -861,13 +866,12 @@ Consequently, proved algebraically in full $3$-dimensional generality:
   Equality in the first bound holds precisely when $H_m=1/4$ for every
   $m$ with $\mu_{mh}>0$, as on tetrahedra.
 \item \textbf{(Arbitrary-Subset Partial-T6)} For any subset
-  $A_o \subseteq \{0, \dots, N-1\} \setminus \{h, k\}$ (with complement $B_o$)
-  and any $A_d \subseteq \{0, \dots, N-1\} \setminus \{h\}$ (with complement $B_d$),
+  $A_o \subseteq \{0, \dots, N-1\} \setminus \{h, k\}$ (with complement $B_o = (\{0, \dots, N-1\} \setminus \{h, k\}) \setminus A_o$)
+  and any $A_d \subseteq \{0, \dots, N-1\} \setminus \{h\}$ (with complement $B_d = (\{0, \dots, N-1\} \setminus \{h\}) \setminus A_d$),
   \begin{align}
     10 - \mu_{hk} - 36 H_k + 10\sum_{m \in A_o}(\mu_{mk} - \mu_{hm}) &\ge 0, \label{eq:t6-off} \\
     5 - 18 H_h + 5\sum_{m \in A_d}(\mu_{mh} - \mu_{hm}) &\ge 0, \label{eq:t6-diag}
   \end{align}
-  with effective partial-source ratio $9 \cdot \frac{10}{27} = \frac{10}{3}$
   (and the resulting scalar inequalities lift cleanly via Kronecker products
   with $X \succeq 0$).
 \end{enumerate}
@@ -1007,7 +1011,8 @@ triangulation. Then, proved in full $3$-dimensional generality:
   (exact equality on tetrahedra and pyramid apices).
 \item \textbf{(V2)} $15\Sigma_P \succeq v_h v_h^T$ for every $h$
   (the $3$-dimensional nonsymmetric inertia-ellipsoid containment
-  \cite[Theorem~4.1]{kannan1995isoperimetric}, sharp on simplices; cf.\
+  \cite[Theorem~4.1]{kannan1995isoperimetric}, sharp on simplices, with the
+  same extremality argument carrying over to arbitrary dimension $d$; cf.\
   \cite{milman1989isotropic} in the centrally symmetric case).
 \item \textbf{(V3 Sharp Tetrahedral Covariance Sandwich)}
   \begin{equation}
@@ -1203,11 +1208,13 @@ matched homothetic profiles. Both commands run with
 
 \begin{table}[ht]
 \centering
-\caption{Twelve rational controls. Bounds are checked in exact arithmetic.
-The displayed values are rounded, the centered-wall column (\texttt{CW})
-reports numerical eigenvalue estimates alongside exact rational PSD checks, and
-$P6_{\min}$ evaluates vertex axes (Theorem~\ref{thm:primal-ace-v}(5) proves all
-unit directions).}
+\caption{Twelve rational controls (vertex coordinates defined in
+\texttt{build\_control\_polytopes()} of \texttt{verify\_paper\_b.py}). Bounds
+are checked in exact arithmetic. The displayed values are rounded, the
+centered-wall column (\texttt{CW}) reports numerical eigenvalue estimates
+alongside exact rational PSD checks, $\max W$ and $P6_{\min}$ depend on the
+chosen boundary facet triangulations, and $P6_{\min}$ evaluates vertex axes
+(Theorem~\ref{thm:primal-ace-v}(5) proves all unit directions).}
 \label{tab:replay}
 \small
 \begin{tabular}{@{}lrr rrrr@{}}
