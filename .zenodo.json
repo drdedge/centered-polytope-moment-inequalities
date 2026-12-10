@@ -1,0 +1,25 @@
+{
+  "title": "Sharp Facet-to-Volume Moment Inequalities and Covariance Bounds for Centered Convex Polytopes",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Edgeley, David S.",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0005-9120-0802"
+    }
+  ],
+  "keywords": [
+    "convex polytopes",
+    "cone-volume measure",
+    "centroidal inequalities",
+    "KLS localization lemma",
+    "Legendre ellipsoid",
+    "exact rational certification",
+    "Mobius positivity"
+  ],
+  "description": "Manuscript (LaTeX source, BibTeX bibliography, compiled PDF) and pure Python standard-library exact rational reproducibility archive for Sharp Facet-to-Volume Moment Inequalities and Covariance Bounds for Centered Convex Polytopes. Includes verify_paper_b.py (zero external dependencies; Bareiss fraction-free PSD checks, Mobius positivity certificates, 12 rational control polytopes, and the exact (V=19, F=34) witness with T8 = 4.277324124250003...), the centered-wall subclass supplement and verifier, reference replay log, and SHA-256 checksums."
+}

@@ -1,0 +1,965 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{booktabs}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\setlength{\emergencystretch}{1.5em}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{problem}[theorem]{Open Problem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\pyr}{\operatorname{pyr}}
+
+\title[Moment Bounds for Centered Polytopes]{%
+  Sharp Facet-to-Volume Moment Inequalities and Covariance Bounds\\
+  for Centered Convex Polytopes}
+
+\author{David S. Edgeley}
+\address{Independent Researcher}
+\email{d.s.edgeley@gmail.com}
+\thanks{ORCID: \href{https://orcid.org/0009-0005-9120-0802}{0009-0005-9120-0802}. The verifier, witness, and replay are described in Section~\ref{sec:verification}.}
+
+\subjclass[2020]{Primary 52A40, 52B10; Secondary 52A38, 90C22}
+\keywords{Convex polytopes, cone-volume measure, centroidal inequalities,
+  localization lemma, Legendre ellipsoid, semidefinite programming, exact rational certification}
+
+\begin{document}
+\raggedbottom
+
+\begin{abstract}
+Let $P \subset \R^3$ be a full-dimensional convex polytope with uniform volume
+centroid at the origin, $N$ facets $F_0, \dots, F_{N-1}$, and affine facet
+slacks $s_h(x) = 1 - a_h \cdot x \ge 0$. Motivated by semidefinite
+obstructions to low-face homogeneous monostable and mono-unstable polyhedra, we
+prove facet-to-volume moment inequalities,
+matrix covariance bounds, and primal vertex-cone inequalities for centered
+$3$-dimensional convex bodies and polytopes. Using needle localization reduced to the one-parameter truncated-quadratic family
+$q_r$ together with exact rational M\"obius positivity certificates, we prove
+the first-moment cap $\mu_{hk} \le \frac{10}{27}$, the signed-square
+facet-to-body wall $3H_k \E_{F_k}[b^2] \le \frac{52}{25}\E_P[b^2]$
+(\texttt{A1}), and the nonnegative-product wall
+$3H_k \E_{F_k}[g_1 g_2] \le \frac{193}{125}\E_P[g_1 g_2]$ (\texttt{A4a}).
+At fixed facet mass, a comparison of parallel sections gives the least possible
+slack variance, attained by a frustum. It yields $2H_h \le \Var_P(s_h)$ (\texttt{A3},
+exact at prism bases), the sharp cone-tangent cut $2\Sigma_U^{(h)} - 8H_h + 1 \ge 0$
+(exact on cones), and three further nonredundant linear cuts (\texttt{T9}).
+Separate planar slice estimates give upper bounds for second facet moments
+(\texttt{D4-Global+} and \texttt{D4-GE+}). We establish the facet transition identity
+$S^2 + S = 12 H \mathbf{1}^T$ and its arbitrary-subset cone inequalities
+(\texttt{T6}), the centered log-concave $L_2/L_1$ bound (\texttt{T2}, $\frac{4}{3}$),
+Fradelizi's cut-isoperimetry bound (\texttt{T3}, $\frac{1}{4}$), product ($\frac{2}{3}$), and
+box inequalities with Kronecker semidefinite embeddings, a polytope
+Schur formulation (\texttt{T10}) of the Lutwak--Yang--Zhang ellipsoid inclusion
+$\Gamma_{-2}P \subset \Gamma_2 P$, a $Z$-energy bound (\texttt{T8} $\le 9$)
+with an exact rational $(V=19, F=34)$ polytope giving a lower bound
+of $4.277324124250003$, and primal tetrahedral-inertia bounds
+(\texttt{V1}--\texttt{V4}, \texttt{P6/V7} $\ge \frac{9}{64}$). A Python standard-library script checks the
+polynomial certificates, the witness bounds and twelve rational control
+polytopes in exact arithmetic (\texttt{verify\_paper\_b.py}).
+\end{abstract}
+
+\maketitle
+\enlargethispage{3pt}
+
+% ==============================================================================
+\section{Introduction, Literature Positioning, and Normalization}
+\label{sec:intro}
+% ==============================================================================
+
+Geometric inequalities relating the boundary or facet measure of a convex body
+$P \subset \R^n$ to its interior volume moments lie at the intersection of
+Brunn--Minkowski theory, isotropic convex geometry, and exact semidefinite
+optimization \cite{schneider2014convex,ziegler1995lectures,delaat2025conic}.
+Classical results bound single-point asymmetries or halfspace mass partitions
+through the volume centroid, starting from Hammer's inclusion $-P \subseteq nP$
+\cite{hammer1951centroid}, Gr\"unbaum's halfspace theorem
+$\Vol_n(P \cap H^+)/\Vol_n(P) \ge (\frac{n}{n+1})^n$
+\cite{grunbaum1960partitions}, and Fradelizi's section and thickness bounds
+\cite{fradelizi1997sections,fradelizi1999hyperplane}. Over the past three
+decades, these have grown into several active directions:
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Cone-volume measure and subspace concentration.} For centered
+  polytopes and general centered convex bodies, Henk--Linke \cite{henk2014cone}
+  and B\"or\"oczky--Henk \cite{boroczky2016cone} proved the sharp subspace
+  concentration inequalities $\sum_{a_i \in L} H_i \le \frac{\dim L}{n}$,
+  recently extended to affine subspace concentration by Freyer--Henk--Kipp
+  \cite{freyer2023affine} and Eller--Freyer \cite{eller2024affine}, and to
+  polynomial cone-volume inequalities by Baumbach--Henk
+  \cite{baumbach2026polynomial}.
+\item \emph{Legendre and dual $L_{-2}$ ellipsoids.} Lutwak, Yang, and Zhang
+  introduced the dual ellipsoid $\Gamma_{-2}K$ \cite{lutwak2000ellipsoid} (see
+  also \cite{lutwak2000lp,yuan2007extremum}) and established the geometric
+  Cram\'er--Rao inclusion $\Gamma_{-2}K \subset \Gamma_2 K$
+  \cite[Section~9, Theorem]{lutwak2002cramer}, bounding the inverse volume
+  covariance $\Sigma_P^{-1}$ from above by the cone-volume normal inertia
+  $M_H$.
+\item \emph{Localization, log-concave moments, and centroid extensions.} The
+  needle localization method of Lov\'asz--Simonovits \cite{lovasz1993random}
+  and Kannan--Lov\'asz--Simonovits \cite{kannan1995isoperimetric} (together
+  with extreme-point characterizations of $s$-concave densities
+  \cite{borell1975convex,fradelizi2004extreme,fradelizi2006generalized} and
+  generalizations of Berwald's inequality \cite{berwald1947verallgemeinerung})
+  reduces $n$-dimensional convex-body moment ratios to one-dimensional needles.
+  Recent work continues to sharpen centroidal projection, boundary-centroid,
+  section, and reverse H\"older inequalities, including
+  \cite{hensley1980slicing,milman1989isotropic,bobkov1999isoperimetric,bobkov2011concentration,lovasz2007geometry,spingarn1993inequality,stephen2017grunbaum,myroshnychenko2018sections,nayar2020sharp,myroshnychenko2024projection,letwin2024grunbaum,melbourne2026simplex,myroshnychenko2026boundary}.
+\item \emph{Exact semidefinite certification.} In extremal discrete and convex
+  geometry \cite{dostert2021exact,delaat2025conic,davis2024rational,lee2026dual},
+  converting analytic inequalities into exact linear or Kronecker-lifted matrix
+  constraints on a facet Gram matrix allows fraction-free
+  \cite{bareiss1968sylvester} infeasibility proofs for geometric feasibility
+  problems, notably lower bounds on homogeneous monostable and mono-unstable
+  polyhedra \cite{goldberg1969stability,reshetov2014unistable,bozoki2024smallest}.
+\end{enumerate}
+
+The purpose of this paper is to isolate, prove, and certify the pure
+convex-geometric and polytope moment inequalities that drive our companion
+work on homogeneous monostable and mono-unstable polyhedra, presented here
+independently of any combinatorial tree or graph enumeration. Consistent with
+strict refereeing standards, every result below is explicitly tagged as either
+\emph{proved in full $3$-dimensional generality}, \emph{certified for the
+$1$-dimensional $\frac{1}{2}$-concave/frustum family and audited on exact
+rational $3$-polytopes}, or framed as an \emph{open problem}.
+
+\subsection{Normalization and Moment Notation}
+\label{subsec:notation}
+
+Throughout, let $P = \{x \in \R^3 : a_k \cdot x \le 1,\; k = 0, \dots, N-1\}$
+be a full-dimensional bounded convex $N$-face polyhedron in $\R^3$ with
+volume $V = \Vol_3(P) > 0$ and uniform volume centroid at the origin
+$0 = \E_P[x] \in \operatorname{int}(P)$. Let $F_k = P \cap \{a_k \cdot x = 1\}$
+denote the $k$-th facet, with area $A_k = \Area_2(F_k)$ and perpendicular
+centroidal distance $h_k = \|a_k\|_2^{-1}$.
+
+\begin{definition}[Dual Facet Moments and Transition Matrix]
+\label{def:dual-moments}
+For $h, l, k \in \{0, \dots, N-1\}$:
+\begin{enumerate}[label=(\alph*)]
+\item The \emph{affine facet slack} is $s_h(x) = 1 - a_h \cdot x \ge 0$ on $P$.
+  By Hammer's asymmetry bound $-P \subseteq 3P$ \cite{hammer1951centroid},
+  $s_h(x) \in [0, 4]$ on $P$.
+\item The \emph{cone-volume fraction} of the pyramid $\pyr_k = \conv(0, F_k)$ is
+  \[
+    H_k = \frac{h_k A_k}{3V} = \frac{\Vol_3(\pyr_k)}{V} \in \bigl(0, \tfrac{1}{4}\bigr],
+    \qquad \sum_{k=0}^{N-1} H_k = 1, \qquad \sum_{k=0}^{N-1} H_k a_k = 0.
+  \]
+\item Let $\E_{F_k}[\,\cdot\,]$ denote uniform area expectation on $F_k$. The
+  \emph{cone-weighted first and scaled second facet moments} are
+  \[
+    \mu_{hk} = H_k \E_{F_k}[s_h], \qquad
+    U_{hk} = \frac{1}{4} H_k \E_{F_k}[s_h^2], \qquad
+    M_{hlk} = \frac{1}{4} H_k \E_{F_k}[s_h s_l],
+  \]
+  with totals $\Sigma_U^{(h)} = \sum_{k \ne h} U_{hk}$ and
+  $\Sigma_M^{(h,l)} = \sum_{k \notin \{h, l\}} M_{hlk}$. Since $s_k \equiv 0$ on
+  $F_k$, $\mu_{kk} = U_{kk} = 0$.
+\item Exact radial integration $x = t y$ ($y \in F_k$, density $3t^2\,dt$ on
+  $[0,1]$) and the divergence theorem on $P$ yield
+  \begin{equation}
+  \label{eq:divergence-identities}
+  \begin{aligned}
+    &\sum_{k \ne h} \mu_{hk} = 1, &
+    &a_h + 3\sum_{k \ne h} \mu_{hk} a_k = 0, &
+    &6\sum_{k \ne h} U_{hk} a_k + a_h = 0, \\
+    &12\sum_{k \notin \{h, l\}} M_{hlk} a_k + a_h + a_l = 0, &
+    &\E_P[s_h] = 1, &
+    &\E_P[s_h^2] = \frac{2}{5} + \frac{12}{5}\Sigma_U^{(h)},
+  \end{aligned}
+  \end{equation}
+  and $\Var_P(s_h) = \frac{12}{5}\Sigma_U^{(h)} - \frac{3}{5} \in [\frac{1}{15}, \frac{3}{5}]$.
+\item The \emph{facet transition matrix} is $S \in \R^{N \times N}$ with
+  $S_{km} = 3\mu_{mk}$ ($S_{kk} = 0$, column sums $\sum_k S_{km} = 3$), and the
+  \emph{polar Gram}, \emph{volume covariance}, and \emph{normal inertia}
+  matrices are
+  \[
+    X = A A^T \in \mathbb{S}_+^N \;\;(X_{ab} = a_a \cdot a_b), \qquad
+    \Sigma_P = \E_P[x x^T] \in \mathbb{S}_{++}^3, \qquad
+    M_H = \sum_{k=0}^{N-1} H_k a_k a_k^T \in \mathbb{S}_{++}^3.
+  \]
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[Primal Vertex-Cone Moments]
+\label{def:primal-moments}
+Let $v_0, \dots, v_{V-1} \in \R^3$ be the vertices of $P$ with
+$0 = \E_P[x] \in \operatorname{int}(P)$. Triangulating each facet $F_k$ into
+oriented triangles $t$ using only vertices of the facet (summed over all boundary triangles $t \in \mathcal{T}$),
+each cone $\conv(0, t)$ has volume share
+$w_t = \Vol_3(\conv(0, t)) / V > 0$ ($\sum_{t \in \mathcal{T}} w_t = 1$). The
+\emph{barycentric vertex shares} and \emph{vertex-share inertia matrix} are
+\[
+  W_k = \frac{1}{3} \sum_{t \in \mathcal{T} : v_k \in t} w_t > 0,
+  \qquad \sum_{k=0}^{V-1} W_k = 1,
+  \qquad \sum_{k=0}^{V-1} W_k v_k = 0,
+  \qquad M^{(V)} = \sum_{k=0}^{V-1} W_k v_k v_k^T.
+\]
+\end{definition}
+
+% ==============================================================================
+\section{Main Theorems and Proved Inequalities}
+\label{sec:theorems}
+% ==============================================================================
+
+\subsection{Facet-to-volume bounds by localization}
+\label{subsec:kls-walls}
+
+For any centered convex body $P \subset \R^3$ and any nonnegative affine
+depth $h$ vanishing on a facet $F_k$ and normalized by $\E_P[h] = 1$ (e.g.,
+$h = s_k$), define the boundary trace functional
+$W_h(G) = \lim_{\varepsilon \downarrow 0} \varepsilon^{-1} \E_P[G \mathbf{1}_{\{h < \varepsilon\}}] = 3H_k \E_{F_k}[G]$.
+We use the following one-dimensional probability densities on $[0,1]$:
+\begin{equation}
+\label{eq:qr-family}
+  q_r(U) = \frac{3(1 - U + r U)^2}{D}, \qquad D = 1 + r + r^2, \qquad r \in [0, \infty],
+\end{equation}
+whose first two moments are $m = \E_{q_r}[U] = \frac{1 + 2r + 3r^2}{4D}$ and
+$m_2 = \E_{q_r}[U^2] = \frac{1 + 3r + 6r^2}{10D}$, with $q_\infty(U)=3U^2$.
+
+\begin{theorem}[Facet-to-Body Bounds: Cap $\frac{10}{27}$, A1 $\frac{52}{25}$, and A4a $\frac{193}{125}$]
+\label{thm:kls-walls}
+Let $P \subset \R^3$ be a centered convex body with cone-volume fraction $H_k$
+on facet $F_k$, and let $f, g_1, g_2 : P \to [0, \infty)$ be nonnegative affine
+functions and $b : P \to \R$ be an arbitrary affine function. Then, proved in
+full $3$-dimensional generality:
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{(First-Moment Cap, $\frac{10}{27}$)}
+  $H_k \E_{F_k}[f] \le \frac{10}{27}\E_P[f]$ when $f = s_h$ ($\E_P[s_h]=1$),
+  and generally $3 H_k \E_{F_k}[f] \le \frac{10}{9}\E_P[f]$; in particular,
+  \begin{equation}
+  \label{eq:mu-cap}
+    \mu_{hk} \le \frac{10}{27} \qquad (\text{1D needle supremum } \approx 0.369929).
+  \end{equation}
+\item \textbf{(A1 Signed-Square Wall, $\frac{52}{25}$)}
+  \begin{equation}
+  \label{eq:a1-wall}
+    3 H_k \E_{F_k}[b^2] \le \frac{52}{25} \E_P[b^2]
+    \qquad (\text{1D frustum supremum } \approx 2.0769319 \text{ at } r \approx 0.58155).
+  \end{equation}
+  For a polytope and any tuple of affine functions $V_0 = (1, s_{h_1}, \dots, s_{h_m})^T$ with
+  facet Gram matrices $B_k = H_k \E_{F_k}[V_0 V_0^T]$ and all-ones matrix $J$,
+  \eqref{eq:a1-wall} embeds into pure-integer semidefinite form as
+  $156 \sum_{r=0}^{N-1} B_r + 104 J - 375 B_k \succeq 0$ (and its Kronecker
+  product with $X \succeq 0$).
+\item \textbf{(A4a Nonnegative-Product Wall, $\frac{193}{125}$)}
+  \begin{equation}
+  \label{eq:a4a-wall}
+    3 H_k \E_{F_k}[g_1 g_2] \le \frac{193}{125} \E_P[g_1 g_2]
+    \qquad (\text{1D frustum supremum } \approx 1.5429301 \text{ at } r \approx 0.69141).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Take $G=f,b^2$, or $g_1g_2$, respectively. If a claimed upper bound on
+$W_h(G)/\E_P G$ fails, fix $c$ strictly between the bound and the ratio.
+For small $\varepsilon>0$ the upper semicontinuous functional
+$\int G(\mathbf1_{\{h\le\varepsilon\}}-c\varepsilon)\,d\nu$
+is positive at uniform volume, which is $1/3$-concave and has mean
+depth one. Apply Fradelizi--Gu\'edon \cite[Theorem~2]{fradelizi2004extreme}
+with $s=1/3$ and constraint $\int(h-1)\,d\nu\ge0$. At an admissible
+point mass $h\ge1$ the functional is nonpositive. Thus a maximizing law
+is supported on a segment, has density proportional to the square of
+a nonnegative affine function and satisfies $\E_q h=1$.
+It meets the slab; orient the segment by $h=a+dU$, where
+$0\le a\le\varepsilon$ and $dm=1-a$. Its density is \eqref{eq:qr-family}.
+The slab has parameter length $\delta=(\varepsilon-a)m/(1-a)$.
+Normalize the restricted $G$ by $\E_q G=1$, possible by strict positivity.
+These nonnegative polynomials of degree at most two have uniformly bounded
+coefficients: all $q_r$ are bounded below on $[1/4,3/4]$, and the integral
+of the absolute value there is a norm on quadratic polynomials. The
+coefficients of $q_r$ are uniformly bounded as well. Thus
+$\int_0^\delta q_r G=\delta q_r(0)G(0)+O(\delta^2)$ uniformly.
+Since $\delta\le\varepsilon m/(1-\varepsilon)$, we obtain
+$c\le\sup_{r,G}m q_r(0)G(0)/\E_{q_r}G$ as $\varepsilon\downarrow0$.
+
+By extremality over affine functions on $[0,1]$ (for $f, g_1, g_2 \ge 0$, using
+$g_i(U) \ge g_i(0)(1 - U)$; for signed $b(U) = b_0 + aU$, minimizing $\E_{q_r}[b^2]$
+over $a$ to obtain $b(0)^2 / \E_{q_r}[b^2] \le m_2 / (m_2 - m^2)$), clearing
+strictly positive denominators yields exact rational polynomials in $r$:
+\begin{itemize}[leftmargin=1.5em]
+\item For $\frac{10}{27}$, $P_\mu(r) = 10r^4 + 30r^3 - 21r^2 - 4r + 3 > 0$ on
+  $[0, \infty)$ is certified by strictly positive M\"obius-chart coefficients
+  of $(1+t)^4 P_\mu\bigl(\frac{a+bt}{1+t}\bigr)$ on $[0, \frac{1}{3}]$,
+  $[\frac{1}{3}, \frac{1}{2}]$, and the shift
+  $P_\mu(\frac{1}{2} + t) = \frac{1}{8} + \frac{5}{2}t + 39t^2 + 50t^3 + 10t^4$
+  on $[\frac{1}{2}, \infty)$.
+\item For \texttt{A1} ($\frac{52}{25}$, tightening $\frac{21}{10}$),
+  $P_{A1}(r) = 26r^6 + 130r^5 - 60r^4 - 57r^3 + 15r^2 + 5r + 1 > 0$ is
+  certified by $4$-chart M\"obius positivity on $[0, \frac{1}{2}]$,
+  $[\frac{1}{2}, \frac{3}{4}]$, $[\frac{3}{4}, 1]$, and $[1, \infty)$
+  (evaluating $r = 0.58155$ gives $\Phi(r) \approx 2.0769319 < \frac{52}{25} = 2.08$).
+  Radial integration gives $5 \E_P[V_0 V_0^T] = 3\sum_r B_r + 2J$, yielding the stated matrix inequality.
+\item For \texttt{A4a} ($\frac{193}{125}$, tightening $\frac{31}{20}$),
+  $Q_{A4a}(r) = 386r^4 + 1544r^3 - 1765r^2 - 276r + 441 > 0$ is certified by
+  $6$-chart M\"obius positivity on $[0, \frac{1}{2}]$,
+  $[\frac{1}{2}, \frac{2}{3}]$, $[\frac{2}{3}, \frac{7}{10}]$,
+  $[\frac{7}{10}, \frac{3}{4}]$, $[\frac{3}{4}, 1]$, and $[1, \infty)$
+  ($\Phi(0.69141) \approx 1.5429301 < \frac{193}{125} = 1.544$).
+\end{itemize}
+All M\"obius expansions are checked in exact rational arithmetic by
+\texttt{verify\_paper\_b.py}.
+\end{proof}
+
+\subsection{Facet mass and slack variance}
+\label{subsec:concave-envelopes}
+
+\begin{lemma}[Minimum variance at fixed endpoint density]
+\label{lem:endpoint-variance}
+Let $T$ have probability density $p$ on $[0,B]$, with $\E T=1$ and
+$\sqrt p$ concave. Use the one-sided trace for $p(0)$. There is an
+$r\in[0,\infty]$ such that, for $U\sim q_r$ in \eqref{eq:qr-family}
+and $m=\E U$, the variable $Q=U/m$ has density $q$ with
+\[
+    q(0)=p(0),\qquad \E Q=1,\qquad \Var(T)\ge\Var(Q).
+\]
+Equality of variances holds precisely when $p=q$ almost everywhere.
+\end{lemma}
+
+\begin{proof}
+Put $a=p(0)$. First, $a\le 3/4$. For $a>0$, the comparison density
+$c(t)=a(1-t/L)^2$ on $[0,L]$, zero elsewhere, has mass one and
+mean $L/4$, where $L=3/a$. If $B>L$, the chord inequality for
+$\sqrt p$ on $[0,L]$ gives $p\ge c$ there, contradicting the positive
+mass beyond $L$. Thus $B\le L$. On $[0,B]$ the function
+$w=\sqrt p-\sqrt c$ is concave with $w(0)=0$, so $w(t)/t$ is
+nonincreasing for $t>0$. Hence, for some $v\in[0,B]$, $p-c$ is
+nonnegative before $v$ and nonpositive from $v$ to $L$, disregarding
+endpoints. Consequently $\int(t-v)(p-c)\,dt\le0$. Equal masses give
+$1\le L/4$, as claimed. The case $a=0$ needs no bound.
+
+The rescaling $q(t)=m q_r(mt)$, supported on $[0,L_r]$ with $L_r=1/m$,
+has mean one and endpoint density
+\[
+   a(r)=\frac{3(1+2r+3r^2)}{4(1+r+r^2)^2}.
+\]
+This continuous function goes from $3/4$ at $r=0$ to $0$ at $r=\infty$
+(with $q_\infty(u)=3u^2$ on $[0,1]$). Thus choose $r$ with $a(r)=a$.
+On the common support, $\sqrt p-\sqrt q$ is concave and vanishes at
+zero because $\sqrt q$ is affine there. Its quotient by $t$ is
+nonincreasing. It follows that for some $v\in[0,\min(B,L_r)]$ the
+difference $p-q$ has weak signs $+,-,+$ on $(0,v),(v,L_r),(L_r,\infty)$:
+if $B<L_r$ the extension of $p$ by zero simply continues the middle
+sign, and beyond $L_r$ the difference equals $p$. Thus
+\[
+  \Var(T)-\Var(Q)
+  =\int_0^\infty(t-v)(t-L_r)(p(t)-q(t))\,dt\ge0.
+\]
+Here the constant and linear terms cancel by equality of mass and
+mean. The integrand is strictly positive wherever $p\ne q$ except at
+the two roots, which proves the equality assertion.
+\end{proof}
+
+\begin{theorem}[Facet mass, slack variance and the T9 cuts]
+\label{thm:a3-t9}
+Let $P \subset \R^3$ be a centered convex body with facet $F_h$, cone fraction
+$H_h$, and normalized slack $s_h$. For any such body set
+$\Sigma_U^{(h)}=(5\Var_P(s_h)+3)/12$. For polytopes this equals the
+sum of scaled facet moments in \eqref{eq:divergence-identities}.
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{(A3, Proved in full 3D)}
+  \begin{equation}
+  \label{eq:a3}
+    2 H_h \le \Var_P(s_h) \iff 12\Sigma_U^{(h)} - 10 H_h - 3 \ge 0,
+  \end{equation}
+  with equality precisely when the slack is uniformly distributed.
+This occurs at every cube facet and at either base of a prism.
+\item \textbf{(Sharp cone-tangent cut)} Every such body satisfies
+  \begin{equation}
+  \label{eq:2su-8h}
+    2\Sigma_U^{(h)} - 8 H_h + 1 \ge 0
+    \iff 3 H_h \le \frac{5\Var_P(s_h) + 9}{16},
+  \end{equation}
+  with exact equality on cones ($r = 0$). On $q_r$, clearing positive
+  denominators yields the manifestly nonnegative polynomial
+  \[
+    P_{\mathrm{cone}}(r) = 24r^4\bigl(3 + 14r + 24r^2 + 24r^3 + 7r^4\bigr) \ge 0.
+  \]
+\item \textbf{(T9 envelope)} Every such body also satisfies the three cuts
+  \begin{equation}
+  \label{eq:t9-cuts}
+    72\Sigma_U^{(h)} - 45 H_h - 20 \ge 0, \qquad
+    18\Sigma_U^{(h)} - 27 H_h - 2 \ge 0, \qquad
+    200\Sigma_U^{(h)} - 400 H_h + 1 \ge 0.
+  \end{equation}
+  Together with \eqref{eq:a3}, \eqref{eq:2su-8h}, and the box bounds
+  $\Sigma_U^{(h)} \in [\frac{5}{18}, \frac{1}{2}]$, $H_h \in [0, \frac{1}{4}]$,
+  the five cuts \eqref{eq:a3}--\eqref{eq:t9-cuts} form a $5/5$ LP non-redundant
+  linear relaxation of the $\frac{1}{2}$-concave hull (after removing two
+  redundant cuts from earlier formulations).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For $T=s_h(X)$ with $X$ uniform on $P$, slicing perpendicular to $a_h$
+gives $p(t)=\Area(P\cap\{s_h=t\})/(V\|a_h\|)$. Its right trace at zero
+is $3H_h$ and $\E T=1$. Planar Brunn--Minkowski applied to parallel
+slices makes $\sqrt p$ concave on the support. In fact the cross section
+at an intermediate height contains the corresponding Minkowski
+combination of the two sections after translation into one plane.
+Lemma~\ref{lem:endpoint-variance} therefore compares $P$ to a frustum
+at the same $H_h$ and with at most its slack variance. Each $q_r$ is
+itself realized by sections that are scaled copies of a fixed polygon
+with linear scale factor $1-u+ru$. Translating to the volume centroid
+and normalizing the slack gives $Q=U/m$. The limit $r=\infty$ uses
+scale factor $u$.
+
+Every cut in the theorem has a positive coefficient of $\Sigma_U^{(h)}$,
+which increases with $\Var(T)$. It suffices to check them on
+$q_r$, where $H_h=a(r)/3$ and $\Var(Q)=m_2/m^2-1$.
+With $D=1+r+r^2$ and $K=1+2r+3r^2$, multiply each cut by $12D^2K^2$.
+The numerator of \eqref{eq:a3} is
+$6(r-1)^2(1+8r+36r^2+72r^3+81r^4+48r^5+6r^6)$, and that of
+\eqref{eq:2su-8h} is $P_{\mathrm{cone}}$ displayed above. For the three
+remaining numerators the coefficients of
+$(1+t)^8P((b+ct)/(1+t))$ are nonnegative for consecutive endpoints
+$b,c$ in $0,1/4,1/2,1,2,4$; so are the coefficients of $P(4+t)$.
+For reproducibility, set $X=12D^2K^2$, $H=3K^3$ and
+$S=8D^3(1+3r+6r^2)-X/6$. Form $P$ from each row of \eqref{eq:t9-cuts}
+by replacing $(\Sigma_U^{(h)},H_h,1)$ by $(S,H,X)$.
+Expanding the indicated substitutions gives the following smallest
+coefficient on each chart, in increasing endpoint order:
+\[
+\begin{array}{c|rrrrrr}
+ & [0,\frac14]&[\frac14,\frac12]&[\frac12,1]&[1,2]&[2,4]&[4,\infty)\\ \hline
+ 1&57&962523/4096&41403/64&1944&23529&0\\
+ 2&3&135837/16384&411/32&1944&283539&324\\
+ 3&12&286767/16384&22887/64&47088&5622732&6108
+\end{array}
+\]
+Part~1E of \texttt{verify\_paper\_b.py} independently checks their signs
+and the five LP nonredundancy tests. Limits give the
+endpoint at infinity. The factorization for \eqref{eq:a3} vanishes only
+at $r=1$ (the limiting ratio at infinity is positive). Equality in the
+comparison lemma then requires the uniform slack law. Nonredundancy concerns the stated linear
+relaxation; the fixed-mass frustum gives the exact lower variance.
+\end{proof}
+
+\begin{corollary}[Sharp one-dimensional centered wall]
+\label{cor:cw-one-dimensional}
+Let $U$ have density $f$ on $[0,B]$ with $\sqrt f$ concave and
+$m=\E U>0$. Every affine $g$ with $\E g(U)=0$ satisfies
+\[
+       m f(0) g(0)^2\le \frac32\,\E[g(U)^2].
+\]
+\end{corollary}
+\begin{proof}
+Write $g(u)=d(u-m)$ and let $T=U/m$, with endpoint density
+$p(0)=m f(0)$. The proof of \eqref{eq:a3} gives
+$\Var(T)\ge 2p(0)/3$ for every square-root-concave density of mean one,
+by the lemma and the displayed factorization. Multiplication by
+$3d^2m^2/2$ gives the assertion. The uniform law on $[0,2]$ has
+$p(0)=1/2$ and $\Var(T)=1/3$, giving equality for nonconstant $g$.
+\end{proof}
+
+\begin{theorem}[Upper bounds for the second facet moment (D4)]
+\label{thm:d4-plus}
+Fix distinct facets $F_h,F_k$ of a centered convex polytope in $\R^3$.
+Set $H=H_k$, $\mu=\mu_{hk}$ and $U=U_{hk}$. Then
+\begin{align}
+  90-360H+187\mu-340U &\ge0. \label{eq:d4-global}
+\end{align}
+On the additional domain $3\mu\le8H$, which includes all pairs of
+intersecting facets, one also has
+\begin{align}
+  10-40H+33\mu-60U &\ge0. \label{eq:d4-ge}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+Let $S=s_h(X)$ for $X$ uniform on $F_k$, let $m=\mu/H$, and write
+$[a,b]\subset[0,4]$ for the range of $S$. If $a<b$, its density is proportional to the lengths of parallel chord
+sections of the polygon, hence nonnegative, concave and piecewise linear. Such a density is a nonnegative sum of
+linear endpoint ramps and tents: subtract its endpoint chord, then use
+one zero-endpoint tent for each downward jump of its slope, matching the
+jump there. The residual is affine with zero endpoint values.
+A mass-one tent with mode $z\in[a,b]$ has mean $(a+b+z)/3$.
+For $c=(a+b)/2$, $d=(b-a)/2$, its second moment about $c$ is
+$(d^2+(z-c)^2)/6\le d^2/3$. These formulas follow by integrating its
+two linear pieces and include both endpoint ramps. Mixtures therefore
+satisfy $|m-c|\le d/3$ and $\Var(S)\le d^2/3-(m-c)^2$.
+
+Put $\ell=m-a$ and $r=b-m$. The mean bound gives $r\le2\ell$ and
+$\ell\le2r$. In particular $a=0$ implies $3m\le 2b\le8$, proving
+the asserted domain condition when the facets meet. The variance bound
+is $(4\ell r-\ell^2-r^2)/6$. Both its partial derivatives are nonnegative
+on this cone. The pair
+\[
+  (\ell_*,r_*)=(\min(m,2(4-m)),\,\min(4-m,2m))
+\]
+lies in the cone and dominates every admissible pair componentwise.
+Along the segment to $(\ell_*,r_*)$ the bound can only increase.
+Substitution into $U/H=(m^2+\Var(S))/4$ gives $U\le H g(m)$, where
+\[
+ g(m)=\begin{cases}
+  3m^2/8,&0\le m\le4/3,\\
+  m-2/3,&4/3\le m\le8/3,\\
+  3m^2/8-m+2,&8/3\le m\le4.
+ \end{cases}
+\]
+The same estimate holds for constant slack, with variance zero.
+
+The pieces of $g$ are convex and their slopes agree at the joins. Its
+perspective $H g(\mu/H)$ is thus convex, extended by zero at the
+origin of $0\le\mu\le4H$. The difference between either proposed
+upper plane and this perspective is concave. It suffices to test the
+vertices of $0\le H\le1/4$, $0\le\mu\le\min(c_0 H,10/27)$, taking
+$c_0=4$ for \eqref{eq:d4-global} and $c_0=8/3$ for \eqref{eq:d4-ge}.
+Their left sides with $U=Hg(\mu/H)$ equal $90$ and $10$, respectively,
+at the origin and vanish at the other three vertices
+\[
+ (1/4,0),\qquad(1/4,10/27),\qquad(10/(27c_0),10/27).
+\]
+These are contacts with the scalar envelope on the relaxed polygon.
+For distinct facets $\mu>0$, since $s_h>0$ on the relative interior
+of $F_k$.
+\end{proof}
+
+\subsection{Log-Concave Moment and Cut-Isoperimetry Inequalities (\texttt{T2}, \texttt{T3}, Product, Box)}
+\label{subsec:log-concave}
+
+For any hyperplane $s_h - s_l = 0$ separating two facets $h \ne l$, let
+$T = (s_h - s_l)/\|a_l - a_h\|_2$ be the signed coordinate orthogonal to
+$a_l - a_h$ with marginal density $f(t)$, which is $\frac{1}{2}$-concave (hence
+log-concave) by Brunn's theorem \cite{borell1975convex,schneider2014convex}.
+For \texttt{T3}, Fradelizi's Theorem~8 \cite{fradelizi1999hyperplane}
+applies directly to all centered log-concave densities. With
+$\phi(t)=|t|$ and $\alpha=1/(2f(0))$, its lower bound gives
+$\E|T|\ge f(0)\int_{-\alpha}^{\alpha}|t|\,dt=1/(4f(0))$.
+Hensley's slicing estimates concern covariance and centrally symmetric
+bodies \cite{hensley1980slicing}. Bobkov and Ledoux's estimates on order
+statistics \cite{bobkovledoux2019empirical} give related comparisons.
+We make no priority claim for the scalar \texttt{T2} constant. Its moment
+orders $(1,2)$ are a special case of the forward comparison discussed
+by Melbourne, Roysdon, Tang and Tkocz \cite[Section~3.2]{melbourne2026simplex}.
+
+\begin{theorem}[T2 ($\frac{4}{3}$), T3 ($\frac{1}{4}$), Log-Concave Product ($\frac{2}{3}$), and Box Inequalities]
+\label{thm:log-concave}
+Let $P \subset \R^3$ be a centered convex body, let $T$ be any centered
+$1$-dimensional log-concave coordinate ($\E[T] = 0$) with density $f$, and let
+$f_1, f_2 : P \to [0, \infty)$ be nonnegative affine functions. Then:
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{(T2 $L_2/L_1$)} $\E[T^2] \ge \frac{4}{3}(\E[|T|])^2$,
+  with equality for the symmetric uniform law on $[-A, A]$ (e.g., the cube).
+  For the facet-pair coordinate of a polytope, the scalar inequality gives the
+  pure-integer Kronecker SDP form on $(X, Z)$ as
+  \[
+    \begin{pmatrix} 4 & 5(1 - \sum c) \\ 5(1 - \sum c) & 5(\Sigma_U^{(h)} + \Sigma_U^{(l)} - 2\Sigma_M^{(h,l)}) \end{pmatrix} \otimes X \succeq 0.
+  \]
+\item \textbf{(T3 Cut-Isoperimetry)} $f(0)\E[|T|] \ge \frac{1}{4}$,
+  with equality on $[-A, A]$. For that same facet pair, setting $A_{hl} = (a_l - a_h) \cdot \sum q_k a_k$
+  and $D_0 = \|a_l - a_h\|_2^2$, this embeds as
+  $\bigl(\begin{smallmatrix} 18 A_{hl} & D_0 \\ D_0 & (1 - \sum c) D_0 \end{smallmatrix}\bigr) \succeq 0$
+  on $X$ and $Z$ (with unbounded-cone form \texttt{E2-Lam2}).
+\item \textbf{(Log-Concave Product and Box)}
+  $\E_P[f_1 f_2] \ge \frac{2}{3}\E_P[f_1]\E_P[f_2]$ (equivalently
+  $a_i^T \Sigma_P a_j \ge -\frac{1}{3}$ for facet normals), and for equal-mean
+  nonnegative affine functions $\E_P[f_1] = \E_P[f_2]$,
+  \[
+    4\E_P[f_1 f_2] \ge \E_P[f_1^2] + \E_P[f_2^2],
+  \]
+  with equality in the uniform limit $t = 0$ of truncated exponentials.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1), first consider laws supported on $[-M,M]$. On log-concave
+probability measures satisfying $\int x\,d\nu\ge0$, maximize the continuous
+convex functional
+\[
+ \frac43\left(\int |x|\,d\nu\right)^2-\int x^2\,d\nu-\frac M3\int x\,d\nu.
+\]
+Fradelizi--Gu\'edon \cite[Theorem~2]{fradelizi2004extreme}, with $s=0$ and
+constraint function $x$, gives a maximizing Dirac mass at $x\ge0$ or a
+centered log-affine density on an interval. At a Dirac mass the functional
+is $x(x-M)/3\le0$. The penalty vanishes for centered laws. After translation
+to the mean, the uniform law gives equality. By reflection and scaling,
+every other centered log-affine law has the form $Y-\E Y$ up to a nonzero
+constant, where $Y$ has density $e^{-u}/(1-e^{-t})$ on $[0,t]$, $t>0$.
+Truncating an unbounded log-concave law, then recentering and passing to
+the limit in its first two moments, extends the compact-support result.
+
+Set $x=e^t$, $y=x-1$, $m=\E Y=1-t/y$ and $v=\Var(Y)=1-xt^2/y^2$.
+Integration over $[0,m]$ gives $\E|Y-m|=2x(m-1+e^{-m})/y$.
+Taylor's upper bound $e^{-m}\le1-m+m^2/2-m^3/6+m^4/24$ gives
+\[
+ \E|Y-m|\le B=\frac{x(y-t)^2(9y^2+2yt+t^2)}{12y^5}.
+\]
+It suffices that $36y^{10}(3v-4B^2)\ge0$. This is $R(e^t,t)$, where
+\[
+ R(x,t)=108y^8(y^2-xt^2)-x^2(y-t)^4(9y^2+2yt+t^2)^2,\qquad y=x-1 .
+\]
+Here are the details of the finite integer certificate. Write
+$R(x,t)=\sum c_{kj}x^kt^j$; its bidegree is at most $(10,8)$.
+The $n$th derivative of $R(e^t,t)$ at zero is
+$d_n=\sum_{k=0}^{10}\sum_{j=0}^{\min(n,8)}c_{kj}(n)_j k^{n-j}$,
+where $(n)_j=n!/(n-j)!$ and $0^0=1$.
+In Part~1G, \texttt{verify\_paper\_b.py} checks the coefficient
+table on an $11\times9$ interpolation grid and evaluates these integers:
+$d_n=0$ for $0\le n<14$, $d_n>0$ for $14\le n<1000$.
+The term of highest $x$-degree is $27x^{10}$ and
+$\sum_{k<10,j}|c_{kj}|=138358$. For $n\ge1000$ the remaining
+contribution has absolute value at most $138358\,n^8 9^n$.
+At $n=1000$ this is less than $27\cdot10^n$, and its ratio to that
+quantity decreases thereafter since $9(1001/1000)^8<10$.
+Thus the entire Taylor series is nonnegative on $[0,\infty)$, proving (1).
+Part (2) follows from Fradelizi's theorem as shown above.
+For the matrix forms in (1) and (2), write $w=a_l-a_h$, $H^+=\{w\cdot x\ge0\}$,
+$c_k=H_k\E_{F_k}\min(s_h,s_l)$, and
+$q_k=H_k\Area_2(F_k\cap H^+)/A_k$. Summing over all facets,
+radial integration gives $\E_P|w\cdot x|=\frac32(1-\sum c_k)$ and
+$\E_P(w\cdot x)^2=\frac{12}{5}(\Sigma_U^{(h)}+\Sigma_U^{(l)}-2\Sigma_M^{(h,l)})$.
+The divergence theorem for a constant field on $P\cap H^+$ gives
+$\sum q_k a_k=f(0)w/(3\|w\|_2)$, since $f(0)$ is the central section area
+divided by $V$. Substitution gives the two stated matrices.
+
+For (3), put $\Delta=f_1-f_2$ and $M=\max_P|\Delta|$. Maximize
+$\E[\Delta^2-2f_1 f_2-M\Delta]$ over log-concave laws
+on $P$ with $\E\Delta\ge0$. By \cite[Theorem~2]{fradelizi2004extreme},
+a maximizer is a point mass with $\Delta\ge0$, where the expression
+is nonpositive, or a log-affine segment with $\E\Delta=0$.
+A zero common mean forces both functions to vanish almost surely.
+Otherwise divide by the common mean and use $U\in[0,1]$ on the segment.
+Write $f_1=1+a(U-m)$ and $f_2=1+b(U-m)$, where $m=\E U$,
+$v=\Var U$, and $a,b\in[-1/(1-m),1/m]$. The box residual
+$2+v(4ab-a^2-b^2)$ is separately concave. Equal corners give positive
+values; opposite corners require $2p^2-(1+2p)v\ge0$, with $p=m(1-m)$.
+For a density proportional to $e^{-tU}$ take $t\ge0$ by reflection.
+At $t=0$ the opposite corners give equality. Otherwise set $x=e^t$,
+$y=x-1$, $D=ty$, $P_0=(y-t)(tx-y)$ and $V_0=y^2-xt^2$.
+Integration gives $p=P_0/D^2$ and $v=V_0/D^2$.
+The even entire function
+\[
+ B(t)=e^{-2t}\bigl[2P_0^2-(D^2+2P_0)V_0\bigr]/4
+\]
+has vanishing derivatives through order eight. Expanding the exponentials,
+with $z=2n\ge6$,
+\[
+ B^{(2n)}(0)=\tfrac{4^n}{8}(z^2-13z+16)
+ +\tfrac12 z(z-1)(z-2)(z-5)+4z(z-1)+6z-8 .
+\]
+This is $420$ for $n=5$ and positive for $n\ge6$, since
+$z^2-13z+16\ge4$ for $z\ge12$. This proves the box bound.
+For the product inequality normalize both positive means to one.
+Then $4\le\E(f_1+f_2)^2\le6\E(f_1f_2)$; zero means are immediate.
+\end{proof}
+
+\subsection{The facet transition identity and subset bounds}
+\label{subsec:t6}
+
+\begin{theorem}[Facet Transition Identity and Arbitrary-Subset T6]
+\label{thm:t6}
+Let $S_{km} = 3\mu_{mk}$ ($S_{kk} = 0$). Every centered $3$-dimensional convex
+polytope satisfies the identity
+\begin{equation}
+\label{eq:s2-identity}
+  S^2 + S = 12 H \mathbf{1}^T, \qquad \Tr(S) = 0.
+\end{equation}
+Consequently, proved algebraically in full $3$-dimensional generality:
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{(Full-source bounds)} For every facet $h$ and pair $h \ne k$,
+  \begin{equation}
+  \label{eq:t6-full}
+    \sum_{m \ne h} \mu_{mh} \ge 4 H_h, \qquad
+    9\mu_{hk} + 10\sum_{m \ne h, k}\mu_{mk} \ge 36 H_k.
+  \end{equation}
+  Equality in the first bound holds precisely when $H_m=1/4$ for every
+  $m$ with $\mu_{mh}>0$, as on tetrahedra.
+\item \textbf{(Arbitrary-Subset Partial-T6)} For any subset
+  $A_o \subseteq \{0, \dots, N-1\} \setminus \{h, k\}$ (with complement $B_o$)
+  and any $A_d \subseteq \{0, \dots, N-1\} \setminus \{h\}$ (with complement $B_d$),
+  \begin{align}
+    10 - \mu_{hk} - 36 H_k + 10\sum_{m \in A_o}(\mu_{mk} - \mu_{hm}) &\ge 0, \label{eq:t6-off} \\
+    5 - 18 H_h + 5\sum_{m \in A_d}(\mu_{mh} - \mu_{hm}) &\ge 0, \label{eq:t6-diag}
+  \end{align}
+  with effective partial-source ratio $9 \cdot \frac{10}{27} = \frac{10}{3}$
+  (and the resulting scalar inequalities lift cleanly via Kronecker products
+  with $X \succeq 0$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $\sum_k S_{ki} s_k(x) = 3 + a_i \cdot x = 4 - s_i(x)$ by
+\eqref{eq:divergence-identities}, integrating over $F_j$ against $3H_j$ times normalized area gives the
+$(j, i)$ entry of \eqref{eq:s2-identity}. The full-source diagonal bound in
+\eqref{eq:t6-full} follows directly from $H_h = \sum_{m \ne h} H_m \mu_{mh}$
+and $H_m \le \frac{1}{4}$. For \eqref{eq:t6-off}, the $(k, h)$ entry of
+\eqref{eq:s2-identity} multiplied by $3$ is
+$36 H_k = 9\mu_{hk} + 27\sum_{m \in A_o}\mu_{hm}\mu_{mk} + 27\sum_{m \in B_o}\mu_{mk}\mu_{hm}$.
+Substituting $1 = \mu_{hk} + \sum_{m \in A_o}\mu_{hm} + \sum_{m \in B_o}\mu_{hm}$
+into the left-hand side of \eqref{eq:t6-off} gives
+$9\mu_{hk} + 10\sum_{m \in A_o}\mu_{mk} + 10\sum_{m \in B_o}\mu_{hm} - 36 H_k
+= \sum_{m \in A_o}(10 - 27\mu_{hm})\mu_{mk} + \sum_{m \in B_o}(10 - 27\mu_{mk})\mu_{hm} \ge 0$,
+which is nonnegative term-by-term from $\mu_{ab} \le \frac{10}{27}$
+\eqref{eq:mu-cap}. In particular, for $B_o=\varnothing$ the slack
+in the full-source off-diagonal bound in \eqref{eq:t6-full} is exactly
+$\sum_{m\ne h,k}(10-27\mu_{hm})\mu_{mk}\ge0$. The coefficient
+$36$ on $H_k$ is optimal with the left-hand coefficients fixed:
+truncate a tetrahedron close to its apex, taking $k$ as the new facet
+and $h$ as the opposite base. As the cut tends to the apex, the centroid
+converges to the tetrahedral centroid, so the normalized base slack
+tends uniformly to $4$ on $F_k$ and each side slack tends uniformly
+to zero there. Dividing the left side of the full-source bound by $H_k$
+therefore gives a limit of $36$.
+Setting $k = h$ gives $18 H_h = \frac{27}{2}\sum_{m \ne h}\mu_{hm}\mu_{mh}$
+and yields \eqref{eq:t6-diag} identically.
+\end{proof}
+
+\subsection{Covariance, normal inertia and energy bounds}
+\label{subsec:t10-t8}
+
+\begin{theorem}[T10 LYZ Covariance--Normal LMI and T8 $Z$-Energy Bound]
+\label{thm:t10-t8}
+Let $P \subset \R^3$ be a centered convex $N$-face polytope with volume
+covariance $\Sigma_P$ and normal inertia $M_H = \sum_{k=0}^{N-1} H_k a_k a_k^T$.
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{(T10, Polytope Specialization of Lutwak--Yang--Zhang 2002)}
+  The $6 \times 6$ Loewner matrix inequality
+  \begin{equation}
+  \label{eq:t10}
+    \begin{pmatrix} \frac{5}{3}\Sigma_P & \frac{1}{3}I_3 \\ \frac{1}{3}I_3 & M_H \end{pmatrix} \succeq 0
+    \qquad\Longleftrightarrow\qquad
+    M_H \succeq \frac{1}{15}\Sigma_P^{-1}
+  \end{equation}
+  holds (equivalently $\Gamma_{-2}P \subset \Gamma_2 P$ in the sense of
+  \cite[Section~9, Theorem]{lutwak2002cramer}, with $\Gamma_{-2}$ defined in
+  \cite[eq.~(11$^*$)]{lutwak2000ellipsoid}). Taking traces yields
+  $\sum_{k=0}^{N-1} H_k \Var_P(s_k) = \Tr(M_H \Sigma_P) \ge \frac{1}{5}$, or
+  equivalently $\sum_{k=0}^{N-1} H_k \Sigma_U^{(k)} \ge \frac{1}{3}$.
+\item \textbf{(T8 $Z$-Energy Bound)} For every $v \in \R^3$ and every
+  facet $j \in \{0, \dots, N-1\}$,
+  \begin{equation}
+  \label{eq:t8}
+    (v \cdot a_j)^2 \le 9 \sum_{k=0}^{N-1} H_k (v \cdot a_k)^2.
+  \end{equation}
+  Equivalently, $\max_j a_j^T M_H^{-1} a_j \le 9$.
+\item \textbf{(Exact $(V=19, F=34)$ Lower Witness)} There exists an explicit
+  exact-rational $3$-polytope with $V = 19$ vertices and $F = 34$ facets
+  (\texttt{witness\_t8\_19\_34.json}) satisfying
+  \[
+    \max_{0 \le j < 34} a_j^T M_H^{-1} a_j = 4.277324124250003\ldots .
+  \]
+  Restricting the direction to a nonzero cross product
+  $w=a_{i_0}\times a_{i_1}$ still gives
+  \[
+    \max_{i_0,i_1,j:\,w\ne0}\frac{(w\cdot a_j)^2}{w^T M_H w}
+      >4.269579122406,
+  \]
+  pinning the optimal constant $C_{T8}$ for \eqref{eq:t8} to $[4.277324124250003, 9]$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $f_k = \E_{F_k}[x]$ be the centroid of facet $F_k$. Applying the divergence
+theorem to $(u \cdot x)v$ gives $\sum_k H_k f_k a_k^T = \frac{1}{3}I_3$. Applying
+divergence to $(u \cdot x)^2 x$ (with radial factor $\E_{\mathrm{cone}}[t^2] = \frac{3}{5}$)
+and facetwise Jensen ($\E_{F_k}[x x^T] \succeq f_k f_k^T$) gives
+$\frac{5}{3}\Sigma_P = \sum_k H_k \E_{F_k}[x x^T] \succeq \sum_k H_k f_k f_k^T$.
+Summing $H_k \binom{f_k}{a_k}\binom{f_k}{a_k}^T \succeq 0$ immediately yields the
+$6 \times 6$ LMI \eqref{eq:t10}. By Cauchy--Schwarz and \eqref{eq:t10}, for any
+$v \in \R^3$,
+$(v \cdot a_j)^2 \le (a_j^T \Sigma_P a_j)(v^T \Sigma_P^{-1} v) \le 15\Var_P(s_j)(v^T M_H v) \le 9\sum_k H_k (v \cdot a_k)^2$
+by Berwald's reverse H\"older inequality \cite{berwald1947verallgemeinerung}, which gives
+$\E_P s_j^2\le(4^2/10)(\E_P s_j)^2$. Choosing $v = M_H^{-1}a_j$ yields
+$a_j^T M_H^{-1} a_j \le 9$. Part~(3) is verified from exact rational
+$3$-dimensional convex hull coordinates in \texttt{verify\_paper\_b.py} (Part~2).
+\end{proof}
+
+\subsection{Primal Vertex-Cone Moment Inequalities (\texttt{V1}--\texttt{V4}, \texttt{P6/V7})}
+\label{subsec:primal-ace-v}
+
+For mono-unstable polyhedra, $0 = \E_P[x]$ is the volume centroid rather than
+the Santal\'o point, so naive polar duality fails (e.g.\ on the $5$-vertex
+triangular bipyramid). Primal vertex-moment inequalities work directly with
+the vertex shares $W_k$ and vertex inertia $M^{(V)}$ of
+Definition~\ref{def:primal-moments}.
+
+\begin{theorem}[Primal Vertex-Share, Covariance Sandwich, and Halfspace Bounds]
+\label{thm:primal-ace-v}
+Let $P \subset \R^3$ be a centered convex $3$-polytope with vertices
+$v_0, \dots, v_{V-1}$, barycentric vertex shares $W_k$, volume covariance
+$\Sigma_P$, and vertex-share inertia $M^{(V)}$. Then, proved in full $3$-dimensional
+generality:
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{(V1)} $W_k \le \frac{1}{4}$ for every vertex $v_k$
+  (exact equality on tetrahedra and pyramid apices).
+\item \textbf{(V2)} $15\Sigma_P \succeq v_h v_h^T$ for every $h$
+  (the $3$-dimensional Legendre/inertia-ellipsoid containment
+  \cite{milman1989isotropic,kannan1995isoperimetric}, sharp on simplices).
+\item \textbf{(V3 Tetrahedral Covariance Sandwich)}
+  \begin{equation}
+  \label{eq:v3}
+    \frac{3}{20} M^{(V)} \preceq \Sigma_P \preceq \frac{3}{5} M^{(V)}.
+  \end{equation}
+\item \textbf{(V2z and V4)}
+  $9 M^{(V)} \succeq v_h v_h^T$ and
+  $v_h^T M^{(V)} v_h \ge \frac{1}{9}\|v_h\|_2^4$ for every $h$.
+\item \textbf{(P6/V7 Vertex-Share Halfspace Bound)} For every vertex
+  axis $v_h$ (and any unit direction $u$),
+  \begin{equation}
+  \label{eq:p6-v7}
+    \sum_{k : u \cdot v_k \ge 0} W_k \ge \frac{9}{64},
+    \qquad
+    \sum_{k : u \cdot v_k < 0} W_k \ge \frac{9}{64}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1), taking the inner product of $\sum_{i=0}^{N-1} H_i a_i = 0$ with
+$v_k$ gives $\sum_{F_i \ni v_k} H_i + \sum_{F_m \not\ni v_k} H_m (a_m \cdot v_k) = 0$.
+Since $s_m(v_k) = 1 - a_m \cdot v_k \le 4$ by Hammer's asymmetry bound
+\cite{hammer1951centroid}, we have $a_m \cdot v_k \ge -3$ for every $m$, so
+$0 \ge \sum_{F_i \ni v_k} H_i - 3\bigl(1 - \sum_{F_i \ni v_k} H_i\bigr) = 4\sum_{F_i \ni v_k} H_i - 3$,
+yielding $\sum_{F_i \ni v_k} H_i \le \frac{3}{4}$ (see also
+\cite{freyer2023affine}). Since $W_k = \frac{1}{3}\sum_{t \ni v_k} w_t \le \frac{1}{3}\sum_{F_i \ni v_k} H_i$,
+it follows immediately that $W_k \le \frac{1}{4}$.
+For (2), for every unit $u$ let $L=\max_P u\cdot x>0$ and apply
+Lemma~\ref{lem:endpoint-variance} to $1-u\cdot x/L$. Brunn's
+theorem gives the required concavity even when the supporting face
+has zero area. Substituting \eqref{eq:qr-family} gives
+\[
+ \Var(Q)-\tfrac1{15}
+  =\frac{8(1+4r+10r^2+3r^3)}{15(1+2r+3r^2)^2}\ge0 ,
+\]
+including the limiting case $r=\infty$. Applying the same bound to
+$-u$ gives $(u\cdot v_h)^2\le15u^T\Sigma_P u$ for each vertex.
+For (3), summing the exact second-moment tensor
+$s_{2,t} = \frac{1}{12}\bigl((\sum_{v\in t} v)(\sum_{v\in t} v)^T + \sum_{v\in t} v v^T\bigr)$
+over all boundary triangles $t \in \mathcal{T}$ with $\Sigma_P = \frac{3}{5}\sum_t w_t s_{2,t}$
+and $\sum_{v\in t} v v^T \preceq 12 s_{2,t} \preceq 4\sum_{v\in t} v v^T$ gives
+$\frac{3}{20} M^{(V)} \preceq \Sigma_P \preceq \frac{3}{5} M^{(V)}$.
+Combining (2) with the upper inequality of (3) yields $9 M^{(V)} \succeq 15\Sigma_P \succeq v_h v_h^T$,
+and testing against $v_h$ yields \texttt{V4}. Finally, \eqref{eq:p6-v7} is an
+explicit polytope corollary combining \textbf{Gr\"unbaum's halfspace theorem
+\cite[Theorem~2]{grunbaum1960partitions}} ($\Vol_3(P \cap H^\pm)/V \ge \frac{27}{64}$)
+with the $\frac{1}{3}$ boundary-tetrahedron vertex-sharing factor: for
+$H^+ = \{x : u \cdot x \ge 0\}$ (resp.\ $H^- = \{x : u \cdot x < 0\}$), any
+boundary pyramid $\conv(0, t)$ with $\Vol_3(\conv(0, t) \cap H^\pm) > 0$ must
+have at least one vertex $v_k \in t \cap H^\pm$ contributing $w_t/3$ to
+$\sum_{v_k \in H^\pm} W_k$, whence
+$\sum_{v_k \in H^\pm} W_k \ge \frac{1}{3}\sum_{\Vol_3(\conv(0,t)\cap H^\pm)>0} w_t \ge \frac{1}{3}\cdot\frac{27}{64} = \frac{9}{64}$
+(never to be conflated with Gr\"unbaum's constant $\frac{27}{64}$ itself).
+\end{proof}
+
+% ==============================================================================
+\section{Exact Rational Verification and Reproducibility}
+\label{sec:verification}
+% ==============================================================================
+
+To make every analytic certificate and finite-polytope invariant in
+Section~\ref{sec:theorems} independently auditable without floating-point or
+solver-tolerance ambiguity, we provide a standalone verifier
+\texttt{verify\_paper\_b.py} written strictly in the Python standard
+library (\texttt{fractions}, \texttt{itertools}, \texttt{hashlib}, \texttt{json},
+\texttt{math}, \texttt{pathlib}) with zero external dependencies (zero
+\texttt{numpy}, \texttt{scipy}, BLAS, or conic solver calls). Positive
+semidefiniteness of every exact rational symmetric matrix is certified using
+fraction-free Bareiss elimination with complete diagonal pivoting
+\cite{bareiss1968sylvester}.
+
+The archived replay completes all eight analytic groups, the exact
+$(19,34)$ witness, and the twelve control polytopes in Table~\ref{tab:replay}.
+The command \texttt{python -IBS verify\_paper\_b.py} was run in the
+paper directory.
+
+\begin{table}[ht]
+\centering
+\caption{Twelve rational controls. Bounds are checked in exact arithmetic.
+The displayed values are rounded, and the centered-wall column reports a
+numerical eigenvalue estimate.}
+\label{tab:replay}
+\small
+\begin{tabular}{@{}lrr rrrr@{}}
+\toprule
+Polytope & $V$ & $F$ & $T8$ & CW & $\max W$ & $P6_{\min}$ \\
+\midrule
+\texttt{RegularTet} & 4 & 4 & 3.0000 & 1.2500 & 0.2500 & 0.2500 \\
+\texttt{IrregularTet} & 4 & 4 & 3.0000 & 1.2500 & 0.2500 & 0.2500 \\
+\texttt{TriBipyramid} & 5 & 6 & 3.3000 & 1.3252 & 0.2222 & 0.2083 \\
+\texttt{SquarePyramid} & 5 & 5 & 3.0000 & 1.4063 & 0.2500 & 0.2500 \\
+\texttt{Octahedron} & 6 & 8 & 3.0000 & 1.2500 & 0.1667 & 0.1667 \\
+\texttt{TriPrism} & 6 & 5 & 3.0000 & 1.5000 & 0.2037 & 0.3333 \\
+\texttt{Frustum\_r058} & 8 & 6 & 3.3674 & 1.4706 & 0.1646 & 0.4219 \\
+\texttt{PentPyramid} & 6 & 6 & 3.0047 & 1.2771 & 0.2500 & 0.2500 \\
+\texttt{PentBipyramid} & 7 & 10 & 3.1789 & 1.1251 & 0.1833 & 0.1833 \\
+\texttt{Cube} & 8 & 6 & 3.0000 & 1.5000 & 0.1389 & 0.5000 \\
+\texttt{TruncatedTet} & 12 & 8 & 3.4848 & 1.2736 & 0.0942 & 0.3225 \\
+\texttt{Icosahedron\_Rat} & 12 & 20 & 3.0048 & 0.6547 & 0.0833 & 0.5000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The SHA-256 digest list \texttt{SHA256SUMS\_PAPER\_B.txt} covers the
+verifier, the rational witness and the archived replay.
+The unrestricted witness maximum is evaluated over every facet.
+Cross products are shortlisted numerically and the reported lower
+bound is checked on an exact rational direction.
+
+% ==============================================================================
+\section{Open Problems}
+\label{sec:open-problems}
+% ==============================================================================
+
+We record three sharp quantitative open problems emerging directly from our
+theoretical bounds and large-scale exact audits.
+
+\begin{problem}[Centered Wall $\le \frac{3}{2}$]
+\label{prob:centered-wall}
+Does every centered convex body $P\subset\R^3$ satisfy
+$3H_k\E_{F_k}[g^2]\le (3/2)\E_P[g^2]$ for every facet $F_k$ and
+every centered affine $g$? Corollary~\ref{cor:cw-one-dimensional}
+settles the case where $g$ depends only on the facet slack.
+A general $g$ can vary within a fixed slice, so its boundary second
+moment is not determined by the slack distribution.
+\end{problem}
+
+\begin{problem}[Sharp $Z$-Energy Constant $C_{T8}$]
+\label{prob:sharp-t8}
+Determine the sharp constant
+\[
+  C_{T8} = \sup_{P \subset \R^3}\; \max_{0 \le j < N} a_j^T M_H^{-1} a_j
+  \in [4.277324124250003,\, 9],
+\]
+where the upper bound $9$ is Theorem~\ref{thm:t10-t8}(2) and the lower bound
+is certified by the exact rational $(V=19, F=34)$ polytope in
+\texttt{witness\_t8\_19\_34.json}.
+\end{problem}
+
+\begin{problem}[Sharp Primal Vertex-Inertia Constants \texttt{V3} and \texttt{V2z}]
+\label{prob:sharp-v3-v2z}
+In Theorem~\ref{thm:primal-ace-v}, determine the sharp lower constant
+$c_{V3} \in [\frac{3}{20}, \frac{1}{5}]$ such that $c_{V3} M^{(V)} \preceq \Sigma_P$
+for all centered convex $3$-polytopes, and the sharp constant
+$C_{V2z} \in [3,9]$ such that $C_{V2z} M^{(V)} \succeq v_h v_h^T$
+(a centered tetrahedron has $W_i=1/4$ and $v_i^T(M^{(V)})^{-1}v_i=3$).
+The value $5.437273$ on a $(V=9,F=14)$ polytope and the \texttt{V3}
+spectral minimum $0.2000$ across $1.39\times 10^6$ polytopes are numerical
+observations.
+\end{problem}
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

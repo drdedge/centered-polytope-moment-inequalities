@@ -1,0 +1,219 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{bareiss1968sylvester}
+Erwin~H. Bareiss, \emph{Sylvester's identity and multistep integer-preserving
+  {G}aussian elimination}, Mathematics of Computation \textbf{22} (1968),
+  no.~103, 565--578.
+
+\bibitem{baumbach2026polynomial}
+Tom Baumbach and Martin Henk, \emph{On polynomial inequalities for cone-volumes
+  of polytopes}, Canadian Mathematical Bulletin (2026), 1--25, Accepted
+  manuscript, published online 20 November 2026.
+
+\bibitem{berwald1947verallgemeinerung}
+Ludwig Berwald, \emph{Verallgemeinerung eines {M}ittelwertsatzes von {J}.
+  {F}avard f{\"u}r positive konkave {F}unktionen}, Acta Mathematica \textbf{79}
+  (1947), 17--37.
+
+\bibitem{bobkovledoux2019empirical}
+Sergey Bobkov and Michel Ledoux, \emph{One-dimensional empirical measures,
+  order statistics, and kantorovich transport distances}, vol. 261, Memoirs of
+  the American Mathematical Society, no. 1259, American Mathematical Society,
+  2019.
+
+\bibitem{bobkov2011concentration}
+Sergey Bobkov and Mokshay Madiman, \emph{Concentration of the information in
+  data with log-concave distributions}, The Annals of Probability \textbf{39}
+  (2011), no.~4, 1528--1543.
+
+\bibitem{bobkov1999isoperimetric}
+Sergey~G. Bobkov, \emph{Isoperimetric and analytic inequalities for log-concave
+  probability measures}, The Annals of Probability \textbf{27} (1999), no.~4,
+  1903--1921.
+
+\bibitem{borell1975convex}
+Christer Borell, \emph{Convex set functions in {$d$}-space}, Periodica
+  Mathematica Hungarica \textbf{6} (1975), no.~2, 111--136.
+
+\bibitem{boroczky2016cone}
+K{\'a}roly~J. B{\"o}r{\"o}czky and Martin Henk, \emph{Cone-volume measure of
+  general centered convex bodies}, Advances in Mathematics \textbf{286} (2016),
+  703--721.
+
+\bibitem{bozoki2024smallest}
+S{\'a}ndor Boz{\'o}ki, G{\'a}bor Domokos, D{\'a}vid Papp, and Krisztina
+  Reg{\H{o}}s, \emph{The smallest mono-unstable, homogeneous convex polyhedron
+  has at least 7 vertices}, 2024, Preprint (submitted).
+
+\bibitem{davis2024rational}
+Maria~M. Davis and D{\'a}vid Papp, \emph{Rational dual certificates for
+  weighted sums-of-squares polynomials with boundable bit size}, Journal of
+  Symbolic Computation \textbf{121} (2024), 102254.
+
+\bibitem{delaat2025conic}
+David de~Laat and Frank Vallentin, \emph{Conic optimization for extremal
+  geometry}, 2025.
+
+\bibitem{dostert2021exact}
+Maria Dostert, David de~Laat, and Philippe Moustrou, \emph{Exact semidefinite
+  programming bounds for packing problems}, SIAM Journal on Optimization
+  \textbf{31} (2021), no.~2, 1433--1458.
+
+\bibitem{eller2024affine}
+Katharina Eller and Ansgar Freyer, \emph{The affine subspace concentration
+  inequality for centered convex bodies}, 2024.
+
+\bibitem{nayar2020sharp}
+Alexandros Eskenazis, Piotr Nayar, and Tomasz Tkocz, \emph{Sharp comparison of
+  moments and the log-concave moment problem}, Advances in Mathematics
+  \textbf{334} (2018), 389--416.
+
+\bibitem{fradelizi1997sections}
+Matthieu Fradelizi, \emph{Sections of convex bodies through their centroid},
+  Archiv der Mathematik \textbf{69} (1997), no.~6, 515--522.
+
+\bibitem{fradelizi1999hyperplane}
+\bysame, \emph{Hyperplane sections of convex bodies in isotropic position},
+  Beitr{\"a}ge zur Algebra und Geometrie \textbf{40} (1999), no.~1, 163--183.
+
+\bibitem{fradelizi2004extreme}
+Matthieu Fradelizi and Olivier Gu{\'e}don, \emph{The extreme points of subsets
+  of {$s$}-concave probabilities and a geometric localization theorem},
+  Discrete \& Computational Geometry \textbf{31} (2004), no.~2, 327--335.
+
+\bibitem{fradelizi2006generalized}
+\bysame, \emph{A generalized localization theorem and geometric inequalities
+  for convex bodies}, Advances in Mathematics \textbf{204} (2006), no.~2,
+  509--529.
+
+\bibitem{freyer2023affine}
+Ansgar Freyer, Martin Henk, and Christian Kipp, \emph{Affine subspace
+  concentration conditions for centered polytopes}, Mathematika \textbf{69}
+  (2023), no.~2, 458--472.
+
+\bibitem{goldberg1969stability}
+Michael Goldberg and R.~K. Guy, \emph{Stability of polyhedra (solution to
+  problem 66-12 by {J. H. Conway} and {R. K. Guy})}, SIAM Review \textbf{11}
+  (1969), no.~1, 78--82, Contains J. H. Conway's 19-face monostable polyhedron
+  and proof that no homogeneous tetrahedron is monostable; frequently cited
+  informally as Conway and Guy (1969).
+
+\bibitem{grunbaum1960partitions}
+Branko Gr{\"u}nbaum, \emph{Partitions of mass-distributions and of convex
+  bodies by hyperplanes}, Pacific Journal of Mathematics \textbf{10} (1960),
+  no.~4, 1257--1261.
+
+\bibitem{hammer1951centroid}
+Preston~C. Hammer, \emph{The centroid of a convex body}, Proceedings of the
+  American Mathematical Society \textbf{2} (1951), 522--525.
+
+\bibitem{henk2014cone}
+Martin Henk and Eva Linke, \emph{Cone-volume measures of polytopes}, Advances
+  in Mathematics \textbf{253} (2014), 50--62.
+
+\bibitem{hensley1980slicing}
+Douglas Hensley, \emph{Slicing convex bodies---bounds for slice area in terms
+  of the body's covariance}, Proceedings of the American Mathematical Society
+  \textbf{79} (1980), no.~4, 619--625.
+
+\bibitem{kannan1995isoperimetric}
+Ravi Kannan, L{\'a}szl{\'o} Lov{\'a}sz, and Mikl{\'o}s Simonovits,
+  \emph{Isoperimetric problems for convex bodies and a localization lemma},
+  Discrete \& Computational Geometry \textbf{13} (1995), no.~3--4, 541--559.
+
+\bibitem{lee2026dual}
+Joonyeob Lee, D{\'a}vid Papp, and Anita Varga, \emph{Dual certificates of
+  primal cone membership}, SIAM Journal on Optimization \textbf{36} (2026),
+  no.~3, 1947--1971.
+
+\bibitem{letwin2024grunbaum}
+Brayden Letwin and Vladyslav Yaskin, \emph{A generalization of {G}r{\"u}nbaum's
+  inequality}, 2024, Israel Journal of Mathematics, to appear.
+
+\bibitem{lovasz1993random}
+L{\'a}szl{\'o} Lov{\'a}sz and Mikl{\'o}s Simonovits, \emph{Random walks in a
+  convex body and an improved volume algorithm}, Random Structures \&
+  Algorithms \textbf{4} (1993), no.~4, 359--412.
+
+\bibitem{lovasz2007geometry}
+L{\'a}szl{\'o} Lov{\'a}sz and Santosh Vempala, \emph{The geometry of logconcave
+  functions and sampling algorithms}, Random Structures \& Algorithms
+  \textbf{30} (2007), no.~3, 307--358.
+
+\bibitem{lutwak2000lp}
+Erwin Lutwak, Deane Yang, and Gaoyong Zhang, \emph{{$L_p$} affine isoperimetric
+  inequalities}, Journal of Differential Geometry \textbf{56} (2000), no.~1,
+  111--132.
+
+\bibitem{lutwak2000ellipsoid}
+\bysame, \emph{A new ellipsoid associated with convex bodies}, Duke
+  Mathematical Journal \textbf{104} (2000), no.~3, 375--390.
+
+\bibitem{lutwak2002cramer}
+\bysame, \emph{The {C}ram{\'e}r--{R}ao inequality for star bodies}, Duke
+  Mathematical Journal \textbf{112} (2002), no.~1, 59--81.
+
+\bibitem{melbourne2026simplex}
+James Melbourne, Michael Roysdon, Colin Tang, and Tomasz Tkocz, \emph{From
+  simplex slicing to sharp reverse {H}{\"o}lder inequalities}, Journal of the
+  London Mathematical Society \textbf{113} (2026), no.~3, e70461.
+
+\bibitem{milman1989isotropic}
+Vitali~D. Milman and Alain Pajor, \emph{Isotropic position and inertia
+  ellipsoids and zonoids of the unit ball of a normed {$n$}-dimensional space},
+  Geometric Aspects of Functional Analysis: Israel Seminar (GAFA) 1987--88
+  (Joram Lindenstrauss and Vitali~D. Milman, eds.), Lecture Notes in
+  Mathematics, vol. 1376, Springer, Berlin, 1989, pp.~64--104.
+
+\bibitem{myroshnychenko2026boundary}
+Sergii Myroshnychenko, Dmitry Ryabogin, Kateryna Tatarko, and Vladyslav Yaskin,
+  \emph{The sharp bound on the distance between the centers of mass of a convex
+  body and its boundary}, 2026.
+
+\bibitem{myroshnychenko2018sections}
+Sergii Myroshnychenko, Matthew Stephen, and Ning Zhang, \emph{Gr{\"u}nbaum's
+  inequality for sections}, Journal of Functional Analysis \textbf{275} (2018),
+  no.~9, 2516--2537.
+
+\bibitem{myroshnychenko2024projection}
+Sergii Myroshnychenko, Kateryna Tatarko, and Vladyslav Yaskin, \emph{How far
+  apart can the projection of the centroid of a convex body and the centroid of
+  its projection be?}, Mathematische Annalen \textbf{390} (2024), 1155--1169.
+
+\bibitem{reshetov2014unistable}
+Alexander Reshetov, \emph{A unistable polyhedron with 14 faces}, International
+  Journal of Computational Geometry \& Applications \textbf{24} (2014), no.~1,
+  39--59.
+
+\bibitem{schneider2014convex}
+Rolf Schneider, \emph{Convex bodies: The {B}runn--{M}inkowski theory}, 2nd ed.,
+  Encyclopedia of Mathematics and its Applications, vol. 151, Cambridge
+  University Press, Cambridge, 2014.
+
+\bibitem{spingarn1993inequality}
+Jonathan~E. Spingarn, \emph{An inequality for sections and projections of a
+  convex set}, Proceedings of the American Mathematical Society \textbf{118}
+  (1993), 1219--1224.
+
+\bibitem{stephen2017grunbaum}
+Matthew Stephen and Ning Zhang, \emph{Gr{\"u}nbaum's inequality for
+  projections}, Journal of Functional Analysis \textbf{272} (2017), no.~6,
+  2628--2640.
+
+\bibitem{yuan2007extremum}
+Jun Yuan, Lin Si, and Gangsong Leng, \emph{Extremum properties of the new
+  ellipsoid}, Tamkang Journal of Mathematics \textbf{38} (2007), no.~2,
+  159--165.
+
+\bibitem{ziegler1995lectures}
+G{\"u}nter~M. Ziegler, \emph{Lectures on polytopes}, Graduate Texts in
+  Mathematics, vol. 152, Springer-Verlag, New York, 1995.
+
+\end{thebibliography}

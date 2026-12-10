@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use or cite this manuscript, verifier, or rational witness archive, please cite it using the metadata below."
+title: "Sharp Facet-to-Volume Moment Inequalities and Covariance Bounds for Centered Convex Polytopes"
+type: software
+authors:
+  - family-names: "Edgeley"
+    given-names: "David S."
+    email: "d.s.edgeley@gmail.com"
+    orcid: "https://orcid.org/0009-0005-9120-0802"
+    affiliation: "Independent Researcher"
+license: CC-BY-4.0
+repository-code: "https://github.com/drdedge/centered-polytope-moment-inequalities"
+keywords:
+  - "convex polytopes"
+  - "cone-volume measure"
+  - "centroidal inequalities"
+  - "KLS localization lemma"
+  - "Legendre ellipsoid"
+  - "exact rational certification"
+  - "Mobius positivity"
+preferred-citation:
+  type: article
+  title: "Sharp Facet-to-Volume Moment Inequalities and Covariance Bounds for Centered Convex Polytopes"
+  authors:
+    - family-names: "Edgeley"
+      given-names: "David S."
+      orcid: "https://orcid.org/0009-0005-9120-0802"
+  year: 2026

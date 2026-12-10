@@ -1,0 +1,72 @@
+# Sharp Facet-to-Volume Moment Inequalities and Covariance Bounds for Centered Convex Polytopes
+
+**Author:** David S. Edgeley, Independent Researcher (`d.s.edgeley@gmail.com`)  
+**ORCID:** [https://orcid.org/0009-0005-9120-0802](https://orcid.org/0009-0005-9120-0802)  
+**License:** [CC-BY-4.0](LICENSE)
+
+> *Pre-release review snapshot (`main`):* Tagged release `v1.0.0` and its Zenodo archive DOI will be minted after final manuscript review.
+
+---
+
+## Overview
+
+This repository contains the manuscript, compiled PDF, pure Python standard-library exact rational verifier, exact witness data, and centered-wall subclass supplement for:
+
+> **Sharp Facet-to-Volume Moment Inequalities and Covariance Bounds for Centered Convex Polytopes**
+
+### Summary of Proved Results
+
+- **Facet-to-body localization walls (full 3D generality):**
+  - First-moment cap: $\mu_{hk} \le \frac{10}{27}$ (`P_\mu` exact 3-chart Möbius positivity)
+  - Signed-square wall (`A1`): $3 H_k \mathbb{E}_{F_k}[b^2] \le \frac{52}{25}\,\mathbb{E}_P[b^2]$ (`4`-chart Möbius positivity + integer matrix LMI)
+  - Nonnegative-product wall (`A4a`): $3 H_k \mathbb{E}_{F_k}[g_1 g_2] \le \frac{193}{125}\,\mathbb{E}_P[g_1 g_2]$ (`6`-chart Möbius positivity)
+- **Facet mass vs. slack variance (`A3` & `T9` cuts, full 3D via frustum comparison):**
+  - $2H_h \le \operatorname{Var}_P(s_h)$ (`A3`, exact at prism bases), sharp cone-tangent cut $2\Sigma_U^{(h)} - 8H_h + 1 \ge 0$, and the nonredundant `T9` linear envelope (`5/5` LP non-redundancy verified)
+  - Sharp 1D centered wall $\le \frac{3}{2}$, plus proved 3D subclasses in [`centered-wall/CENTERED_WALL_SUBCLASSES.md`](centered-wall/CENTERED_WALL_SUBCLASSES.md) (centrally symmetric / centroid-reflected facets, $m/L \le \frac{3}{10}$, homothetic slices $\le \frac{81}{64}$, prismatoids, nonlinear two-width tapers, and base-centroid vanishing tests)
+- **Second facet-moment upper envelopes (`D4-Global+` & `D4-GE+`):** Exact 2D convex-perspective envelopes for $U_{hk}$ (global and $3\mu \le 8H$)
+- **1D log-concave & cut-isoperimetric bounds:** `T2` ($\frac{4}{3}$, all-$n$ Taylor certificate), `T3` ($\frac{1}{4}$, Fradelizi), product ($\frac{2}{3}$), and box ($4\mathbb{E}[f_1 f_2] \ge \mathbb{E}[f_1^2] + \mathbb{E}[f_2^2]$)
+- **Transition identity & matrix covariance bounds:**
+  - $S^2 + S = 12 H \mathbf{1}^T$ and full/arbitrary-subset cone inequalities (`T6`)
+  - Polytope Schur LMI (`T10`, $\frac{1}{15}\Sigma_P^{-1} \preceq M_H$) and $Z$-energy bound (`T8` $\le 9$) with an explicit exact rational $(V=19, F=34)$ lower witness achieving $4.277324124250003\ldots$
+  - Primal tetrahedral-inertia inequalities (`V1`–`V4`, `P6/V7` $\ge \frac{9}{64}$)
+
+---
+
+## Repository Contents
+
+| Path | Purpose |
+| --- | --- |
+| [`paper_b_moment_inequalities.pdf`](paper_b_moment_inequalities.pdf) | Compiled `amsart` manuscript PDF |
+| [`paper_b_moment_inequalities.tex`](paper_b_moment_inequalities.tex) | LaTeX manuscript source |
+| [`references.bib`](references.bib) | Primary-source-verified BibTeX bibliography (the 43 cited entries) |
+| [`paper_b_moment_inequalities.bbl`](paper_b_moment_inequalities.bbl) | Generated `amsplain` bibliography for arXiv / reproducible TeX builds |
+| [`verify_paper_b.py`](verify_paper_b.py) | Pure Python 3.12+ standard-library exact rational verifier (zero NumPy/SciPy/BLAS; fraction-free Bareiss PSD checks, Möbius charts, $(19,34)$ witness, 12 control polytopes) |
+| [`witness_t8_19_34.json`](witness_t8_19_34.json) | Exact rational $(V=19, F=34)$ polytope witness for `T8` |
+| [`REPLAY_PAPER_B.txt`](REPLAY_PAPER_B.txt) | Reference exact verification output log |
+| [`centered-wall/CENTERED_WALL_SUBCLASSES.md`](centered-wall/CENTERED_WALL_SUBCLASSES.md) | Proved 3D subclasses for the centered facet wall ($\le \frac{3}{2}$) and open 2D fiber reduction |
+| [`centered-wall/verify_centered_wall_subclasses.py`](centered-wall/verify_centered_wall_subclasses.py) | Exact rational verifier for the centered-wall prismatoid, frustum, and 1,600 nonlinear taper pairs |
+| [`SHA256SUMS.txt`](SHA256SUMS.txt) | SHA-256 digests for all verification, witness, and manuscript artifacts |
+| [`.zenodo.json`](.zenodo.json) / [`CITATION.cff`](CITATION.cff) | Zenodo release and citation metadata |
+
+---
+
+## Reproducibility & Verification
+
+All verification scripts use **only the Python standard library** (`fractions`, `itertools`, `hashlib`, `json`, `math`, `pathlib`, `sys`, `time`) with **zero external packages** and fraction-free Bareiss positive semidefiniteness checks.
+
+From the repository root (Python 3.12+):
+
+```sh
+sha256sum -c SHA256SUMS.txt
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 -IBS verify_paper_b.py
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 -IBS centered-wall/verify_centered_wall_subclasses.py
+```
+
+To rebuild the PDF from source:
+
+```sh
+pdflatex -interaction=nonstopmode paper_b_moment_inequalities.tex
+bibtex paper_b_moment_inequalities
+pdflatex -interaction=nonstopmode paper_b_moment_inequalities.tex
+pdflatex -interaction=nonstopmode paper_b_moment_inequalities.tex
+```

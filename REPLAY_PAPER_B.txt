@@ -1,0 +1,29 @@
+=== PART 1: EXACT RATIONAL 1D / ANALYTIC PAPER B CERTIFICATES ===
+  [PASS] First-moment cap mu <= 10/27 (3-chart Mobius > 0 on [0, inf) + exact shift at r=1/2)
+  [PASS] A1 52/25 4-chart exact Mobius > 0 on [0, inf) (Phi(0.58155)=2.0769319 < 52/25=2.08)
+  [PASS] A4a 193/125 6-chart exact Mobius > 0 on [0, inf) (Phi(0.69141)=1.5429301 < 193/125=1.544)
+  [PASS] Centered-Wall 27/13 single-chart P(47/80+t) > 0 (min_coeff=0.001665)
+  [PASS] A3 (exact SOS), 2SU-8H+X = 24r^4(3+14r+24r^2+24r^3+7r^4) >= 0, T9 6-chart Mobius, & 5/5 LP non-redundancy
+  [PASS] D4-Global+ (90,-360,187,-340) & D4-GE+ (10,-40,33,-60) exact 2D concave-variance vertices
+  [PASS] T2 (4/3) centered truncated-exponential certificate, T3 (1/4), product and box all-n series
+  [PASS] T6 off-diagonal and diagonal subset slack polynomial identities
+
+=== PART 2: EXACT RATIONAL (V=19, F=34) T8 WORLD-RECORD WITNESS ===
+  [PASS] witness_t8_19_34.json (V=19, F=34): T8_unc=4.277324124250003 (33889b/33887b) <= 9 | T8_cross=4.269579122406 <= 9 | CW_est=0.937995 <= 3/2 | ACE-V maxW=0.083401<=1/4, P6_min=0.309276>=9/64
+
+=== PART 3: 12 EXACT RATIONAL CONTROL POLYTOPES (DUAL PAPER B + PRIMAL ACE-V) ===
+  [PASS] RegularTet       V= 4 F= 4 | T8=3.0000<=9 | CW=1.2500<=3/2 | maxW=0.2500<=1/4 | P6_min=0.2500>=9/64
+  [PASS] IrregularTet     V= 4 F= 4 | T8=3.0000<=9 | CW=1.2500<=3/2 | maxW=0.2500<=1/4 | P6_min=0.2500>=9/64
+  [PASS] TriBipyramid     V= 5 F= 6 | T8=3.3000<=9 | CW=1.3252<=3/2 | maxW=0.2222<=1/4 | P6_min=0.2083>=9/64
+  [PASS] SquarePyramid    V= 5 F= 5 | T8=3.0000<=9 | CW=1.4063<=3/2 | maxW=0.2500<=1/4 | P6_min=0.2500>=9/64
+  [PASS] Octahedron       V= 6 F= 8 | T8=3.0000<=9 | CW=1.2500<=3/2 | maxW=0.1667<=1/4 | P6_min=0.1667>=9/64
+  [PASS] TriPrism         V= 6 F= 5 | T8=3.0000<=9 | CW=1.5000<=3/2 | maxW=0.2037<=1/4 | P6_min=0.3333>=9/64
+  [PASS] Frustum_r058     V= 8 F= 6 | T8=3.3674<=9 | CW=1.4706<=3/2 | maxW=0.1646<=1/4 | P6_min=0.4219>=9/64
+  [PASS] PentPyramid      V= 6 F= 6 | T8=3.0047<=9 | CW=1.2771<=3/2 | maxW=0.2500<=1/4 | P6_min=0.2500>=9/64
+  [PASS] PentBipyramid    V= 7 F=10 | T8=3.1789<=9 | CW=1.1251<=3/2 | maxW=0.1833<=1/4 | P6_min=0.1833>=9/64
+  [PASS] Cube             V= 8 F= 6 | T8=3.0000<=9 | CW=1.5000<=3/2 | maxW=0.1389<=1/4 | P6_min=0.5000>=9/64
+  [PASS] TruncatedTet     V=12 F= 8 | T8=3.4848<=9 | CW=1.2736<=3/2 | maxW=0.0942<=1/4 | P6_min=0.3225>=9/64
+  [PASS] Icosahedron_Rat  V=12 F=20 | T8=3.0048<=9 | CW=0.6547<=3/2 | maxW=0.0833<=1/4 | P6_min=0.5000>=9/64
+
+witness_t8_19_34.json sha256: 4936ff8e7681c770f087636feca67537dcf6fc25f9a63df6cbaa5f35239f2571
+ALL PAPER B EXACT RATIONAL VERIFICATIONS PASSED 100% in 51.18s (PYTHON 3.12.16 STDLIB)!
