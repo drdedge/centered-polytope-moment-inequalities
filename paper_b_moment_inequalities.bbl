@@ -99,9 +99,8 @@ Ansgar Freyer, Martin Henk, and Christian Kipp, \emph{Affine subspace
 \bibitem{goldberg1969stability}
 Michael Goldberg and R.~K. Guy, \emph{Stability of polyhedra (solution to
   problem 66-12 by {J. H. Conway} and {R. K. Guy})}, SIAM Review \textbf{11}
-  (1969), no.~1, 78--82, Contains J. H. Conway's 19-face monostable polyhedron
-  and proof that no homogeneous tetrahedron is monostable; frequently cited
-  informally as Conway and Guy (1969).
+  (1969), no.~1, 78--82, Solutions item for Problem 66-12 (proposed by J. H.
+  Conway and R. K. Guy); contains Conway's 19-face monostable construction.
 
 \bibitem{grunbaum1960partitions}
 Branko Gr{\"u}nbaum, \emph{Partitions of mass-distributions and of convex
@@ -110,7 +109,7 @@ Branko Gr{\"u}nbaum, \emph{Partitions of mass-distributions and of convex
 
 \bibitem{hammer1951centroid}
 Preston~C. Hammer, \emph{The centroid of a convex body}, Proceedings of the
-  American Mathematical Society \textbf{2} (1951), 522--525.
+  American Mathematical Society \textbf{2} (1951), no.~4, 522--525.
 
 \bibitem{henk2014cone}
 Martin Henk and Eva Linke, \emph{Cone-volume measures of polytopes}, Advances
@@ -184,7 +183,8 @@ Sergii Myroshnychenko, Matthew Stephen, and Ning Zhang, \emph{Gr{\"u}nbaum's
 \bibitem{myroshnychenko2024projection}
 Sergii Myroshnychenko, Kateryna Tatarko, and Vladyslav Yaskin, \emph{How far
   apart can the projection of the centroid of a convex body and the centroid of
-  its projection be?}, Mathematische Annalen \textbf{390} (2024), 1155--1169.
+  its projection be?}, Mathematische Annalen \textbf{390} (2024), no.~1,
+  1155--1169.
 
 \bibitem{reshetov2014unistable}
 Alexander Reshetov, \emph{A unistable polyhedron with 14 faces}, International
@@ -199,7 +199,7 @@ Rolf Schneider, \emph{Convex bodies: The {B}runn--{M}inkowski theory}, 2nd ed.,
 \bibitem{spingarn1993inequality}
 Jonathan~E. Spingarn, \emph{An inequality for sections and projections of a
   convex set}, Proceedings of the American Mathematical Society \textbf{118}
-  (1993), 1219--1224.
+  (1993), no.~4, 1219--1224.
 
 \bibitem{stephen2017grunbaum}
 Matthew Stephen and Ning Zhang, \emph{Gr{\"u}nbaum's inequality for
@@ -208,8 +208,14 @@ Matthew Stephen and Ning Zhang, \emph{Gr{\"u}nbaum's inequality for
 
 \bibitem{vallentin2026conic}
 Frank Vallentin, \emph{Conic optimization for extremal geometry}, Proceedings
-  of the International Congress of Mathematicians 2026, vol.~7, 2026,
-  arXiv:2510.06960, pp.~229--248.
+  of the International Congress of Mathematicians 2026 (Susan Friedlander and
+  Yuri Tschinkel, eds.), vol.~7, 2026, Invited Lectures (Sections 15--20);
+  arXiv:2510.06960 [math.OC], pp.~229--248.
+
+\bibitem{wu2023affine}
+Kuang-Yu Wu, \emph{Affine subspace concentration conditions}, {\'E}pijournal de
+  G{\'e}om{\'e}trie Alg{\'e}brique \textbf{7} (2023), Art.~16, epiga:9382;
+  arXiv:2201.06062 [math.AG].
 
 \bibitem{yuan2007extremum}
 Jun Yuan, Lin Si, and Gangsong Leng, \emph{Extremum properties of the new

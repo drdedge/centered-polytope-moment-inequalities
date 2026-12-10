@@ -119,37 +119,53 @@ $\Vol_n(P \cap H^+)/\Vol_n(P) \ge (\frac{n}{n+1})^n$
 decades, these have grown into several active directions:
 \begin{enumerate}[label=(\roman*)]
 \item \emph{Cone-volume measure and subspace concentration.} For centered
-  polytopes and general centered convex bodies, Henk--Linke \cite{henk2014cone}
-  and B\"or\"oczky--Henk \cite{boroczky2016cone} proved the sharp subspace
-  concentration inequalities $\sum_{a_i \in L} H_i \le \frac{\dim L}{n}$,
-  recently extended to affine subspace concentration by Freyer--Henk--Kipp
-  \cite{freyer2023affine} and Eller--Freyer \cite{eller2024affine}, and to
-  polynomial cone-volume inequalities by Baumbach--Henk
-  \cite{baumbach2026polynomial}.
+  polytopes, Henk--Linke \cite{henk2014cone} proved the sharp subspace
+  concentration inequality $\sum_{a_i \in L} H_i \le \frac{\dim L}{n}$ for
+  linear subspaces $L$, and B\"or\"oczky--Henk \cite[Theorem~1.1]{boroczky2016cone}
+  extended it to normalized cone-volume measures of general centered convex
+  bodies. For affine subspaces $A$, the sharp concentration bound is
+  $(\dim A + 1)/(n + 1)$, proved by Wu \cite{wu2023affine} for smooth reflexive
+  lattice polytopes, by Freyer--Henk--Kipp \cite{freyer2023affine} for centered
+  polytopes, and by Eller--Freyer \cite[Theorem~1.2]{eller2024affine} for
+  general centered convex bodies; Baumbach--Henk
+  \cite[Theorem~1.4]{baumbach2026polynomial} further proved semialgebraicity of
+  the set of cone-volume vectors for fixed positively spanning outer normals.
 \item \emph{Legendre and dual $L_{-2}$ ellipsoids.} Lutwak, Yang, and Zhang
   introduced the dual ellipsoid $\Gamma_{-2}K$ \cite{lutwak2000ellipsoid} (see
-  also \cite{lutwak2000lp,yuan2007extremum}) and established the geometric
-  Cram\'er--Rao inclusion $\Gamma_{-2}K \subset \Gamma_2 K$
-  \cite[Section~9, Theorem]{lutwak2002cramer}, bounding the inverse volume
-  covariance $\Sigma_P^{-1}$ from above by the cone-volume normal inertia
-  $M_H$.
+  also \cite{lutwak2000lp} for related $L_p$ affine isoperimetric
+  inequalities and \cite{yuan2007extremum} for extremal properties of
+  $\Gamma_{-2}K$) and established the geometric Cram\'er--Rao inclusion
+  $\Gamma_{-2}K \subset \Gamma_2 K$ \cite[Section~9, Theorem]{lutwak2002cramer},
+  bounding the inverse volume covariance $\Sigma_P^{-1}$ from above by the
+  cone-volume normal inertia $M_H$.
 \item \emph{Localization, log-concave moments, and centroid extensions.} The
-  needle localization method of Lov\'asz--Simonovits \cite{lovasz1993random}
-  and Kannan--Lov\'asz--Simonovits \cite{kannan1995isoperimetric} (together
-  with extreme-point characterizations of $s$-concave densities
-  \cite{borell1975convex,fradelizi2004extreme,fradelizi2006generalized} and
-  generalizations of Berwald's inequality \cite{berwald1947verallgemeinerung})
-  reduces $n$-dimensional convex-body moment ratios to one-dimensional needles.
-  Recent work continues to sharpen centroidal projection, boundary-centroid,
-  section, and reverse H\"older inequalities, including
-  \cite{hensley1980slicing,milman1989isotropic,bobkov1999isoperimetric,bobkov2011concentration,lovasz2007geometry,spingarn1993inequality,stephen2017grunbaum,myroshnychenko2018sections,nayar2020sharp,myroshnychenko2024projection,letwin2024grunbaum,melbourne2026simplex,myroshnychenko2026boundary}.
-\item \emph{Exact semidefinite certification.} In extremal discrete and convex
-  geometry \cite{dostert2021exact,vallentin2026conic,davis2024rational,lee2026dual},
-  converting analytic inequalities into exact linear or Kronecker-lifted matrix
-  constraints on a facet Gram matrix allows fraction-free
-  \cite{bareiss1968sylvester} infeasibility proofs for geometric feasibility
-  problems, notably lower bounds on homogeneous monostable and mono-unstable
-  polyhedra \cite{goldberg1969stability,reshetov2014unistable,bozoki2024smallest}.
+  needle localization method of Lov\'asz--Simonovits
+  \cite[Lemma~2.5]{lovasz1993random} and Kannan--Lov\'asz--Simonovits
+  \cite{kannan1995isoperimetric}---combined with Borell's characterization of
+  $s$-concave measures \cite{borell1975convex}, Fradelizi--Gu\'edon's
+  extreme-point characterizations of constrained sets of $s$-concave
+  probabilities \cite[Theorem~2]{fradelizi2004extreme} (and multi-constraint
+  generalizations \cite{fradelizi2006generalized}), and Berwald's reverse
+  H\"older inequality \cite{berwald1947verallgemeinerung}---reduces many
+  one-constraint $n$-dimensional convex-body moment ratios to one-dimensional
+  needles. Related log-concave covariance, isoperimetric, marginal, and
+  information-concentration inequalities appear in
+  \cite{hensley1980slicing,milman1989isotropic,bobkov1999isoperimetric,lovasz2007geometry,bobkov2011concentration},
+  while centroidal section, projection, boundary-centroid, and reverse
+  H\"older comparison bounds continue to be sharpened in
+  \cite{spingarn1993inequality,stephen2017grunbaum,myroshnychenko2018sections,nayar2020sharp,myroshnychenko2024projection,letwin2024grunbaum,melbourne2026simplex,myroshnychenko2026boundary}.
+\item \emph{Exact semidefinite certification.} Exact rational and algebraic
+  semidefinite certification methods have been developed for packing problems
+  and for conic and polynomial optimization
+  \cite{dostert2021exact,vallentin2026conic,davis2024rational,lee2026dual},
+  using fraction-free elimination \cite{bareiss1968sylvester} to verify exact
+  dual feasibility or infeasibility. In homogeneous polyhedral stability,
+  Goldberg and Guy \cite{goldberg1969stability} (presenting Conway and Guy's
+  $19$-face polyhedron) and Reshetov \cite{reshetov2014unistable} ($14$ faces)
+  provide constructive upper bounds on the minimum face count, whereas
+  Boz\'oki et al.\ \cite{bozoki2024smallest} use exact infeasibility
+  certificates to establish the $7$-vertex lower bound for homogeneous
+  mono-unstable polyhedra.
 \end{enumerate}
 
 The purpose of this paper is to isolate, prove, and certify the pure
@@ -161,6 +177,23 @@ lower vertex-inertia inequality proved in every dimension $d$), backed by exact
 rational polynomial, witness, and optimality-sequence verification in
 Section~\ref{sec:verification}; the two remaining open quantitative constants
 are recorded in Section~\ref{sec:open-problems}.
+
+\subsection*{AI Declaration}
+Generative AI tools contributed substantively to this work and its preparation.
+Gemini~4~Neon, used through Antigravity, generated the initial manuscript draft,
+proposed mathematical arguments, and wrote the exact rational verification code.
+OpenAI~Codex was subsequently used for an automated pre-submission review of the
+proof steps, computations, reproducibility package, and bibliographic
+references; that review also proposed the sharp primal vertex-inertia
+lower-bound identity and optimality sequence
+(Theorems~\ref{thm:primal-ace-v}(3) and~\ref{thm:primal-sharpness}), the
+stronger $(V=24, F=23)$ \texttt{T8} witness (Theorem~\ref{thm:t10-t8}(3)), and
+the sharper $\frac{5}{4}$ homothetic transverse centered-wall bound
+(Proposition~\ref{prop:cw-subclasses}(c)), all of which were incorporated into
+this revision and independently re-verified in exact rational arithmetic using
+the pure Python standard-library scripts described in
+Section~\ref{sec:verification}. The listed author takes responsibility for the
+contents of the manuscript and archive.
 
 
 \subsection{Normalization and Moment Notation}
@@ -183,8 +216,12 @@ For $h, l, k \in \{0, \dots, N-1\}$:
 \item The \emph{cone-volume fraction} of the pyramid $\pyr_k = \conv(0, F_k)$ is
   \[
     H_k = \frac{h_k A_k}{3V} = \frac{\Vol_3(\pyr_k)}{V} \in \bigl(0, \tfrac{1}{4}\bigr],
-    \qquad \sum_{k=0}^{N-1} H_k = 1, \qquad \sum_{k=0}^{N-1} H_k a_k = 0.
+    \qquad \sum_{k=0}^{N-1} H_k = 1, \qquad \sum_{k=0}^{N-1} H_k a_k = 0,
   \]
+  where the upper bound $H_k \le \frac{1}{4}$ follows from Hammer's bound or
+  the singleton case of affine subspace concentration
+  \cite{hammer1951centroid,freyer2023affine,eller2024affine} (with equality on
+  pyramids \cite[Theorem~4.1(i)]{eller2024affine}).
 \item Let $\E_{F_k}[\,\cdot\,]$ denote uniform area expectation on $F_k$. The
   \emph{cone-weighted first and scaled second facet moments} are
   \[
@@ -632,7 +669,9 @@ For any distinct facets $h \ne l$, let $w = a_l - a_h$, so the separating
 hyperplane $s_h - s_l = 0$ is $\{x : w \cdot x = 0\}$. Let
 $T = (s_h - s_l)/\|w\|_2 = w \cdot x / \|w\|_2$ be the signed coordinate along
 $w$, whose marginal density $f(t)$ is $\frac{1}{2}$-concave (hence log-concave)
-by Brunn's theorem \cite{borell1975convex,schneider2014convex} and satisfies
+by planar Brunn--Minkowski applied to parallel sections
+\cite[Section~7.1]{schneider2014convex} (cf.\ \cite{borell1975convex} for
+general concave measures) and satisfies
 $f(0) = \Area_2(P \cap \{w \cdot x = 0\}) / V$. Writing $H^+ = \{w \cdot x \ge 0\}$,
 all sums over facets below run over $k = 0, \dots, N-1$ for
 \[
@@ -641,19 +680,19 @@ all sums over facets below run over $k = 0, \dots, N-1$ for
   D_0 = \|w\|_2^2, \qquad
   A_{hl} = w \cdot \sum_{k=0}^{N-1} q_k a_k.
 \]
-For \texttt{T3}, Fradelizi's Theorem~8 \cite{fradelizi1999hyperplane} applies
-directly to all centered log-concave densities. With $\phi(t) = |t|$ and
+For \texttt{T3}, Fradelizi's Theorem~8, equation~(6) \cite{fradelizi1999hyperplane}
+applies directly to all centered log-concave densities. With $\phi(t) = |t|$ and
 $\alpha = 1/(2f(0))$, its lower bound gives
 $\E|T| \ge f(0)\int_{-\alpha}^{\alpha} |t|\,dt = 1/(4f(0))$. Hensley's
 slicing estimates concern covariance and centrally symmetric bodies
-\cite{hensley1980slicing}, and Bobkov and Ledoux's estimates on order statistics
-\cite{bobkovledoux2019empirical} give related comparisons. Melbourne, Roysdon,
-Tang, and Tkocz \cite[Section~3.2]{melbourne2026simplex} pose the forward
-reverse-H\"older comparison for $0 < p < q$, suggest a uniform extremizer, and
-cite the known result for even unimodal laws; Theorem~\ref{thm:log-concave}(1)
-proves the $(p, q) = (1, 2)$ case for arbitrary centered log-concave laws
-without symmetry, and we make no global priority claim for the scalar
-constant.
+\cite{hensley1980slicing}, and Bobkov and Ledoux
+\cite[Proposition~B.2, eqs.~(B.6)--(B.8)]{bobkovledoux2019empirical} give
+related comparisons. Melbourne, Roysdon, Tang, and Tkocz
+\cite[Section~3.2]{melbourne2026simplex} pose the forward comparison of absolute
+moments for $0 < p < q$, suggest a uniform extremizer, and cite the known result
+for even unimodal laws; Theorem~\ref{thm:log-concave}(1) proves the
+$(p, q) = (1, 2)$ case for arbitrary centered log-concave laws without symmetry,
+and we make no global priority claim for the scalar constant.
 
 \begin{theorem}[T2 ($\frac{4}{3}$), T3 ($\frac{1}{4}$), Log-Concave Product ($\frac{2}{3}$), and Box Inequalities]
 \label{thm:log-concave}
@@ -870,7 +909,7 @@ covariance $\Sigma_P$ and normal inertia $M_H = \sum_{k=0}^{N-1} H_k a_k a_k^T$.
   \end{equation}
   holds (equivalently $\Gamma_{-2}P \subset \Gamma_2 P$ in the sense of
   \cite[Section~9, Theorem]{lutwak2002cramer}, with $\Gamma_{-2}$ defined in
-  \cite[eq.~(11$^*$)]{lutwak2000ellipsoid}). Taking traces yields
+  \cite[eqs.~(11) and~(11$^*$)]{lutwak2000ellipsoid}). Taking traces yields
   $\sum_{k=0}^{N-1} H_k \Var_P(s_k) = \Tr(M_H \Sigma_P) \ge \frac{1}{5}$, or
   equivalently $\sum_{k=0}^{N-1} H_k \Sigma_U^{(k)} \ge \frac{1}{3}$.
 \item \textbf{(T8 $Z$-Energy Bound)} For every $v \in \R^3$ and every
@@ -913,7 +952,7 @@ Summing $H_k \binom{f_k}{a_k}\binom{f_k}{a_k}^T \succeq 0$ immediately yields th
 $6 \times 6$ LMI \eqref{eq:t10}. By Cauchy--Schwarz and \eqref{eq:t10}, for any
 $v \in \R^3$,
 $(v \cdot a_j)^2 \le (a_j^T \Sigma_P a_j)(v^T \Sigma_P^{-1} v) \le 15\Var_P(s_j)(v^T M_H v) \le 9\sum_k H_k (v \cdot a_k)^2$
-by Berwald's reverse H\"older inequality \cite{berwald1947verallgemeinerung}, which gives
+by Berwald's reverse H\"older inequality \cite[Satz~7, pp.~34--35]{berwald1947verallgemeinerung}, which gives
 $\E_P s_j^2\le(4^2/10)(\E_P s_j)^2$. Choosing $v = M_H^{-1}a_j$ yields
 $a_j^T M_H^{-1} a_j \le 9$. For Part~(3), the slopes $(r_{i+1}-r_i)/\Delta_i$
 ($\Delta_i = z_{i+1}-z_i$) decrease strictly across the layers, while the
@@ -958,8 +997,9 @@ triangulation. Then, proved in full $3$-dimensional generality:
 \item \textbf{(V1)} $W_k \le \frac{1}{4}$ for every vertex $v_k$
   (exact equality on tetrahedra and pyramid apices).
 \item \textbf{(V2)} $15\Sigma_P \succeq v_h v_h^T$ for every $h$
-  (the $3$-dimensional Legendre/inertia-ellipsoid containment
-  \cite{milman1989isotropic,kannan1995isoperimetric}, sharp on simplices).
+  (the $3$-dimensional nonsymmetric inertia-ellipsoid containment
+  \cite[Theorem~4.1]{kannan1995isoperimetric}, sharp on simplices; cf.\
+  \cite{milman1989isotropic} in the centrally symmetric case).
 \item \textbf{(V3 Sharp Tetrahedral Covariance Sandwich)}
   \begin{equation}
   \label{eq:v3}
@@ -992,7 +1032,7 @@ Since $s_m(v_k) = 1 - a_m \cdot v_k \le 4$ by Hammer's asymmetry bound
 \cite{hammer1951centroid}, we have $a_m \cdot v_k \ge -3$ for every $m$, so
 $0 \ge \sum_{F_i \ni v_k} H_i - 3\bigl(1 - \sum_{F_i \ni v_k} H_i\bigr) = 4\sum_{F_i \ni v_k} H_i - 3$,
 yielding $\sum_{F_i \ni v_k} H_i \le \frac{3}{4}$ (see also
-\cite{freyer2023affine}). Since $W_k = \frac{1}{3}\sum_{t \ni v_k} w_t \le \frac{1}{3}\sum_{F_i \ni v_k} H_i$,
+\cite[Theorem~1.1]{freyer2023affine}). Since $W_k = \frac{1}{3}\sum_{t \ni v_k} w_t \le \frac{1}{3}\sum_{F_i \ni v_k} H_i$,
 it follows immediately that $W_k \le \frac{1}{4}$.
 
 For (2), for every unit $u$ let $L=\max_P u\cdot x>0$ and apply
@@ -1052,7 +1092,7 @@ $\Sigma_P \succeq \frac{1}{d+2} M^{(V)}$, sharp on $d$-simplices.
 Combining (2) with the upper inequality of (3) yields
 $9 M^{(V)} \succeq 15\Sigma_P \succeq v_h v_h^T$, and testing against $v_h$
 yields \texttt{V4}. Finally, \eqref{eq:p6-v7} is an explicit polytope corollary
-combining \textbf{Gr\"unbaum's halfspace theorem \cite[Theorem~2]{grunbaum1960partitions}}
+combining \textbf{Gr\"unbaum's halfspace theorem \cite[Section~3, Theorem~2]{grunbaum1960partitions}}
 ($\Vol_3(P \cap H^\pm)/V \ge \frac{27}{64}$) with the $\frac{1}{3}$
 boundary-tetrahedron vertex-sharing factor: for $H^+ = \{x : u \cdot x \ge 0\}$
 (resp.\ $H^- = \{x : u \cdot x < 0\}$), any boundary pyramid $\conv(0, t)$
@@ -1133,8 +1173,10 @@ library (\texttt{fractions}, \texttt{hashlib}, \texttt{itertools}, \texttt{json}
 \texttt{math}, \texttt{pathlib}, \texttt{sys}, \texttt{time}) with zero external
 dependencies (zero \texttt{numpy}, \texttt{scipy}, BLAS, or conic solver calls).
 Positive semidefiniteness of every exact rational symmetric matrix is certified
-using fraction-free Bareiss elimination with complete diagonal pivoting
-\cite{bareiss1968sylvester}.
+using fraction-free Bareiss elimination \cite{bareiss1968sylvester} with
+complete diagonal pivoting: a positive diagonal pivot reduces positive
+semidefiniteness to its Schur complement, while any PSD remainder with zero
+diagonal must vanish identically by its $2 \times 2$ principal minors.
 
 The archived replay checks all analytic certificate groups, exact derivative
 brackets for the optimal parameters in Theorem~\ref{thm:kls-walls}, the

@@ -4,7 +4,7 @@
 **ORCID:** [https://orcid.org/0009-0005-9120-0802](https://orcid.org/0009-0005-9120-0802)  
 **License:** [CC-BY-4.0](LICENSE)
 
-> *Pre-release review snapshot (`main`):* Tagged release `v1.0.0` and its Zenodo archive DOI will be minted once repository integration is toggled on.
+> *Pre-release review snapshot (`main`):* Zenodo deposit and `v1.0.0` release are held pending Zenodo AI-policy scope confirmation and final author review.
 
 ---
 
@@ -16,7 +16,7 @@ This repository contains the manuscript, compiled PDF, pure Python standard-libr
 
 ### Summary of Proved Results
 
-- **Facet-to-body localization walls (full 3D generality, frustum-attained):**
+- **Facet-to-volume localization walls (full 3D generality, frustum-attained):**
   - First-moment cap: $\mu_{hk} \le \frac{10}{27}$ (`P_\mu` exact 3-chart Möbius positivity; 1D supremum $\approx 0.369930192234$)
   - Signed-square wall (`A1`): $3 H_k \mathbb{E}_{F_k}[b^2] \le \frac{52}{25}\,\mathbb{E}_P[b^2]$ (`4`-chart Möbius positivity; 1D supremum $\approx 2.076931944013$)
   - Nonnegative-product wall (`A4a`): $3 H_k \mathbb{E}_{F_k}[g_1 g_2] \le \frac{193}{125}\,\mathbb{E}_P[g_1 g_2]$ (`6`-chart Möbius positivity; 1D supremum $\approx 1.542930101091$)
@@ -39,7 +39,7 @@ This repository contains the manuscript, compiled PDF, pure Python standard-libr
 | --- | --- |
 | [`paper_b_moment_inequalities.pdf`](paper_b_moment_inequalities.pdf) | Compiled 17-page `amsart` manuscript PDF |
 | [`paper_b_moment_inequalities.tex`](paper_b_moment_inequalities.tex) | LaTeX manuscript source |
-| [`references.bib`](references.bib) | Primary-source-verified BibTeX bibliography (43 cited entries) |
+| [`references.bib`](references.bib) | Primary-source-verified BibTeX bibliography (44 cited entries) |
 | [`paper_b_moment_inequalities.bbl`](paper_b_moment_inequalities.bbl) | Generated `amsplain` bibliography for reproducible TeX / arXiv builds |
 | [`verify_paper_b.py`](verify_paper_b.py) | Pure Python 3.12+ stdlib exact rational verifier (zero NumPy/SciPy/BLAS; Bareiss PSD checks, Möbius charts, optima brackets, `(24,23)` exhaustive cross-product witness, `(19,34)` irregular control, 12 controls + boxed primal identity, and `n=4,8,16,32` optimality sequence) |
 | [`witness_t8_24_23.json`](witness_t8_24_23.json) | Exact integer-vertex $(V=24, F=23)$ polytope witness for `T8` ($4.4302876006637466\ldots$) |
@@ -72,3 +72,15 @@ bibtex paper_b_moment_inequalities
 pdflatex -interaction=nonstopmode paper_b_moment_inequalities.tex
 pdflatex -interaction=nonstopmode paper_b_moment_inequalities.tex
 ```
+
+---
+
+## AI Disclosure
+
+Generative AI tools contributed substantively to this work and its preparation:
+
+- **Gemini 4 Neon** (used through Antigravity) generated the initial manuscript draft, proposed mathematical arguments, and wrote the exact rational verification code.
+- **OpenAI Codex** subsequently performed an automated pre-submission review of the proof steps, computations, reproducibility package, and bibliographic references, and proposed the sharp primal vertex-inertia lower-bound identity and optimality sequence (`Theorems 2.9(3)` and `2.10`), the stronger `(V=24, F=23)` `T8` witness (`Theorem 2.8(3)`), and the sharper `5/4` homothetic transverse centered-wall bound (`Proposition 2.5(c)`).
+
+All results in this repository have been verified in exact rational arithmetic using the standalone Python standard-library scripts above (`verify_paper_b.py` and `centered-wall/verify_centered_wall_subclasses.py`). The listed author takes responsibility for the contents of the manuscript and archive.
+
