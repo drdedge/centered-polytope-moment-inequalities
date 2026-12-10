@@ -3,7 +3,7 @@
 
 Author: David S. Edgeley, Independent Researcher (d.s.edgeley@gmail.com, ORCID: 0009-0005-9120-0802)
 
-Zero external dependencies (uses ONLY Python 3.12 standard library: fractions,
+Zero external dependencies (uses ONLY Python 3.12 standard library: fractions, functools,
 itertools, hashlib, json, math, pathlib, sys, time — ZERO numpy/scipy/solver imports).
 
 Verifies:
@@ -30,6 +30,7 @@ Run from repository root:
 from __future__ import annotations
 
 from fractions import Fraction as F
+from functools import cmp_to_key
 from itertools import combinations, product
 import hashlib
 import json
@@ -320,7 +321,7 @@ def verify_part1_analytic_certificates() -> None:
     assert phi_a4 < F(193, 125)
     print(f"  [PASS] A4a 193/125 6-chart exact Mobius > 0 on [0, inf) (Phi(0.6914140)={float(phi_a4):.12f} < 193/125={float(F(193,125)):.3f})")
 
-    # 1D. Centered Wall 27/13 (1D frustum slice r >= 47/80 ONLY; A1 opt ~2.076932 > 27/13 ~2.076923, so NOT valid on all 1D/3D centered bodies)
+    # 1D. A1 signed-square bound 27/13 on the frustum slice r >= 47/80.
     r_s = F(47, 80)
     lhs_c = [27 * c for c in poly_mul([F(1), F(1), F(1)], [F(1), F(4), F(10), F(4), F(1)])]
     rhs_c = [26 * c for c in poly_mul([F(1), F(2), F(3)], [F(1), F(3), F(6)])] + [F(0), F(0)]
@@ -328,7 +329,7 @@ def verify_part1_analytic_certificates() -> None:
     assert P_27_13 == [F(1), F(5), F(15), F(-60), F(-63), F(135), F(27)]
     sh_27_13 = mobius_poly_coeffs(P_27_13, r_s, None)
     assert all(c > 0 for c in sh_27_13)
-    print(f"  [PASS] Centered-Wall 27/13 1D frustum slice r >= 47/80 P(47/80+t) > 0 (not 3D certified; min_coeff={float(min(sh_27_13)):.6f})")
+    print(f"  [PASS] A1 signed-square 27/13 frustum slice r >= 47/80 P(47/80+t) > 0 (min_coeff={float(min(sh_27_13)):.6f})")
 
     # 1E. A3, 2*SU - 8*H + X >= 0, and T9 (A3-Env) + 5/5 LP Non-Redundancy
     p1, p2, p3 = [F(1), F(1), F(1)], [F(1), F(2), F(3)], [F(1), F(3), F(6)]
@@ -518,7 +519,11 @@ def verify_part1_analytic_certificates() -> None:
     a4_lo_r, a4_hi_r = F(691413979, 10**9), F(691413980, 10**9)
     assert poly_eval(dnum_a4, a4_lo_r) > 0 > poly_eval(dnum_a4, a4_hi_r)
     assert F(1542930101091, 10**12) < poly_eval(num_a4, a4_lo_r) / poly_eval(den_a4, a4_lo_r) < F(193, 125)
-    print("  [PASS] Theorem 2.1 exact derivative optima brackets & mu(7/15)=65475/176993")
+    for numerator in (dnum_mu, dnum_a1, dnum_a4):
+        signs = [c > 0 for c in numerator if c]
+        assert signs[0] and not signs[-1]
+        assert sum(x != y for x, y in zip(signs, signs[1:])) == 1
+    print("  [PASS] Theorem 2.1 unique positive critical points and exact optimum brackets & mu(7/15)=65475/176993")
 
 
 # ---------------------------------------------------------------------------
@@ -540,7 +545,19 @@ def _order_polygon_ccw(fverts, out_n):
     c = mean_pts(fverts)
     e1 = sub(fverts[0], c)
     e2 = cross(out_n, e1)
-    s = sorted(fverts, key=lambda v: math.atan2(float(dot(sub(v, c), e2)), float(dot(sub(v, c), e1))))
+    coords = {v: (dot(sub(v, c), e1), dot(sub(v, c), e2)) for v in fverts}
+
+    def compare(p, q):
+        x, y = coords[p]
+        u, v = coords[q]
+        half_p = y > 0 or (y == 0 and x < 0)
+        half_q = v > 0 or (v == 0 and u < 0)
+        if half_p != half_q:
+            return 1 if half_p else -1
+        turn = x * v - y * u
+        return (turn < 0) - (turn > 0)
+
+    s = sorted(fverts, key=cmp_to_key(compare))
     for i in range(1, len(s) - 1):
         assert dot(cross(sub(s[i], s[0]), sub(s[i + 1], s[0])), out_n) > 0, "Polygon orientation mismatch"
     return s
@@ -730,12 +747,38 @@ def compute_exact_polytope_invariants(verts_raw: list[tuple[F, F, F]], *, comput
     return out
 
 
+def exact_cross_energy(normals, inertia):
+    """Evaluate every nonzero pair direction with integer comparisons."""
+    normal_den = [math.lcm(*(x.denominator for x in row)) for row in normals]
+    scaled_normals = [tuple(int(x * den) for x in row)
+                      for row, den in zip(normals, normal_den)]
+    inertia_den = math.lcm(*(x.denominator for row in inertia for x in row))
+    scaled_inertia = [tuple(int(x * inertia_den) for x in row) for row in inertia]
+
+    best_num, best_den = 0, 1
+    for u, v in combinations(scaled_normals, 2):
+        w = cross(u, v)
+        if not any(w):
+            continue
+        den = sum(w_i * dot(row, w) for w_i, row in zip(w, scaled_inertia))
+        assert den > 0
+        peak_num, peak_den = 0, 1
+        for normal, scale in zip(scaled_normals, normal_den):
+            value = abs(dot(w, normal))
+            if value * peak_den > peak_num * scale:
+                peak_num, peak_den = value, scale
+        numerator = peak_num ** 2
+        denominator = peak_den ** 2 * den
+        if numerator * best_den > best_num * denominator:
+            best_num, best_den = numerator, denominator
+    return F(inertia_den * best_num, best_den)
+
+
 def verify_dual_paper_b_on_polytope(
     name: str,
     pdata: dict,
     *,
     check_a1_gram: bool = True,
-    exhaustive_cross: bool = False,
 ) -> dict:
     """Verify all dual Paper B facet-moment, LYZ T10, T8, and CW<=3/2 checks on `pdata`."""
     m = pdata["F"]
@@ -761,44 +804,7 @@ def verify_dual_paper_b_on_polytope(
     t8_unc = max(dot(A[j], solve_3x3(M_H, A[j])) for j in range(m))
     assert t8_unc <= 9, f"{name}: T8_unc={float(t8_unc)} > 9"
 
-    t8_cross = F(0)
-    if exhaustive_cross:
-        for i0, i1 in combinations(range(m), 2):
-            w = cross(A[i0], A[i1])
-            if w != (0, 0, 0):
-                den = quad_form(w, M_H)
-                assert den > 0
-                for j in range(m):
-                    dw = dot(w, A[j])
-                    val = (dw * dw) / den
-                    if val > t8_cross:
-                        t8_cross = val
-    else:
-        Af = [[float(x) for x in r] for r in A]
-        Mdf = [[float(x) for x in r] for r in M_H]
-        triples = []
-        for i0, i1 in combinations(range(m), 2):
-            wf = (
-                Af[i0][1] * Af[i1][2] - Af[i0][2] * Af[i1][1],
-                Af[i0][2] * Af[i1][0] - Af[i0][0] * Af[i1][2],
-                Af[i0][0] * Af[i1][1] - Af[i0][1] * Af[i1][0],
-            )
-            den_f = sum(wf[a1] * Mdf[a1][a2] * wf[a2] for a1 in range(3) for a2 in range(3))
-            if den_f <= 1e-18:
-                continue
-            for j in range(m):
-                d_wf = wf[0] * Af[j][0] + wf[1] * Af[j][1] + wf[2] * Af[j][2]
-                triples.append(((d_wf * d_wf) / den_f, i0, i1, j))
-        triples.sort(key=lambda x: x[0], reverse=True)
-        for _, i0, i1, j in triples[:32]:
-            w = cross(A[i0], A[i1])
-            if w != (0, 0, 0):
-                den = quad_form(w, M_H)
-                if den != 0:
-                    dw = dot(w, A[j])
-                    val = (dw * dw) / den
-                    if val > t8_cross:
-                        t8_cross = val
+    t8_cross = exact_cross_energy(A, M_H)
     assert t8_cross <= 9, f"{name}: T8_cross={float(t8_cross)} > 9"
 
     # 4. Centered Wall <= 3/2 check (3/2 Sigma_P - M_k >= 0)
@@ -984,7 +990,7 @@ def verify_part2_t8_witnesses() -> None:
     assert sum(1 for poly in pdata24["polys"] if len(poly) == 3) == 2
     assert sum(1 for poly in pdata24["polys"] if len(poly) == 4) == 21
 
-    dual24 = verify_dual_paper_b_on_polytope("T8_layered_24_23", pdata24, check_a1_gram=False, exhaustive_cross=True)
+    dual24 = verify_dual_paper_b_on_polytope("T8_layered_24_23", pdata24, check_a1_gram=False)
     primal24 = verify_primal_ace_v_on_polytope("T8_layered_24_23", pdata24)
     expected_R = F(doc24["exact_t8_unc"])
     assert dual24["t8_unc"] == expected_R and dual24["t8_cross"] == expected_R
@@ -1016,7 +1022,7 @@ def verify_part2_t8_witnesses() -> None:
     print(
         f"  [PASS] witness_t8_19_34.json (V={pdata['V']}, F={pdata['F']}): "
         f"T8_unc={float(t8_unc):.15f} ({bits}) <= 9 | "
-        f"T8_cross={float(t8_cross):.12f} <= 9 | "
+        f"T8_cross={float(t8_cross):.12f} <= 9 (exhaustive exact cross-product maximum) | "
         f"CW_est={dual['cw_est']:.6f} <= 3/2 | "
         f"ACE-V maxW={float(primal['max_W']):.6f}<=1/4, P6_min={float(primal['p6_min']):.6f}>=9/64"
     )

@@ -11,7 +11,10 @@ authors:
 license: CC-BY-4.0
 version: "1.0.3"
 date-released: "2026-12-10"
-doi: "10.5281/zenodo.25050469"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25050469"
+    description: "Zenodo concept DOI for all archived versions"
 repository-code: "https://github.com/drdedge/centered-polytope-moment-inequalities"
 keywords:
   - "convex polytopes"
@@ -29,4 +32,4 @@ preferred-citation:
       given-names: "David S."
       orcid: "https://orcid.org/0009-0005-9120-0802"
   year: 2026
-  doi: "10.5281/zenodo.25050469"
+  url: "https://doi.org/10.5281/zenodo.25050469"
