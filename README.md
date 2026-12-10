@@ -37,7 +37,7 @@ This repository contains the manuscript, compiled PDF, pure Python standard-libr
 
 | Path | Purpose |
 | --- | --- |
-| [`paper_b_moment_inequalities.pdf`](paper_b_moment_inequalities.pdf) | Compiled 17-page `amsart` manuscript PDF |
+| [`paper_b_moment_inequalities.pdf`](paper_b_moment_inequalities.pdf) | Compiled 18-page `amsart` manuscript PDF |
 | [`paper_b_moment_inequalities.tex`](paper_b_moment_inequalities.tex) | LaTeX manuscript source |
 | [`references.bib`](references.bib) | Primary-source-verified BibTeX bibliography (44 cited entries) |
 | [`paper_b_moment_inequalities.bbl`](paper_b_moment_inequalities.bbl) | Generated `amsplain` bibliography for reproducible TeX / arXiv builds |
@@ -75,12 +75,14 @@ pdflatex -interaction=nonstopmode paper_b_moment_inequalities.tex
 
 ---
 
-## AI Disclosure
+## Author Contributions & AI Disclosure
 
-Generative AI tools contributed substantively to this work and its preparation:
+- **David S. Edgeley (Author):** Conceived the research direction, defined the standalone convex-geometry scope of this manuscript, designed and orchestrated the multi-agent discovery and adversarial-review workflow across heterogeneous AI systems, curated and critically refined which proposed arguments, witnesses, and citation repairs to adopt, certify in exact arithmetic, or record as open problems, and directed the reproducibility and archival standards of the release.
+
+Generative AI tools contributed substantively under the author's direction:
 
 - **Gemini 4 Neon** (used through Antigravity) generated the initial manuscript draft, proposed mathematical arguments, and wrote the exact rational verification code.
-- **OpenAI Codex** subsequently performed an automated pre-submission review of the proof steps, computations, reproducibility package, and bibliographic references, and proposed the sharp primal vertex-inertia lower-bound identity and optimality sequence (`Theorems 2.9(3)` and `2.10`), the stronger `(V=24, F=23)` `T8` witness (`Theorem 2.8(3)`), and the sharper `5/4` homothetic transverse centered-wall bound (`Proposition 2.5(c)`).
+- **OpenAI Codex** subsequently performed an independent automated pre-submission review of the proof steps, computations, reproducibility package, and bibliographic references, and proposed the sharp primal vertex-inertia lower-bound identity and optimality sequence (`Theorems 2.9(3)` and `2.10`), the stronger `(V=24, F=23)` `T8` witness (`Theorem 2.8(3)`), and the sharper `5/4` homothetic transverse centered-wall bound (`Proposition 2.5(c)`).
 
-All results in this repository have been verified in exact rational arithmetic using the standalone Python standard-library scripts above (`verify_paper_b.py` and `centered-wall/verify_centered_wall_subclasses.py`). The listed author takes responsibility for the contents of the manuscript and archive.
+All incorporated results in this repository have been verified in exact rational arithmetic using the standalone Python standard-library scripts above (`verify_paper_b.py` and `centered-wall/verify_centered_wall_subclasses.py`). The listed author takes full responsibility for the contents of the manuscript and archive.
 

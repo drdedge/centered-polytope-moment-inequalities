@@ -1,3 +1,4 @@
+\pdfoutput=1
 \documentclass[11pt,reqno]{amsart}
 
 \usepackage[utf8]{inputenc}
@@ -178,22 +179,30 @@ rational polynomial, witness, and optimality-sequence verification in
 Section~\ref{sec:verification}; the two remaining open quantitative constants
 are recorded in Section~\ref{sec:open-problems}.
 
-\subsection*{AI Declaration}
-Generative AI tools contributed substantively to this work and its preparation.
+\subsection*{Author Contributions and AI Declaration}
+The listed author conceived the research direction, defined the scope of this
+standalone convex-geometry manuscript (separating the pure moment inequalities
+from the companion polyhedral stability program), designed and orchestrated the
+multi-agent discovery and adversarial-review workflow across heterogeneous AI
+systems, curated and refined which proposed arguments, witnesses, and
+bibliographic corrections to adopt, certify in exact arithmetic, or record as
+open problems, and directed the reproducibility and archival standards of the
+release.
+
+Generative AI tools contributed substantively under the author's direction:
 Gemini~4~Neon, used through Antigravity, generated the initial manuscript draft,
 proposed mathematical arguments, and wrote the exact rational verification code.
-OpenAI~Codex was subsequently used for an automated pre-submission review of the
-proof steps, computations, reproducibility package, and bibliographic
-references; that review also proposed the sharp primal vertex-inertia
-lower-bound identity and optimality sequence
+OpenAI~Codex was subsequently used for an independent automated pre-submission
+review of the proof steps, computations, reproducibility package, and
+bibliographic references; that review also proposed the sharp primal
+vertex-inertia lower-bound identity and optimality sequence
 (Theorems~\ref{thm:primal-ace-v}(3) and~\ref{thm:primal-sharpness}), the
 stronger $(V=24, F=23)$ \texttt{T8} witness (Theorem~\ref{thm:t10-t8}(3)), and
 the sharper $\frac{5}{4}$ homothetic transverse centered-wall bound
-(Proposition~\ref{prop:cw-subclasses}(c)), all of which were incorporated into
-this revision and independently re-verified in exact rational arithmetic using
-the pure Python standard-library scripts described in
-Section~\ref{sec:verification}. The listed author takes responsibility for the
-contents of the manuscript and archive.
+(Proposition~\ref{prop:cw-subclasses}(c)). All incorporated results were
+independently re-verified in exact rational arithmetic using the pure Python
+standard-library scripts described in Section~\ref{sec:verification}. The listed
+author takes full responsibility for the contents of the manuscript and archive.
 
 
 \subsection{Normalization and Moment Notation}
