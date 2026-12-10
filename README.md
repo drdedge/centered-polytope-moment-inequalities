@@ -1,10 +1,13 @@
 # Sharp Facet-to-Volume Moment Inequalities and Covariance Bounds for Centered Convex Polytopes
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25050411.svg)](https://doi.org/10.5281/zenodo.25050411)
+
 **Author:** David S. Edgeley, Independent Researcher (`d.s.edgeley@gmail.com`)  
 **ORCID:** [https://orcid.org/0009-0005-9120-0802](https://orcid.org/0009-0005-9120-0802)  
+**Zenodo DOI:** [10.5281/zenodo.25050411](https://doi.org/10.5281/zenodo.25050411) (`v1.0.1`) · Concept DOI (all versions): [10.5281/zenodo.25050410](https://doi.org/10.5281/zenodo.25050410)  
 **License:** [CC-BY-4.0](LICENSE)
 
-**Release:** `v1.0.1` (December 10, 2026) — public GitHub Release, Software Heritage archive ([`swh:1:snp:a348c1026ba44c3694b3dfc7d5cc05c1e39fe18e`](https://archive.softwareheritage.org/swh:1:snp:a348c1026ba44c3694b3dfc7d5cc05c1e39fe18e/)), and Zenodo archival release ([`.zenodo.json`](.zenodo.json)).
+**Release:** `v1.0.1` (December 10, 2026) — public GitHub Release, Zenodo Preprint DOI ([`10.5281/zenodo.25050411`](https://doi.org/10.5281/zenodo.25050411)), and Software Heritage archive ([`swh:1:snp:a348c1026ba44c3694b3dfc7d5cc05c1e39fe18e`](https://archive.softwareheritage.org/swh:1:snp:a348c1026ba44c3694b3dfc7d5cc05c1e39fe18e/)).
 
 ---
 
