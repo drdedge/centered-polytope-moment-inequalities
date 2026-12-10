@@ -40,18 +40,22 @@ Suppose all nonempty interior slices parallel to \(F\) are translates of nonnega
 \[
 g=d(T-1)+r(T)\ell(Y),
 \]
-where \(\ell\) is linear and \(\mathbb E\ell(Y)=0\). The two components are orthogonal both under the volume law and on the base. The normal component obeys (1) by the fixed-endpoint theorem (Paper B, A3). Every nonzero transverse component has wall ratio
+where \(\ell\) is linear and \(\mathbb E\ell(Y)=0\). The two components are orthogonal both under the volume law and on the base. The normal component obeys (1) by the fixed-endpoint theorem (Paper B, A3). Directly, every nonzero transverse component has wall ratio
 \[
 \frac{p(0)}{\int p(t)r(t)^2\,dt}=\frac{p(0)^2}{\int p(t)^2\,dt}\le \frac{81}{64}<\frac32 .
 \]
-Indeed \(p(0)\le3/4\) by the endpoint bound for square-root-concave marginals. For \(v(t)=(1-t/3)_+\), one has \(\int_0^\infty v^2=1\) and \(\int p v\ge1-\mathbb ET/3=2/3\). Cauchy–Schwarz gives \(\int p^2\ge4/9\). Hence (1) holds for every centered affine test. Equality for a nonzero test requires a uniform depth profile and a test depending only on depth. Every such body is a sheared prism.
+Indeed \(p(0)\le3/4\) by the endpoint bound for square-root-concave marginals. For \(v(t)=(1-t/3)_+\), one has \(\int_0^\infty v^2=1\) and \(\int p v\ge1-\mathbb ET/3=2/3\). Cauchy–Schwarz gives \(\int p^2\ge4/9\).
 
-For the linear frustum \(r(u)=1-u+\rho u\) on \(0\le u\le1\), the transverse ratio is at most \(5/4\). It equals
+In fact, the sharp transverse wall coefficient for arbitrary homothetic concave profiles is \(\frac54\) (attained at a cone). Normalize depth to \([0,1]\) and write the nonnegative concave scale as \(a(u)\) with \(a(0)=1\). Putting \(A=\int_0^1 a^2\,du\), \(B=\int_0^1 u a^2\,du\), and \(J=\int_0^1 a^4\,du\), the transverse ratio equals \(B/(AJ)\). Since \(a(u)\ge 1-u\) by concavity, \(A\ge 1/3\), so there is a unique \(r\ge 0\) such that \(a_*(u)=1-u+ru\) satisfies \(A_*=\int_0^1 a_*^2\,du=(1+r+r^2)/3=A\). If \(r\ge 1\), then \(A\ge 1\) and Cauchy–Schwarz gives \(J\ge A^2\ge A\), while Paper B's endpoint lemma yields \(B/A^2=p(0)\le 3/4\), whence \(B/(AJ)\le B/A^2\le 3/4<5/4\). If \(r<1\), concavity of \(a\) forces \((a-a_*)/u\) to be nonincreasing, so \(d=a^2-a_*^2\) has zero integral and sign pattern \(+,-\) (allowing zero intervals). Testing \(u\) gives \(B\le B_*:=\int_0^1 u a_*^2\,du\), and because \(a_*^2\) decreases on \([0,1]\),
 \[
-\frac{5(1+2\rho+3\rho^2)}
-{4(1+\rho+\rho^2)(1+\rho+\rho^2+\rho^3+\rho^4)} .
+J-J_*=\int_0^1 d^2\,du+2\int_0^1 a_*^2 d\,du\ge 0,
 \]
-Subtracting its numerator divided by five from the denominator divided by four yields \(3\rho^3+3\rho^4+2\rho^5+\rho^6\). Equality in this transverse bound occurs at the cone \(\rho=0\).
+where \(J_*=\int_0^1 a_*^4\,du\). Thus \(B/(AJ)\le B_*/(A_*J_*)\). For the linear frustum \(a_*(u)=1-u+ru\), this ratio equals
+\[
+\frac{5(1+2r+3r^2)}
+{4(1+r+r^2)(1+r+r^2+r^3+r^4)}\le \frac54 .
+\]
+Subtracting its numerator divided by five from the denominator divided by four yields \(3r^3+3r^4+2r^5+r^6\ge 0\), with equality at the cone \(r=0\). Combining the orthogonal normal and transverse blocks proves (1) with constant \(\frac32\) for every centered affine test; equality for a nonzero test requires a uniform depth profile and a pure depth test (a sheared prism).
 
 ## Prismatoids with independently tapering parallel sides
 
@@ -113,7 +117,6 @@ Here \(w(0,\cdot)\) is the boundary trace on the supporting line. Conversely any
 
 ## Replay
 
-Run `python -IBS verify_centered_wall_subclasses.py` in this directory. The checker derives the bivariate polynomial from the slice integrals by exact finite interpolation and checks the two linear-family formulas. It also tests the nonlinear comparison on exact piecewise-linear profiles. The proofs above apply to all profiles under their respective hypotheses.
+Run `python -IBS verify_centered_wall_subclasses.py` in this directory. The checker derives the bivariate polynomial from the slice integrals by exact finite interpolation, checks the two linear-family formulas, tests the nonlinear two-width comparison on 1,600 ordered pairs of exact piecewise-linear profiles, and verifies both the sharp $\frac{5}{4}$ homothetic transverse bound and exact rational matched $a \mapsto a_*$ comparison pairs ($r \ge 1$ and $r < 1$).
 
-
-The standalone replay checked 1,600 ordered pairs of exact piecewise-linear tapers, including 1,473 cases using Jensen and 127 using the two successive affine comparisons.
+The standalone replay checked 1,600 ordered pairs of exact piecewise-linear tapers (1,473 via Jensen and 127 via two successive affine comparisons) and exact homothetic comparison instances across both $r \ge 1$ and $r < 1$.

@@ -4,31 +4,28 @@
 Author: David S. Edgeley, Independent Researcher (d.s.edgeley@gmail.com, ORCID: 0009-0005-9120-0802)
 
 Zero external dependencies (uses ONLY Python 3.12 standard library: fractions,
-itertools, json, math, pathlib, sys, time — ZERO numpy/scipy/solver imports).
+itertools, hashlib, json, math, pathlib, sys, time — ZERO numpy/scipy/solver imports).
 
 Verifies:
-  Part 1: Exact rational polynomial, Mobius-chart, SOS, all-n series, and 2D
-          convex-envelope certificates for Paper B:
-            - First-moment cap (mu_{hk} <= 10/27)
-            - A1 signed-square wall (52/25, 4-chart Mobius)
-            - A4a nonnegative-product wall (193/125, 6-chart Mobius)
-            - Centered wall (27/13 single-chart 1D family, non-tight)
-            - A3 (2 H <= Var), 2*SU - 8*H + X = 24r^4(3+14r+24r^2+24r^3+7r^4) >= 0,
-              T9 4-cut envelope + 5/5 LP-polytope non-redundancy
-            - D4-Global+ and D4-GE+ exact 2D concave-variance upper envelopes
-            - T2 (4/3), T3 (1/4), Log-Concave Product (2/3) & Box (4E[fg] >= E[f^2]+E[g^2])
-            - T6 full-source (4 / 36) & arbitrary-subset partial-S^2-lock identities
-  Part 2: Exact rational (V=19, F=34) T8 world-record polytope witness
-          (witness_t8_19_34.json) from scratch via exact Fraction convex hull,
-          T10 6x6 Loewner LMI, exact T8_unc = 4.277324124250003... <= 9,
-          T8_cross = 4.269579122406454... <= 9, and CW <= 3/2.
-  Part 3: Exact rational dual Paper B bounds (H<=1/4, mu<=10/27, S^2+S=12H1^T,
-          A1, A3, A4a, T9, D4+, T6, T8, T10) AND primal ACE-V bounds (V1, V2,
-          V2z, V3, V4, P6/V7 >= 9/64) across 12 exact rational 3D polytopes + the
-          (V=19, F=34) witness.
+  Part 1: Exact rational polynomial, Mobius-chart, SOS, all-n series, 2D
+          convex-envelope certificates, and Theorem 2.1 exact parameter optima
+          brackets (mu <= 10/27, A1 <= 52/25, A4a <= 193/125).
+  Part 2: Exact rational T8 witnesses:
+            - (V=24, F=23) layered triangular witness (witness_t8_24_23.json)
+              with exact Fraction exhaustive cross-product evaluation
+              (T8_unc = T8_cross = 4.4302876006637466... <= 9)
+            - (V=19, F=34) irregular triangulated control (witness_t8_19_34.json,
+              T8_unc = 4.2773241242500035... <= 9)
+  Part 3: Exact dual bounds AND primal vertex-cone bounds (sharp V3 lower
+          constant 1/5, exact entrywise apex-re-coning matrix identity with
+          zero residual on tetrahedra, V1, V2, V2z<=9, V4, P6/V7>=9/64) across
+          12 exact rational 3D control polytopes and both T8 witnesses.
+  Part 4: Exact optimality sequence (n = 4, 8, 16, 32) proving sharpness of
+          Sigma_P <= (3/5) M^{(V)} and v_h v_h^T <= 9 M^{(V)}, backed by full
+          3D convex hull integration for n = 4 and n = 8.
 
 Run from repository root:
-    OPENBLAS_NUM_THREADS=1 python3 -IBS research/monostable-9-through-13/docs/paper/verify_paper_b.py
+    OPENBLAS_NUM_THREADS=1 python3 -IBS verify_paper_b.py
 """
 from __future__ import annotations
 
@@ -101,6 +98,22 @@ def poly_add(p: list[F], q: list[F]) -> list[F]:
 
 def poly_scale(p: list[F], s: F) -> list[F]:
     return [x * s for x in p]
+
+
+def poly_sub(p: list[F], q: list[F]) -> list[F]:
+    n = max(len(p), len(q))
+    return [(p[i] if i < len(p) else F(0)) - (q[i] if i < len(q) else F(0)) for i in range(n)]
+
+
+def poly_deriv(p: list[F]) -> list[F]:
+    return [F(i) * p[i] for i in range(1, len(p))]
+
+
+def poly_eval(p: list[F], x: F) -> F:
+    acc = F(0)
+    for c in reversed(p):
+        acc = acc * x + c
+    return acc
 
 
 def mobius_poly_coeffs(coeffs: list[F], a: F, b: F | None) -> list[F]:
@@ -287,12 +300,12 @@ def verify_part1_analytic_certificates() -> None:
     for a, b in [(F(0), F(1, 2)), (F(1, 2), F(3, 4)), (F(3, 4), F(1)), (F(1), None)]:
         cs = mobius_poly_coeffs(P_a1, a, b)
         assert all(c > 0 for c in cs)
-    r_a1 = F(58155, 100000)
+    r_a1 = F(581574512410, 10**12)
     phi_a1 = 2 * (3 * r_a1**2 + 2 * r_a1 + 1) * (6 * r_a1**2 + 3 * r_a1 + 1) / (
         (r_a1**2 + r_a1 + 1) * (r_a1**4 + 4 * r_a1**3 + 10 * r_a1**2 + 4 * r_a1 + 1)
     )
     assert F(27, 13) < phi_a1 < F(52, 25)
-    print(f"  [PASS] A1 52/25 4-chart exact Mobius > 0 on [0, inf) (Phi(0.58155)={float(phi_a1):.7f} < 52/25={float(F(52,25)):.2f})")
+    print(f"  [PASS] A1 52/25 4-chart exact Mobius > 0 on [0, inf) (Phi(0.5815745)={float(phi_a1):.12f} < 52/25={float(F(52,25)):.2f})")
 
     # 1C. A4a Nonnegative-Product Wall (193/125): 6-chart Mobius positivity on [0, inf)
     lhs_a4 = [386 * c for c in poly_mul([F(1), F(1), F(1)], [F(6), F(3), F(1)])]
@@ -302,10 +315,10 @@ def verify_part1_analytic_certificates() -> None:
     for a, b in [(F(0), F(1, 2)), (F(1, 2), F(2, 3)), (F(2, 3), F(7, 10)), (F(7, 10), F(3, 4)), (F(3, 4), F(1)), (F(1), None)]:
         cs = mobius_poly_coeffs(Q_a4, a, b)
         assert all(c > 0 for c in cs)
-    r_a4 = F(69141, 100000)
+    r_a4 = F(691413979782, 10**12)
     phi_a4 = 15 * (1 + 2 * r_a4 + 3 * r_a4**2) / (2 * (1 + r_a4 + r_a4**2) * (6 + 3 * r_a4 + r_a4**2))
     assert phi_a4 < F(193, 125)
-    print(f"  [PASS] A4a 193/125 6-chart exact Mobius > 0 on [0, inf) (Phi(0.69141)={float(phi_a4):.7f} < 193/125={float(F(193,125)):.3f})")
+    print(f"  [PASS] A4a 193/125 6-chart exact Mobius > 0 on [0, inf) (Phi(0.6914140)={float(phi_a4):.12f} < 193/125={float(F(193,125)):.3f})")
 
     # 1D. Centered Wall 27/13 (1D frustum family, explicitly non-tight; prism sup is ~3/2)
     r_s = F(47, 80)
@@ -479,6 +492,34 @@ def verify_part1_analytic_certificates() -> None:
             assert 2 * diagonal_slack == partial_slack
     print("  [PASS] T6 off-diagonal and diagonal subset slack polynomial identities")
 
+    # 1I. Exact Theorem 2.1 1D optima brackets and rational frustum witness mu(7/15) = 65475/176993
+    # mu(r) = (1 + 2r + 3r^2) / ((1 + r + r^2)(3 + 2r + r^2))
+    num_mu = [F(1), F(2), F(3)]
+    den_mu = poly_mul([F(1), F(1), F(1)], [F(3), F(2), F(1)])
+    mu_7_15 = poly_eval(num_mu, F(7, 15)) / poly_eval(den_mu, F(7, 15))
+    assert mu_7_15 == F(65475, 176993) and mu_7_15 > F(369929, 10**6)
+    dnum_mu = poly_sub(poly_mul(poly_deriv(num_mu), den_mu), poly_mul(num_mu, poly_deriv(den_mu)))
+    mu_lo_r, mu_hi_r = F(467973335, 10**9), F(467973336, 10**9)
+    assert poly_eval(dnum_mu, mu_lo_r) > 0 > poly_eval(dnum_mu, mu_hi_r)
+    assert F(369930192234, 10**12) < poly_eval(num_mu, mu_lo_r) / poly_eval(den_mu, mu_lo_r) < F(10, 27)
+
+    # A1(r) = 2(1 + 2r + 3r^2)(1 + 3r + 6r^2) / ((1 + r + r^2)(1 + 4r + 10r^2 + 4r^3 + r^4))
+    num_a1 = poly_scale(poly_mul([F(1), F(2), F(3)], [F(1), F(3), F(6)]), F(2))
+    den_a1 = poly_mul([F(1), F(1), F(1)], [F(1), F(4), F(10), F(4), F(1)])
+    dnum_a1 = poly_sub(poly_mul(poly_deriv(num_a1), den_a1), poly_mul(num_a1, poly_deriv(den_a1)))
+    a1_lo_r, a1_hi_r = F(581574512, 10**9), F(581574513, 10**9)
+    assert poly_eval(dnum_a1, a1_lo_r) > 0 > poly_eval(dnum_a1, a1_hi_r)
+    assert F(2076931944013, 10**12) < poly_eval(num_a1, a1_lo_r) / poly_eval(den_a1, a1_lo_r) < F(52, 25)
+
+    # A4a(r) = 15(1 + 2r + 3r^2) / (2(1 + r + r^2)(6 + 3r + r^2))
+    num_a4 = poly_scale([F(1), F(2), F(3)], F(15))
+    den_a4 = poly_scale(poly_mul([F(1), F(1), F(1)], [F(6), F(3), F(1)]), F(2))
+    dnum_a4 = poly_sub(poly_mul(poly_deriv(num_a4), den_a4), poly_mul(num_a4, poly_deriv(den_a4)))
+    a4_lo_r, a4_hi_r = F(691413979, 10**9), F(691413980, 10**9)
+    assert poly_eval(dnum_a4, a4_lo_r) > 0 > poly_eval(dnum_a4, a4_hi_r)
+    assert F(1542930101091, 10**12) < poly_eval(num_a4, a4_lo_r) / poly_eval(den_a4, a4_lo_r) < F(193, 125)
+    print("  [PASS] Theorem 2.1 exact derivative optima brackets & mu(7/15)=65475/176993")
+
 
 # ---------------------------------------------------------------------------
 # Self-Contained Exact Rational 3D Convex Hull, Dual & Primal Moments
@@ -597,6 +638,7 @@ def compute_exact_polytope_invariants(verts_raw: list[tuple[F, F, F]], *, comput
     Sigma_P = [[F(0)] * 3 for _ in range(3)]
     Mk_list = [[[F(0)] * 3 for _ in range(3)] for _ in range(m)]
     tri_s2 = []
+    tri_info = []
 
     for k in range(m):
         poly = polys[k]
@@ -611,6 +653,7 @@ def compute_exact_polytope_invariants(verts_raw: list[tuple[F, F, F]], *, comput
                 for a1 in range(3)
             ]
             tri_s2.append((wt, s2_t))
+            tri_info.append((k, wt, sv))
             for a1 in range(3):
                 for a2 in range(3):
                     Sigma_P[a1][a2] += wt * s2_t[a1][a2] * F(3, 5)
@@ -634,6 +677,7 @@ def compute_exact_polytope_invariants(verts_raw: list[tuple[F, F, F]], *, comput
         "V": n_pts,
         "F": m,
         "vol": vol,
+        "ctr_orig": (p_in[0] + ctr[0], p_in[1] + ctr[1], p_in[2] + ctr[2]),
         "A": A,
         "H": H,
         "polys": polys,
@@ -644,6 +688,7 @@ def compute_exact_polytope_invariants(verts_raw: list[tuple[F, F, F]], *, comput
         "M_H": M_H,
         "Mk_list": Mk_list,
         "tri_s2": tri_s2,
+        "tri_info": tri_info,
     }
 
     if compute_full_moments:
@@ -685,7 +730,13 @@ def compute_exact_polytope_invariants(verts_raw: list[tuple[F, F, F]], *, comput
     return out
 
 
-def verify_dual_paper_b_on_polytope(name: str, pdata: dict, *, check_a1_gram: bool = True) -> dict:
+def verify_dual_paper_b_on_polytope(
+    name: str,
+    pdata: dict,
+    *,
+    check_a1_gram: bool = True,
+    exhaustive_cross: bool = False,
+) -> dict:
     """Verify all dual Paper B facet-moment, LYZ T10, T8, and CW<=3/2 checks on `pdata`."""
     m = pdata["F"]
     A = pdata["A"]
@@ -710,32 +761,44 @@ def verify_dual_paper_b_on_polytope(name: str, pdata: dict, *, check_a1_gram: bo
     t8_unc = max(dot(A[j], solve_3x3(M_H, A[j])) for j in range(m))
     assert t8_unc <= 9, f"{name}: T8_unc={float(t8_unc)} > 9"
 
-    Af = [[float(x) for x in r] for r in A]
-    Mdf = [[float(x) for x in r] for r in M_H]
-    triples = []
-    for i0, i1 in combinations(range(m), 2):
-        wf = (
-            Af[i0][1] * Af[i1][2] - Af[i0][2] * Af[i1][1],
-            Af[i0][2] * Af[i1][0] - Af[i0][0] * Af[i1][2],
-            Af[i0][0] * Af[i1][1] - Af[i0][1] * Af[i1][0],
-        )
-        den_f = sum(wf[a1] * Mdf[a1][a2] * wf[a2] for a1 in range(3) for a2 in range(3))
-        if den_f <= 1e-18:
-            continue
-        for j in range(m):
-            d_wf = wf[0] * Af[j][0] + wf[1] * Af[j][1] + wf[2] * Af[j][2]
-            triples.append(((d_wf * d_wf) / den_f, i0, i1, j))
-    triples.sort(key=lambda x: x[0], reverse=True)
     t8_cross = F(0)
-    for _, i0, i1, j in triples[:32]:
-        w = cross(A[i0], A[i1])
-        if w != (0, 0, 0):
-            den = quad_form(w, M_H)
-            if den != 0:
-                dw = dot(w, A[j])
-                val = (dw * dw) / den
-                if val > t8_cross:
-                    t8_cross = val
+    if exhaustive_cross:
+        for i0, i1 in combinations(range(m), 2):
+            w = cross(A[i0], A[i1])
+            if w != (0, 0, 0):
+                den = quad_form(w, M_H)
+                assert den > 0
+                for j in range(m):
+                    dw = dot(w, A[j])
+                    val = (dw * dw) / den
+                    if val > t8_cross:
+                        t8_cross = val
+    else:
+        Af = [[float(x) for x in r] for r in A]
+        Mdf = [[float(x) for x in r] for r in M_H]
+        triples = []
+        for i0, i1 in combinations(range(m), 2):
+            wf = (
+                Af[i0][1] * Af[i1][2] - Af[i0][2] * Af[i1][1],
+                Af[i0][2] * Af[i1][0] - Af[i0][0] * Af[i1][2],
+                Af[i0][0] * Af[i1][1] - Af[i0][1] * Af[i1][0],
+            )
+            den_f = sum(wf[a1] * Mdf[a1][a2] * wf[a2] for a1 in range(3) for a2 in range(3))
+            if den_f <= 1e-18:
+                continue
+            for j in range(m):
+                d_wf = wf[0] * Af[j][0] + wf[1] * Af[j][1] + wf[2] * Af[j][2]
+                triples.append(((d_wf * d_wf) / den_f, i0, i1, j))
+        triples.sort(key=lambda x: x[0], reverse=True)
+        for _, i0, i1, j in triples[:32]:
+            w = cross(A[i0], A[i1])
+            if w != (0, 0, 0):
+                den = quad_form(w, M_H)
+                if den != 0:
+                    dw = dot(w, A[j])
+                    val = (dw * dw) / den
+                    if val > t8_cross:
+                        t8_cross = val
     assert t8_cross <= 9, f"{name}: T8_cross={float(t8_cross)} > 9"
 
     # 4. Centered Wall <= 3/2 check (3/2 Sigma_P - M_k >= 0)
@@ -853,9 +916,41 @@ def verify_primal_ace_v_on_polytope(name: str, pdata: dict) -> dict:
         if v2z_val > v2z_max:
             v2z_max = v2z_val
 
-    # V3: 3/20 M_vert <= Sigma_P <= 3/5 M_vert
-    assert exact_bareiss_psd([[20 * Sigma_P[a][b] - 3 * M_vert[a][b] for b in range(3)] for a in range(3)])[0], f"{name}: V3 lower failed"
+    # V3 (sharp): 1/5 M_vert <= Sigma_P <= 3/5 M_vert, proved by exact apex-re-coning identity:
+    # 20 Sigma_P - 4 M_vert == sum_{i, t} W_i w_t(v_i) (v_i + s_t)(v_i + s_t)^T
+    assert exact_bareiss_psd([[5 * Sigma_P[a][b] - M_vert[a][b] for b in range(3)] for a in range(3)])[0], f"{name}: V3 sharp lower (1/5) failed"
     assert exact_bareiss_psd([[3 * M_vert[a][b] - 5 * Sigma_P[a][b] for b in range(3)] for a in range(3)])[0], f"{name}: V3 upper failed"
+
+    A_fac = pdata["A"]
+    m_fac = pdata["F"]
+    slacks_vi = [[1 - dot(A_fac[k], verts[i]) for k in range(m_fac)] for i in range(V)]
+    assert all(s >= 0 for row in slacks_vi for s in row), f"{name}: negative slack at vertex"
+    lhs_box = [[20 * Sigma_P[a][b] - 4 * M_vert[a][b] for b in range(3)] for a in range(3)]
+    rhs_box = [[F(0)] * 3 for _ in range(3)]
+    for i in range(V):
+        wi = W_v[i]
+        vi = verts[i]
+        si = slacks_vi[i]
+        for k, wt, sv in pdata["tri_info"]:
+            wt_vi = wt * si[k]
+            if wt_vi == 0:
+                continue
+            coeff = wi * wt_vi
+            cx, cy, cz = vi[0] + sv[0], vi[1] + sv[1], vi[2] + sv[2]
+            rhs_box[0][0] += coeff * cx * cx
+            rhs_box[0][1] += coeff * cx * cy
+            rhs_box[0][2] += coeff * cx * cz
+            rhs_box[1][1] += coeff * cy * cy
+            rhs_box[1][2] += coeff * cy * cz
+            rhs_box[2][2] += coeff * cz * cz
+    rhs_box[1][0] = rhs_box[0][1]
+    rhs_box[2][0] = rhs_box[0][2]
+    rhs_box[2][1] = rhs_box[1][2]
+    for a in range(3):
+        for b in range(3):
+            assert lhs_box[a][b] == rhs_box[a][b], f"{name}: boxed primal identity mismatch at ({a},{b})"
+            if V == 4:
+                assert lhs_box[a][b] == 0, f"{name}: tetrahedron 20 Sigma_P - 4 M_vert not zero"
 
     # V4_tet: 3/2 Sigma_P - 3 w_t S2_t >= 0
     for wt, s2_t in pdata["tri_s2"]:
@@ -875,25 +970,47 @@ def verify_primal_ace_v_on_polytope(name: str, pdata: dict) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# Part 2: Exact Rational (V=19, F=34) T8 World-Record Witness
+# Part 2: Exact Rational T8 Witnesses: Layered (24, 23) & Irregular (19, 34)
 # ---------------------------------------------------------------------------
-def verify_part2_t8_world_record() -> None:
-    print("\n=== PART 2: EXACT RATIONAL (V=19, F=34) T8 WORLD-RECORD WITNESS ===")
+def verify_part2_t8_witnesses() -> None:
+    print("\n=== PART 2: EXACT RATIONAL T8 WITNESSES (24, 23) AND CONTROL (19, 34) ===")
+    w24_path = HERE / "witness_t8_24_23.json"
+    doc24 = json.loads(w24_path.read_text(encoding="utf-8"))
+    verts24 = [tuple(F(x) for x in row) for row in doc24["rational_verts"]]
+    pdata24 = compute_exact_polytope_invariants(verts24, compute_full_moments=False)
+    assert pdata24["V"] == 24 and pdata24["F"] == 23
+    assert pdata24["vol"] == F(doc24["exact_volume"])
+    assert pdata24["ctr_orig"] == tuple(F(x) for x in doc24["exact_centroid"])
+    assert sum(1 for poly in pdata24["polys"] if len(poly) == 3) == 2
+    assert sum(1 for poly in pdata24["polys"] if len(poly) == 4) == 21
+
+    dual24 = verify_dual_paper_b_on_polytope("T8_layered_24_23", pdata24, check_a1_gram=False, exhaustive_cross=True)
+    primal24 = verify_primal_ace_v_on_polytope("T8_layered_24_23", pdata24)
+    expected_R = F(doc24["exact_t8_unc"])
+    assert dual24["t8_unc"] == expected_R and dual24["t8_cross"] == expected_R
+    assert F(4430287600663746, 10**15) < expected_R < F(4430287600663747, 10**15)
+    assert dual24["cw_le_3_2"]
+    print(
+        f"  [PASS] witness_t8_24_23.json (V={pdata24['V']}, F={pdata24['F']}): "
+        f"T8_unc=T8_cross={float(expected_R):.15f} <= 9 (exhaustive exact cross-product match) | "
+        f"ACE-V maxW={float(primal24['max_W']):.6f}<=1/4, P6_min={float(primal24['p6_min']):.6f}>=9/64"
+    )
+
     wpath = HERE / "witness_t8_19_34.json"
     doc = json.loads(wpath.read_text(encoding="utf-8"))
     verts = [tuple(F(x) for x in row) for row in doc["rational_verts"]]
     pdata = compute_exact_polytope_invariants(verts, compute_full_moments=True)
     assert pdata["V"] == 19 and pdata["F"] == 34
 
-    dual = verify_dual_paper_b_on_polytope("T8_world_record_19_34", pdata, check_a1_gram=False)
-    primal = verify_primal_ace_v_on_polytope("T8_world_record_19_34", pdata)
+    dual = verify_dual_paper_b_on_polytope("T8_irregular_19_34", pdata, check_a1_gram=False)
+    primal = verify_primal_ace_v_on_polytope("T8_irregular_19_34", pdata)
 
     t8_unc = dual["t8_unc"]
     t8_cross = dual["t8_cross"]
     bits = f"{abs(t8_unc.numerator).bit_length()}b/{t8_unc.denominator.bit_length()}b"
     assert bits == doc["exact_t8_unc_bits"], f"Expected bits {doc['exact_t8_unc_bits']}, got {bits}"
-    assert abs(float(t8_unc) - 4.277324124250003) < 1e-13
-    assert abs(float(t8_cross) - 4.269579122406454) < 1e-13
+    assert F(4277324124250003, 10**15) < t8_unc < F(4277324124250004, 10**15)
+    assert F(4269579122406454, 10**15) < t8_cross < F(4269579122406455, 10**15)
     assert dual["cw_le_3_2"] and dual["cw_est"] < 1.5
 
     print(
@@ -903,6 +1020,7 @@ def verify_part2_t8_world_record() -> None:
         f"CW_est={dual['cw_est']:.6f} <= 3/2 | "
         f"ACE-V maxW={float(primal['max_W']):.6f}<=1/4, P6_min={float(primal['p6_min']):.6f}>=9/64"
     )
+
 
 
 # ---------------------------------------------------------------------------
@@ -964,13 +1082,81 @@ def verify_part3_control_polytopes() -> None:
         )
 
 
+def verify_part4_primal_sharpness_sequence() -> None:
+    print("\n=== PART 4: PRIMAL SANDWICH (3/5) & VERTEX QUOTIENT (9) SHARPNESS SEQUENCE ===")
+    expected_quotients = {
+        4: F(272484726, 37957507),
+        8: F(454707504600, 55405517909),
+        16: F(21298417701120032, 2463059557893431),
+        32: F(340428895375339663488, 38526438818531993623),
+    }
+    base = [(1, 0), (0, 1), (-1, -1)]
+    prev_q = F(0)
+    prev_ratio = F(0)
+    for n in (4, 8, 16, 32):
+        z = [F(i, n) for i in range(n + 1)]
+        r = [1 - zi + zi * (1 - zi) / n for zi in z]
+        for i in range(len(z) - 2):
+            assert (r[i + 1] - r[i]) > (r[i + 2] - r[i + 1])
+        I_n = F(0)
+        M1 = F(0)
+        M2 = F(0)
+        dz = F(1, n)
+        for i in range(n):
+            r0, r1 = r[i], r[i + 1]
+            I_n += dz * (r0 * r0 + r0 * r1 + r1 * r1) / 3
+            M1 += dz * (z[i] * (r0 * r0 + r0 * r1 + r1 * r1) / 3 + dz * (r0 * r0 + 2 * r0 * r1 + 3 * r1 * r1) / 12)
+            M2 += dz * (
+                z[i] ** 2 * (r0 * r0 + r0 * r1 + r1 * r1) / 3
+                + 2 * z[i] * dz * (r0 * r0 + 2 * r0 * r1 + 3 * r1 * r1) / 12
+                + dz**2 * (r0 * r0 + 3 * r0 * r1 + 6 * r1 * r1) / 30
+            )
+        cn = M1 / I_n
+        var_n = M2 / I_n - cn * cn
+        H_base = cn / (3 * I_n)
+        Mzz = F(5, 3) * var_n + (1 - H_base) / (6 * n * n)
+        q_val = (1 - cn) ** 2 / Mzz
+        ratio = var_n / Mzz
+        assert q_val == expected_quotients[n]
+        assert prev_q < q_val < 9
+        assert prev_ratio < ratio < F(3, 5)
+        prev_q = q_val
+        prev_ratio = ratio
+
+        hull_note = ""
+        if n in (4, 8):
+            pts = []
+            for zi, ri in zip(z, r):
+                if ri == 0:
+                    pts.append((F(0), F(0), zi))
+                else:
+                    for ux, uy in base:
+                        pts.append((ri * ux, ri * uy, zi))
+            pdn = compute_exact_polytope_invariants(pts, compute_full_moments=False)
+            assert pdn["V"] == 3 * n + 1 and pdn["F"] == 3 * n + 1
+            verify_primal_ace_v_on_polytope(f"PrimalSeq_n{n}", pdn)
+            # Apex vertex has maximal centered z-coordinate (1 - cn)
+            apex_v = max(pdn["verts"], key=lambda v: v[2])
+            assert apex_v == (F(0), F(0), 1 - cn)
+            assert pdn["M_vert"][2][2] == Mzz and pdn["Sigma_P"][2][2] == var_n
+            assert dot(apex_v, solve_3x3(pdn["M_vert"], apex_v)) == q_val
+            hull_note = f" (3D hull V={pdn['V']}, F={pdn['F']} exact match)"
+        print(
+            f"  [PASS] n={n:2d}: apex_V2z={float(q_val):.6f}->9 | "
+            f"Sigma_zz/M_zz={float(ratio):.6f}->3/5{hull_note}"
+        )
+
+
 def main() -> None:
     t0 = time.perf_counter()
     verify_part1_analytic_certificates()
-    verify_part2_t8_world_record()
+    verify_part2_t8_witnesses()
     verify_part3_control_polytopes()
-    w_sha = hashlib.sha256((HERE / "witness_t8_19_34.json").read_bytes()).hexdigest()
-    print(f"\nwitness_t8_19_34.json sha256: {w_sha}")
+    verify_part4_primal_sharpness_sequence()
+    w24_sha = hashlib.sha256((HERE / "witness_t8_24_23.json").read_bytes()).hexdigest()
+    w19_sha = hashlib.sha256((HERE / "witness_t8_19_34.json").read_bytes()).hexdigest()
+    print(f"\nwitness_t8_24_23.json sha256: {w24_sha}")
+    print(f"witness_t8_19_34.json sha256: {w19_sha}")
     print(
         f"ALL PAPER B EXACT RATIONAL VERIFICATIONS PASSED 100% in {time.perf_counter() - t0:.2f}s "
         f"(PYTHON {sys.version.split()[0]} STDLIB)!"
@@ -979,3 +1165,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

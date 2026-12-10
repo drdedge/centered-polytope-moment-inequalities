@@ -24,9 +24,9 @@ Ludwig Berwald, \emph{Verallgemeinerung eines {M}ittelwertsatzes von {J}.
 
 \bibitem{bobkovledoux2019empirical}
 Sergey Bobkov and Michel Ledoux, \emph{One-dimensional empirical measures,
-  order statistics, and kantorovich transport distances}, vol. 261, Memoirs of
-  the American Mathematical Society, no. 1259, American Mathematical Society,
-  2019.
+  order statistics, and {K}antorovich transport distances}, vol. 261, Memoirs
+  of the American Mathematical Society, no. 1259, American Mathematical
+  Society, 2019.
 
 \bibitem{bobkov2011concentration}
 Sergey Bobkov and Mokshay Madiman, \emph{Concentration of the information in
@@ -50,16 +50,13 @@ K{\'a}roly~J. B{\"o}r{\"o}czky and Martin Henk, \emph{Cone-volume measure of
 \bibitem{bozoki2024smallest}
 S{\'a}ndor Boz{\'o}ki, G{\'a}bor Domokos, D{\'a}vid Papp, and Krisztina
   Reg{\H{o}}s, \emph{The smallest mono-unstable, homogeneous convex polyhedron
-  has at least 7 vertices}, 2024, Preprint (submitted).
+  has at least 7 vertices}, 2024, arXiv:2401.17906 [math.MG], preprint
+  (submitted).
 
 \bibitem{davis2024rational}
 Maria~M. Davis and D{\'a}vid Papp, \emph{Rational dual certificates for
   weighted sums-of-squares polynomials with boundable bit size}, Journal of
   Symbolic Computation \textbf{121} (2024), 102254.
-
-\bibitem{delaat2025conic}
-David de~Laat and Frank Vallentin, \emph{Conic optimization for extremal
-  geometry}, 2025.
 
 \bibitem{dostert2021exact}
 Maria Dostert, David de~Laat, and Philippe Moustrou, \emph{Exact semidefinite
@@ -68,7 +65,8 @@ Maria Dostert, David de~Laat, and Philippe Moustrou, \emph{Exact semidefinite
 
 \bibitem{eller2024affine}
 Katharina Eller and Ansgar Freyer, \emph{The affine subspace concentration
-  inequality for centered convex bodies}, 2024.
+  inequality for centered convex bodies}, Acta Mathematica Hungarica
+  \textbf{175} (2025), no.~1, 26--36.
 
 \bibitem{nayar2020sharp}
 Alexandros Eskenazis, Piotr Nayar, and Tomasz Tkocz, \emph{Sharp comparison of
@@ -135,7 +133,8 @@ Joonyeob Lee, D{\'a}vid Papp, and Anita Varga, \emph{Dual certificates of
 
 \bibitem{letwin2024grunbaum}
 Brayden Letwin and Vladyslav Yaskin, \emph{A generalization of {G}r{\"u}nbaum's
-  inequality}, 2024, Israel Journal of Mathematics, to appear.
+  inequality}, 2024, arXiv:2410.04741 [math.MG]; Israel Journal of Mathematics,
+  to appear.
 
 \bibitem{lovasz1993random}
 L{\'a}szl{\'o} Lov{\'a}sz and Mikl{\'o}s Simonovits, \emph{Random walks in a
@@ -175,7 +174,7 @@ Vitali~D. Milman and Alain Pajor, \emph{Isotropic position and inertia
 \bibitem{myroshnychenko2026boundary}
 Sergii Myroshnychenko, Dmitry Ryabogin, Kateryna Tatarko, and Vladyslav Yaskin,
   \emph{The sharp bound on the distance between the centers of mass of a convex
-  body and its boundary}, 2026.
+  body and its boundary}, 2026, arXiv:2611.11635 [math.MG].
 
 \bibitem{myroshnychenko2018sections}
 Sergii Myroshnychenko, Matthew Stephen, and Ning Zhang, \emph{Gr{\"u}nbaum's
@@ -206,6 +205,11 @@ Jonathan~E. Spingarn, \emph{An inequality for sections and projections of a
 Matthew Stephen and Ning Zhang, \emph{Gr{\"u}nbaum's inequality for
   projections}, Journal of Functional Analysis \textbf{272} (2017), no.~6,
   2628--2640.
+
+\bibitem{vallentin2026conic}
+Frank Vallentin, \emph{Conic optimization for extremal geometry}, Proceedings
+  of the International Congress of Mathematicians 2026, vol.~7, 2026,
+  arXiv:2510.06960, pp.~229--248.
 
 \bibitem{yuan2007extremum}
 Jun Yuan, Lin Si, and Gangsong Leng, \emph{Extremum properties of the new

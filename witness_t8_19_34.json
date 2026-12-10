@@ -1,10 +1,8 @@
 {
-  "description": "Exact rational (V=19, F=34) T8 world-record convex polytope witness for Paper B",
+  "description": "Exact rational (V=19, F=34) irregular triangulated regression convex polytope control for Paper B",
   "author": "David S. Edgeley, Independent Researcher",
   "email": "d.s.edgeley@gmail.com",
   "orcid": "0009-0005-9120-0802",
-  "source_branch": "exp/colab-gpu-wave2",
-  "source_commit": "9bf5c6c9c816ed0be7b2013473b225e05ec744d2",
   "V": 19,
   "F": 34,
   "gpu_t8_unc": 4.277323868161675,

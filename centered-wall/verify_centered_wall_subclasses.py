@@ -101,3 +101,53 @@ assert min(branches) > 0
 print(f"Nonlinear taper controls: {sum(branches)} ordered pairs, "
       f"{branches[0]} Jensen and {branches[1]} two-comparison cases.")
 
+# Homothetic slices (b = a): direct 5/4 transverse bound on all concave profiles,
+# plus exact rational matched (a, a_*) comparison pairs for r >= 1 and r < 1.
+hom_branches = [0, 0]
+for a in profiles:
+    A = integrate_profiles(a, a)
+    B = integrate_profiles(depth, a, a)
+    J = integrate_profiles(a, a, a, a)
+    assert 4 * B <= 5 * A * J
+    assert A >= F(1, 3)
+    if A >= 1:
+        hom_branches[0] += 1
+        assert J >= A * A >= A and 4 * B <= 3 * A * A
+    else:
+        hom_branches[1] += 1
+
+# Exact rational matched (a, a_*) pairs for r in (0, 1) via secant parameterization.
+def _seg_B(zstart, dz, p0, p1):
+    return dz * (zstart * (p0 * p0 + p0 * p1 + p1 * p1) / 3 + dz * (p0 * p0 + 2 * p0 * p1 + 3 * p1 * p1) / 12)
+
+
+def _seg_J(dz, p0, p1):
+    return dz * (p0**4 + p0**3 * p1 + p0**2 * p1**2 + p0 * p1**3 + p1**4) / 5
+
+
+secant_count = 0
+for r_num in range(1, 20):
+    r = F(r_num, 20)
+    y0, z0 = (1 + r) / 2, r
+    target_A = (1 + r + r * r) / 3
+    for m_num in range(-32, 0):
+        m = F(m_num, 8)
+        L = (4 * y0 + 1 + z0) + m * (y0 + 2 * z0)
+        K = 2 + m + m * m
+        t = -L / K
+        if t <= 0:
+            continue
+        y, z = y0 + t, z0 + m * t
+        if 2 * y - 1 >= z >= 0:
+            A_chk = (1 + y + y * y) / 6 + (y * y + y * z + z * z) / 6
+            assert A_chk == target_A
+            B_val = _seg_B(F(0), F(1, 2), F(1), y) + _seg_B(F(1, 2), F(1, 2), y, z)
+            J_val = _seg_J(F(1, 2), F(1), y) + _seg_J(F(1, 2), y, z)
+            B_star = (1 + 2 * r + 3 * r * r) / 12
+            J_star = (1 + r + r**2 + r**3 + r**4) / 5
+            assert B_val <= B_star and J_val >= J_star and 4 * B_val <= 5 * target_A * J_val
+            secant_count += 1
+assert min(hom_branches) > 0 and secant_count > 50
+print(f"Homothetic transverse 5/4 controls: {len(profiles)} profiles "
+      f"({hom_branches[0]} r>=1 Jensen, {hom_branches[1]} r<1), plus {secant_count} exact r<1 matched pairs.")
+
