@@ -4,7 +4,7 @@
 **ORCID:** [https://orcid.org/0009-0005-9120-0802](https://orcid.org/0009-0005-9120-0802)  
 **License:** [CC-BY-4.0](LICENSE)
 
-**Release:** `v1.0.0` (December 10, 2026) — public GitHub Release, Software Heritage archive, and Zenodo deposit metadata ([`.zenodo.json`](.zenodo.json)).
+**Release:** `v1.0.1` (December 10, 2026) — public GitHub Release, Software Heritage archive ([`swh:1:snp:a348c1026ba44c3694b3dfc7d5cc05c1e39fe18e`](https://archive.softwareheritage.org/swh:1:snp:a348c1026ba44c3694b3dfc7d5cc05c1e39fe18e/)), and Zenodo archival release ([`.zenodo.json`](.zenodo.json)).
 
 ---
 
