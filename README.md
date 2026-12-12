@@ -43,7 +43,7 @@ This repository contains the manuscript, compiled PDF, pure Python standard-libr
 | --- | --- |
 | [`paper_b_moment_inequalities.pdf`](paper_b_moment_inequalities.pdf) | Compiled `amsart` manuscript PDF |
 | [`paper_b_moment_inequalities.tex`](paper_b_moment_inequalities.tex) | LaTeX manuscript source |
-| [`references.bib`](references.bib) | Primary-source-verified BibTeX bibliography (44 cited entries) |
+| [`references.bib`](references.bib) | Primary-source-verified BibTeX bibliography (46 cited entries) |
 | [`paper_b_moment_inequalities.bbl`](paper_b_moment_inequalities.bbl) | Generated `amsplain` bibliography for reproducible TeX / arXiv builds |
 | [`verify_paper_b.py`](verify_paper_b.py) | Pure Python 3.12+ stdlib exact rational verifier (zero NumPy/SciPy/BLAS; Bareiss PSD checks, Möbius charts, optima brackets, `(24,23)` exhaustive cross-product witness, `(19,34)` irregular control, 12 controls + boxed primal identity, and `n=4,8,16,32` optimality sequence) |
 | [`witness_t8_24_23.json`](witness_t8_24_23.json) | Exact integer-vertex $(V=24, F=23)$ polytope witness for `T8` ($4.4302876006637466\ldots$) |
@@ -86,7 +86,7 @@ pdflatex -interaction=nonstopmode paper_b_moment_inequalities.tex
 Generative AI tools contributed substantively under the author's direction:
 
 - **Gemini 4 Neon** (used through Antigravity) generated the initial manuscript draft, proposed mathematical arguments, and wrote the exact rational verification code.
-- **OpenAI Codex** subsequently performed an independent automated pre-submission review of the proof steps, computations, reproducibility package, and bibliographic references, and proposed the sharp primal vertex-inertia lower-bound identity and optimality sequence (`Theorems 2.9(3)` and `2.10`), the stronger `(V=24, F=23)` `T8` witness (`Theorem 2.8(3)`), and the sharper `5/4` homothetic transverse centered-wall bound (`Proposition 2.5(c)`).
+- **OpenAI Codex** subsequently performed an independent automated pre-submission review of the proof steps, computations, reproducibility package, and bibliographic references, and proposed the sharp primal vertex-inertia lower-bound identity and optimality sequence (`Theorems 2.11(3)` and `2.12`), the stronger `(V=24, F=23)` `T8` witness (`Theorem 2.10(3)`), and the sharper `5/4` homothetic transverse centered-wall bound (`Proposition 2.5(c)`).
 
 All incorporated results in this repository have been verified in exact rational arithmetic using the standalone Python standard-library scripts above (`verify_paper_b.py` and `centered-wall/verify_centered_wall_subclasses.py`). The listed author takes full responsibility for the contents of the manuscript and archive.
 
