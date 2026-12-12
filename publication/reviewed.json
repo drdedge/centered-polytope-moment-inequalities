@@ -1,0 +1,179 @@
+{
+  "summary": "How much can one face of a solid tell us about its interior? The paper compares averages taken over a flat face with averages over the whole solid. It also bounds how widely mass spreads around the centre using just the vertices and weights computed from the faces.",
+  "question": "Which combinations of face measurements and interior moments are possible for a convex solid centred at its centre of mass? Necessary inequalities can help rule out candidate shapes in the study of solids with only one stable or unstable resting position.",
+  "contributions": "The paper reduces three face-to-volume comparisons to one-dimensional problems and identifies square frustums attaining the sharp ratios. It derives a matrix identity by changing the apex of a cone decomposition, and uses a layered family to establish optimal constants for vertex weights. It also gives a polytope formulation of the Lutwak–Yang–Zhang inclusion and recalls Fradelizi’s cut bound.",
+  "limitations": "The 3/2 bound for centred affine tests remains open for general three-dimensional bodies. The sharp T8 energy constant lies between 4.4302876006637466 and 9. The Python scripts check exact calculations, while the general geometric proofs are written arguments.",
+  "verification": "From the released repository root with Python 3.12 or later, run sha256sum -c SHA256SUMS.txt, then python3 -IBS verify_paper_b.py and python3 -IBS centered-wall/verify_centered_wall_subclasses.py. Compare the exact checks with REPLAY_PAPER_B.txt and read the proofs in section 2.",
+  "results": [
+    {
+      "id": "facet-to-body",
+      "name": "Theorem 2.1 · Facet-to-body bounds",
+      "statement": "3Hₖ E_{Fₖ}[f] ≤ (10/9) E_P[f], 3Hₖ E_{Fₖ}[b²] ≤ (52/25) E_P[b²], and 3Hₖ E_{Fₖ}[g₁g₂] ≤ (193/125) E_P[g₁g₂]. In particular μₕₖ = Hₖ E_{Fₖ}[sₕ] ≤ 10/27 for a normalized facet slack sₕ = 1 − aₕ · x.",
+      "assumptions": "P is a full-dimensional compact convex body in ℝ³ with uniform volume centroid at 0. Fₖ is a facet of positive area and Hₖ = vol(conv(0,Fₖ))/vol(P). E_P and E_{Fₖ} are uniform volume and area averages. The functions f, g₁, g₂ are nonnegative affine functions on P and b is any real affine function.",
+      "domain": "Convex geometry in ℝ³",
+      "explanation": "After weighting a face by its cone volume, its averages cannot exceed specified multiples of the corresponding bulk averages.",
+      "dependencies": [
+        "Definition 1.1",
+        "Needle localization",
+        "Equation (2)"
+      ],
+      "proof": "Proof in the preprint. One-dimensional localization with rational Möbius positivity certificates checked by verify_paper_b.py.",
+      "limitations": "The rational bounds are strictly above the sharp ratios attained by centred square frustums.",
+      "label": "thm:kls-walls"
+    },
+    {
+      "id": "slack-variance",
+      "name": "Theorem 2.3(1) · Facet mass and slack variance",
+      "statement": "2Hₕ ≤ Var_P(sₕ), with equality precisely when the slack has a uniform distribution.",
+      "assumptions": "P is a full-dimensional compact convex body in ℝ³ with uniform volume centroid at 0. Fₕ is a facet of positive area and Hₕ = vol(conv(0,Fₕ))/vol(P). E_P and E_{Fₕ} are uniform volume and area averages. Here sₕ(x) = 1 − aₕ · x ≥ 0 is the normalized slack of Fₕ.",
+      "domain": "Convex geometry in ℝ³",
+      "explanation": "A larger cone under a face forces greater variation in the distance to that face. A prism attains equality at its bases.",
+      "dependencies": [
+        "Lemma 2.2",
+        "Equation (2)"
+      ],
+      "proof": "Proof in the preprint. Parallel sections and a frustum comparison minimize slack variance at fixed endpoint density.",
+      "limitations": "This inequality controls normalized slack, with distances scaled by the centroid-to-plane distance.",
+      "label": "thm:a3-t9"
+    },
+    {
+      "id": "centred-wall",
+      "name": "Corollary 2.4 · Sharp one-dimensional centred wall",
+      "statement": "m f(0) g(0)² ≤ (3/2) E[g(U)²].",
+      "assumptions": "U has density f on [0,B] with √f concave and mean m = E[U] > 0. Use the one-sided trace f(0). The affine function g satisfies E[g(U)] = 0.",
+      "domain": "One-dimensional probability",
+      "explanation": "The endpoint value of a centred linear test is controlled by its average square.",
+      "dependencies": [
+        "Lemma 2.2",
+        "Theorem 2.3(1)"
+      ],
+      "proof": "Proof in the preprint. Rescale to mean one and apply the variance bound.",
+      "limitations": "The general three-dimensional centred affine inequality remains open.",
+      "label": "cor:cw-one-dimensional"
+    },
+    {
+      "id": "second-facet-moment",
+      "name": "Theorem 2.6 · Upper bounds for the second facet moment",
+      "statement": "90 − 360H + 187μ − 340U ≥ 0. If 3μ ≤ 8H, then also 10 − 40H + 33μ − 60U ≥ 0.",
+      "assumptions": "P is a full-dimensional convex polytope in ℝ³ with uniform volume centroid at 0. Facets Fₖ have equations aₖ · x = 1, with aₖ · x ≤ 1 on P, and Hₖ = vol(conv(0,Fₖ))/vol(P). Fix distinct facets Fₕ and Fₖ. Write sₕ(x) = 1 − aₕ · x, H = Hₖ, μ = H E_{Fₖ}[sₕ] and U = (H/4) E_{Fₖ}[sₕ²].",
+      "domain": "Convex geometry in ℝ³",
+      "explanation": "An upper bound on the mean square of distance from one face can be obtained from the mean distance measured on another.",
+      "dependencies": [
+        "Definition 1.1"
+      ],
+      "proof": "Proof in the preprint. Planar slice estimates.",
+      "limitations": "The second inequality assumes 3μ ≤ 8H, which holds for intersecting facets.",
+      "label": "thm:d4-plus"
+    },
+    {
+      "id": "log-concave",
+      "name": "Theorem 2.7(1) · Centred log-concave moment bound",
+      "statement": "E[T²] ≥ (4/3)(E[|T|])², with equality for the symmetric uniform law on [−A,A] for A > 0.",
+      "assumptions": "T has a one-dimensional log-concave density and E[T] = 0.",
+      "domain": "One-dimensional probability",
+      "explanation": "The root mean square cannot be too close to the mean absolute value.",
+      "dependencies": [
+        "One-dimensional log-concavity"
+      ],
+      "proof": "Proof in the preprint. Reduction to truncated exponentials followed by a coefficient argument.",
+      "limitations": "The mean-zero and log-concavity conditions are part of the result.",
+      "label": "thm:log-concave"
+    },
+    {
+      "id": "transition",
+      "name": "Theorem 2.9 · Facet transition identity",
+      "statement": "S² + S = 12 H 𝟙ᵀ and tr(S) = 0.",
+      "assumptions": "P is a full-dimensional convex polytope in ℝ³ with uniform volume centroid at 0. Facets Fₖ have equations aₖ · x = 1, with aₖ · x ≤ 1 on P, and Hₖ = vol(conv(0,Fₖ))/vol(P). Set Sₖₘ = 3 Hₖ E_{Fₖ}[1 − aₘ · x], H = (Hₖ) and let 𝟙 be the all-ones column.",
+      "domain": "Convex geometry in ℝ³",
+      "explanation": "A matrix of weighted face measurements determines its own square once the cone volumes are known.",
+      "dependencies": [
+        "Definition 1.1",
+        "Equation (1)"
+      ],
+      "proof": "Proof in the preprint. Integrate the divergence identities over each facet.",
+      "limitations": "The separate arbitrary-subset bounds use additional inequalities, including the first-moment cap.",
+      "label": "thm:t6"
+    },
+    {
+      "id": "energy",
+      "name": "Theorem 2.10(2) · T8 energy bound",
+      "statement": "For every v ∈ ℝ³ and facet j, (v · aⱼ)² ≤ 9 Σₖ Hₖ (v · aₖ)².",
+      "assumptions": "P is a full-dimensional convex polytope in ℝ³ with uniform volume centroid at 0. Facets Fₖ have equations aₖ · x = 1, with aₖ · x ≤ 1 on P, and Hₖ = vol(conv(0,Fₖ))/vol(P).",
+      "domain": "Convex geometry in ℝ³",
+      "explanation": "No single normalized facet normal can dominate the weighted directional energy by more than a factor of nine.",
+      "dependencies": [
+        "Theorem 2.10(1)",
+        "Berwald’s reverse Hölder inequality"
+      ],
+      "proof": "Proof in the preprint. The covariance bound and Cauchy–Schwarz give the upper bound. The exact rational verifier separately checks the lower-bound witness.",
+      "limitations": "The optimal coefficient remains open. The 24-vertex witness gives a lower bound of 4.4302876006637466.",
+      "label": "thm:t10-t8"
+    },
+    {
+      "id": "covariance",
+      "name": "Theorem 2.11(3) · Sharp covariance sandwich",
+      "statement": "(1/5) M⁽ⱽ⁾ ⪯ Σ_P ⪯ (3/5) M⁽ⱽ⁾. Whole-matrix equality on the left holds precisely for tetrahedra. The upper inequality is strict in every nonzero direction for each fixed P.",
+      "assumptions": "P is a full-dimensional convex polytope in ℝ³ with uniform volume centroid at 0. Fix any triangulation of each facet using only its original vertices. Each boundary triangle t contributes vol(conv(0,t))/(3 vol(P)) to the weight Wᵢ of each incident vertex vᵢ. M⁽ⱽ⁾ = Σᵢ Wᵢ vᵢ vᵢᵀ and Σ_P = E_P[xxᵀ].",
+      "domain": "Convex geometry in ℝ³",
+      "explanation": "In every direction, the spread of the whole solid lies between one fifth and three fifths of the spread of the weighted vertices.",
+      "dependencies": [
+        "Definition 1.2",
+        "Equation (19)",
+        "Theorem 2.12 for upper optimality"
+      ],
+      "proof": "Proof in the preprint. An exact matrix identity follows from changing the apex of a cone decomposition. The Python replay checks the identity on rational controls.",
+      "limitations": "The weights may depend on the chosen triangulation. The lower equality criterion refers to the entire matrix.",
+      "label": "thm:primal-ace-v"
+    },
+    {
+      "id": "optimality",
+      "name": "Theorem 2.12 · Optimality of the upper primal constants",
+      "statement": "The constants 3/5 in Σ_P ⪯ (3/5) M⁽ⱽ⁾ and 9 in vₕ vₕᵀ ⪯ 9 M⁽ⱽ⁾ for every vertex vₕ are optimal over centred convex 3-polytopes.",
+      "assumptions": "P is a full-dimensional convex polytope in ℝ³ with uniform volume centroid at 0. Fix any triangulation of each facet using only its original vertices. Each boundary triangle t contributes vol(conv(0,t))/(3 vol(P)) to the weight Wᵢ of each incident vertex vᵢ. M⁽ⱽ⁾ = Σᵢ Wᵢ vᵢ vᵢᵀ and Σ_P = E_P[xxᵀ].",
+      "domain": "Convex geometry in ℝ³",
+      "explanation": "A sequence of increasingly finely layered solids approaches both upper bounds.",
+      "dependencies": [
+        "Definition 1.2",
+        "Theorem 2.11(3)–(4)"
+      ],
+      "proof": "Proof in the preprint. A limiting argument on a layered family establishes sharpness. The verifier checks selected finite members.",
+      "limitations": "The limit is essential for the covariance upper constant.",
+      "label": "thm:primal-sharpness"
+    }
+  ],
+  "manuscript_sha256": "d0d47c7cf744bdb454547d408a9047789b134f24a8c01bb1b5322c04e82baea9",
+  "notation": {
+    "P \\subset \\mathbb{R}^3": "P ⊂ ℝ³",
+    "N": "N",
+    "F_0, \\dots, F_{N-1}": "F₀, …, F_{N−1}",
+    "s_h(x) = 1 - a_h \\cdot x \\ge 0": "sₕ(x) = 1 − aₕ · x ≥ 0",
+    "3": "3",
+    "q_r": "qᵣ",
+    "\\mu_{hk} \\le \\frac{10}{27}": "μₕₖ ≤ 10/27",
+    "\\approx 0.3699302": "≈ 0.3699302",
+    "3H_k \\mathbb{E}_{F_k}[b^2] \\le \\frac{52}{25}\\mathbb{E}_P[b^2]": "3Hₖ E_{Fₖ}[b²] ≤ (52/25) E_P[b²]",
+    "\\approx 2.0769319": "≈ 2.0769319",
+    "3H_k \\mathbb{E}_{F_k}[g_1 g_2] \\le \\frac{193}{125}\\mathbb{E}_P[g_1 g_2]": "3Hₖ E_{Fₖ}[g₁ g₂] ≤ (193/125) E_P[g₁ g₂]",
+    "\\approx 1.5429301": "≈ 1.5429301",
+    "2H_h \\le \\operatorname{Var}_P(s_h)": "2Hₕ ≤ Var_P(sₕ)",
+    "2\\Sigma_U^{(h)} - 8H_h + 1 \\ge 0": "2Σ_U^(h) − 8Hₕ + 1 ≥ 0",
+    "\\frac{3}{2}": "3/2",
+    "\\frac{5}{4}": "5/4",
+    "S^2 + S = 12 H \\mathbf{1}^T": "S² + S = 12 H 𝟙ᵀ",
+    "L_2/L_1": "L₂/L₁",
+    "\\frac{4}{3}": "4/3",
+    "\\frac{1}{4}": "1/4",
+    "\\frac{2}{3}": "2/3",
+    "\\Gamma_{-2}P \\subset \\Gamma_2 P": "Γ₋₂P ⊂ Γ₂P",
+    "Z": "Z",
+    "\\le 9": "≤ 9",
+    "(V=24, F=23)": "(V=24, F=23)",
+    "4.4302876006637466\\ldots": "4.4302876006637466…",
+    "\\frac{1}{5} M^{(V)} \\preceq \\Sigma_P \\preceq \\frac{3}{5} M^{(V)}": "(1/5) M⁽ⱽ⁾ ⪯ Σ_P ⪯ (3/5) M⁽ⱽ⁾",
+    "\\Sigma_P \\succeq \\frac{1}{d+2}M^{(V)}": "Σ_P ⪰ (1/(d+2)) M⁽ⱽ⁾",
+    "\\mathbb{R}^d": "ℝᵈ",
+    "v_h v_h^T \\preceq 9 M^{(V)}": "vₕ vₕᵀ ⪯ 9 M⁽ⱽ⁾",
+    "\\le \\frac{1}{4}": "≤ 1/4",
+    "\\ge \\frac{9}{64}": "≥ 9/64"
+  }
+}

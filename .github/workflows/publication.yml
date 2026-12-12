@@ -1,0 +1,127 @@
+name: Publication assets
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'publication/**'
+      - '.github/workflows/publication.yml'
+      - 'CITATION.cff'
+      - 'LICENSE'
+      - '*.tex'
+      - '*.pdf'
+      - '*.bib'
+      - 'SHA256SUMS.txt'
+      - '.zenodo.json'
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    if: github.event_name != 'release' || (!github.event.release.prerelease && !github.event.release.draft && !github.event.repository.private)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install conversion tools
+        run: |
+          curl -fsSL --retry 3 -o /tmp/pandoc.deb https://github.com/jgm/pandoc/releases/download/3.1.11.1/pandoc-3.1.11.1-1-amd64.deb
+          echo 'ab0ac0aa1c3f9b23243d14e43023e06cbce51a52420aba17d27bd0d9c28f73ac  /tmp/pandoc.deb' | sha256sum -c
+          sudo apt-get update -qq
+          sudo apt-get install -y poppler-utils /tmp/pandoc.deb
+          python -m pip install PyYAML==6.0.3
+      - name: Check publication tooling
+        run: python -B -m unittest discover -s publication -v
+      - name: Build the published tag or rehearse the previous public release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_ID: ${{ github.event.release.id }}
+        run: |
+          set -euo pipefail
+          release=$(gh api "repos/$GH_REPO/releases/${RELEASE_ID:-latest}")
+          if [[ "$GITHUB_EVENT_NAME" == release ]]; then
+            jq -e '.immutable != true' <<< "$release" >/dev/null || {
+              echo '::error::Immutable release. Attach the generated files before publishing.'
+              exit 1
+            }
+          fi
+          jq -e '.draft == false and .prerelease == false' <<< "$release" >/dev/null
+          tag=$(jq -r .tag_name <<< "$release")
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          if [[ "$GITHUB_EVENT_NAME" == release ]]; then
+            test "$GITHUB_REF" = "refs/tags/$tag"
+            test "$(git rev-parse "refs/tags/$tag^{commit}")" = "$GITHUB_SHA"
+          else
+            # Test current tooling on released sources only, with no upload or write token.
+            git clone --quiet --no-hardlinks --branch "$tag" . "$RUNNER_TEMP/replay"
+            # Earlier releases predate the exporter. Use its original reviewed
+            # annotations only for that bootstrap case, never a later revision.
+            if [[ ! -f "$RUNNER_TEMP/replay/publication/generate.py" ]]; then
+              initial=$(git log --first-parent --reverse --format=%H -- publication/generate.py | sed -n '1p')
+              test -n "$initial"
+              git archive "$initial" publication | tar -x -C "$RUNNER_TEMP/replay"
+            fi
+            cd "$RUNNER_TEMP/replay"
+          fi
+          pdf=paper_b_moment_inequalities.pdf
+          unset GH_TOKEN
+          for pass in packet repeat; do
+            python -B publication/generate.py --tag "$tag" --pdf "$pdf" --out "$RUNNER_TEMP/$pass"
+          done
+          diff -r "$RUNNER_TEMP/packet" "$RUNNER_TEMP/repeat"
+
+      - uses: actions/upload-artifact@v6
+        if: github.event_name == 'release'
+        with:
+          name: reviewed-publication
+          path: ${{ runner.temp }}/packet/
+          if-no-files-found: error
+          retention-days: 1
+
+  attach:
+    needs: generate
+    if: github.event_name == 'release' && !github.event.release.immutable
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: reviewed-publication
+          path: packet
+      - name: Attach missing files to the existing stable release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_ID: ${{ github.event.release.id }}
+        run: |
+          set -euo pipefail
+          release=$(gh api "repos/$GH_REPO/releases/$RELEASE_ID")
+          jq -e '.draft == false and .prerelease == false and .immutable != true' <<< "$release" >/dev/null
+          tag=$(jq -r .tag_name <<< "$release")
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "refs/tags/$tag" = "$GITHUB_REF"
+          test "$(gh api "repos/$GH_REPO/commits/$tag" --jq .sha)" = "$GITHUB_SHA"
+          jq -e --arg sha "$GITHUB_SHA" --arg tag "$tag" --arg repo "$GH_REPO" \
+            '.record.commit==$sha and .record.version==$tag and .record.repo==$repo' packet/publication.json >/dev/null
+          missing=()
+          for file in manuscript.html manuscript.md publication.json; do
+            digest="sha256:$(sha256sum "packet/$file" | cut -d' ' -f1)"
+            if jq -e --arg name "$file" '.assets[] | select(.name==$name)' <<< "$release" >/dev/null; then
+              jq -e --arg name "$file" --arg hash "$digest" '.assets[] | select(.name==$name and .digest==$hash)' <<< "$release" >/dev/null
+            else
+              missing+=("packet/$file")
+            fi
+          done
+          if (( ${#missing[@]} )); then
+            gh release upload "$tag" "${missing[@]}"
+          fi

@@ -90,3 +90,7 @@ Generative AI tools contributed substantively under the author's direction:
 
 All incorporated results in this repository have been verified in exact rational arithmetic using the standalone Python standard-library scripts above (`verify_paper_b.py` and `centered-wall/verify_centered_wall_subclasses.py`). The listed author takes full responsibility for the contents of the manuscript and archive.
 
+
+## Website publication
+
+See [publication preparation and automatic release assets](publication/README.md) for the release checklist and read-only rehearsal.
