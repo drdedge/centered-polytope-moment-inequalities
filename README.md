@@ -2,8 +2,8 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25050469.svg)](https://doi.org/10.5281/zenodo.25050469)
 
-**Author:** David S. Edgeley, Independent Researcher (`d.s.edgeley@gmail.com`)  
-**ORCID:** [https://orcid.org/0009-0005-9120-0802](https://orcid.org/0009-0005-9120-0802)  
+**Author:** David S. Edgeley, Independent Researcher<br>
+[ORCID](https://orcid.org/0009-0005-9120-0802) · [Google Scholar](https://scholar.google.com/citations?user=j99-vIsAAAAJ&hl=en) · [GitHub](https://github.com/drdedge)<br>
 **Zenodo concept DOI (all versions):** [10.5281/zenodo.25050469](https://doi.org/10.5281/zenodo.25050469)
 **License:** [CC-BY-4.0](LICENSE)
 
